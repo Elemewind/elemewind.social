@@ -1,25 +1,28 @@
-# Elemewind Study Hub
+# Lorehaven Academy
 
-A lightweight, mobile-friendly static site for university reviewers. The first reviewer is Ethics (GEED 008), including constructed-response practice.
+A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Hosted on GitHub Pages at elemewind.social. Lorehaven is the provisional platform name; Elemewind is the creator.
 
-## Structure
+## Current version: 2.0 — Ethics Quest
+- Five realms corresponding to the assigned reporting groups.
+- 64 study topics (60 assigned-reading topics, four supplementary Des Jardins Part II topics).
+- Guided discovery, scenario analysis, recall, written practice and chapter-specific source references.
+- Recall Arena (multiple-choice concept recognition), Memory Forge (matching), Scroll Library (flashcard recall), mock examination and weak-topic practice.
+- Optional XP, local progress, written drafts, self-assessment, light/dark mode. No automated essay grading or online account.
+- Old class reviewer excluded; pre-report coverage unconfirmed.
+- No controllable character or world exploration in v2.0.
 
-- `index.html` — homepage and subject directory.
-- `ethics/index.html` — self-contained Ethics reviewer.
-- Future subjects: `calculus/`, `mathphy/`, `physics/` (not yet implemented).
+## Files
+- index.html — realm selector
+- ethics/index.html — Ethics Quest interface
+- ethics/lessons.js — educational content and source references
+- ethics/rpg.css — responsive pixel-inspired design (currently also used by homepage)
+- ethics/rpg.js — navigation, lessons, minigames, and local save logic
+- CNAME / .nojekyll — GitHub Pages configuration; preserve these.
 
-## Baseline for new reviewers
+## Future architecture
+When a second subject is added, extract genuinely shared UI and game logic into core/ and create separate curriculum data and versioned save namespaces for each subject. Mathematics and physics should use derivations, worked problems and appropriate problem-based games, not copy Ethics essays.
 
-1. Create `<subject>/index.html` using the Ethics reviewer as a design and interaction reference.
-2. Preserve the shared palette: background #f5f4ee, ink #192c2b, dark header #172a29, accent #166e62, paper #fffefa. Use responsive layouts, keyboard-accessible controls, and a relative link back to `../`.
-3. Use course-specific source materials and cite assigned chapters/pages. Do not publish source PDFs or personal files.
-4. Include lesson explanations, worked examples, practice and answer reveals, mock exams, and source notes as appropriate to the course. For math and physics, prioritize step-by-step derivations and problem solving rather than copying Ethics-specific question formats.
-5. Use a distinct versioned localStorage key for each subject. Keep data client-side, with no accounts, analytics or external API required.
-6. Add an active subject card to the homepage only after the reviewer exists. Use relative links so the site also works under a GitHub Pages project path.
-7. Test navigation, mobile layout, keyboard operation, progress storage, answer reveal, and reset before publishing.
+Future optional 2D exploration (not implemented): clickable realm map may become a tile-based world with controllable sprite, keyboard and touch movement, NPC interactions and optional quest navigation. Keep direct study access and avoid gating academic content behind gameplay. Add character art, accessible settings, motion controls and save compatibility only after learning content is solid.
 
-## Deployment
-
-GitHub Pages: Settings → Pages → Deploy from a branch → main → / (root). On GitHub Free the repository must be public; eligible paid plans can publish from private repositories. Verify the custom domain in your GitHub account, then set the repository Pages custom domain to `elemewind.social` and configure its DNS with the domain provider. Enable HTTPS once GitHub confirms the DNS configuration.
-
-Only original study notes, paraphrases and practice questions should be committed. Reviewers are independent study aids, not official exams.
+## Content and quality
+Use assigned textbooks and original paraphrases, cite chapters/sections, distinguish supplementary from confirmed coverage, never publish original PDFs. Model responses are examples, not official marking schemes. Test browser navigation, mobile layout, accessible controls, each game loop, draft persistence, and deployment before claiming full verification.
