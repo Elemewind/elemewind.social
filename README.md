@@ -6,6 +6,8 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 
 - Five topic areas, plus five beginner lessons. The 69 existing lesson IDs cover 61 core reading topics, five introductions, and three supplementary Des Jardins topics.
 - Each lesson follows an everyday situation through explanation, practice, and a comprehension check. Twenty-four lessons include an interactive comparison, classification, simulation, or branching scenario.
+- The illustrated Study Map links all lessons through six landmarks and 21 theory trails. Comparison Bridge brings Kant and utilitarianism to the same case.
+- The 10-minute review adapts to past answers and saves the current stop between visits.
 - Memory Quest and Boss Battle provide recall practice. The writing workshop and mock exam use English model answers and self-assessment.
 - Reading sources appear in each lesson and in Study → Sources. Des Jardins chapter 4 is the selected Part II chapter.
 - Lesson progress, activity choices, written drafts, and preferences are saved locally in the original v2 namespace.
@@ -16,6 +18,7 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 - ethics/lessons.js — educational content and source references
 - ethics/rpg.css — responsive pixel-inspired design (currently also used by homepage)
 - ethics/activity-data.js — activity prompts and feedback by lesson ID
+- ethics/study-map.js and ethics/study-map.css — theory trails, navigation and comparison case
 - ethics/activities.js and ethics/activities.css — reusable interaction controls and styles
 - ethics/rpg.js — navigation, lesson rendering, games, and examinations
 - ethics/save.js — local storage for Ethics
