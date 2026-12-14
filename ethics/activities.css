@@ -12,19 +12,6 @@ body.light { color-scheme: dark; }
   --activity-accent: #d0e5b6;
 }
 .lesson-page h1.lesson-title { margin-bottom: 18px; }
-.lesson-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--edge);
-}
-.lesson-page .lesson-jumps button {
-  padding: 6px 14px;
-  font: 650 15px/1.4 system-ui, sans-serif;
-  box-shadow: none;
-}
 .lesson-section { margin-bottom: 36px; scroll-margin-top: 20px; }
 .lesson-section > h2:focus { outline: none; }
 .lesson-section > h2:focus-visible { outline: 2px solid var(--activity-edge); outline-offset: 4px; }
@@ -172,7 +159,7 @@ body.light { color-scheme: dark; }
 .lesson-footer button:last-child { margin-left: auto; }
 body.light .lesson-page :is(summary, .eyebrow) { color: #f0c38b; }
 body.light .lesson-page :is(button, summary, select, input, textarea):focus-visible { outline-color: #f0c38b; }
-.lesson-page :is(.activity-controls, .lesson-choices, .lesson-jumps) button:hover:not(:disabled) {
+.lesson-page :is(.activity-controls, .lesson-choices) button:hover:not(:disabled) {
   border-color: var(--activity-edge);
   background: var(--activity-fill);
   color: var(--activity-accent);
