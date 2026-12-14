@@ -4,7 +4,7 @@ The numbers below are permanent lesson IDs. The map displays separate sequential
 
 ## Assigned pre-report reading
 
-The eight-page ETHICS-NI-VIRGI file is titled *Reviewer in Ethics ni dannn*. The course sequence places its topics before the reporting readings.
+The assigned pre-report notes span eight pages. Their topics come before the reporting readings in the study sequence.
 
 | Pages | Verified concepts | Lesson IDs and connections |
 | --- | --- | --- |
