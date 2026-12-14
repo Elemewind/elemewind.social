@@ -44,3 +44,6 @@ Choose one of six chapters directly, then open a complete theory lesson. All 17 
 
 ## Visual teaching layer
 Every consolidated lesson has an interactive concept diagram, with additional diagrams for important distinctions. Historical public-domain portraits introduce selected philosophers; image credits link to Wikimedia Commons. Portraits are externally hosted (network required), while the diagrams and all learning content work offline. Replace portrait URLs in `ethics/visual-learning.js` if desired. The diagrams are original instructional examples, not textbook figures.
+
+## Readability-first lessons
+Each of the 78 existing concepts has a tailored opening intuition and two teaching points. Existing deeper reading is presented as short, spaced reasoning points, not replaced by the simplified explanation. Formal definitions and recap remain available; quick checks and synthesis are expandable. The same 17 consolidated lessons, activities, sources, IDs, drafts and progress remain. The standalone guide includes the same changes.

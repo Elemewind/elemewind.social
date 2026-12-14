@@ -637,6 +637,11 @@ body[data-wording="simple"] :is(#xp, #xpbar) { display: none; }
 /* Visual teaching layer, independent of game art and available in both layouts. */
 .thinker-intro{margin:24px 0 28px}.thinker-intro h2{font-size:clamp(22px,3vw,29px);margin:0 0 14px}.thinker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px}.thinker-card{margin:0;display:flex;flex-direction:column;border:1px solid var(--edge);background:var(--panel2);padding:12px;gap:12px;min-width:0}.thinker-image{position:relative;width:100%;height:clamp(155px,20vw,230px);overflow:hidden;background:var(--panel);border:1px solid var(--edge);display:grid;place-items:center}.thinker-image img{width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto;min-height:0}.thinker-image img[hidden]{display:none!important}.portrait-fallback{display:none;font:700 40px/1 Georgia,serif;color:var(--muted)}.thinker-image.unavailable .portrait-fallback{display:block}.thinker-grid.single .thinker-card{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);align-items:center;gap:22px;padding:16px}.thinker-grid.single .thinker-image{height:235px}.thinker-card figcaption{min-width:0}.thinker-card figcaption>strong{font:700 clamp(19px,2.6vw,26px)/1.25 Georgia,serif;display:block}.thinker-years{display:block;font-size:14px;color:var(--muted);margin:5px 0}.thinker-card figcaption p{font-size:17px;line-height:1.65;margin:8px 0}.portrait-credit{display:inline-block;font-size:11px;color:var(--muted);text-decoration:underline;line-height:1.5}.teaching-visual{margin:22px 0 30px;padding:clamp(12px,2.3vw,22px);background:var(--panel2);border:1px solid var(--edge);border-radius:6px}.teaching-visual h3{margin:8px 0!important;font:700 clamp(20px,2.5vw,27px)/1.3 Georgia,serif}.visual-instruction{font-size:14px!important;color:var(--muted);margin:4px 0 14px!important}.visual-nodes{display:grid;gap:10px}.visual-nodes.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-nodes.compare{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-nodes.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.visual-node{position:relative;background:var(--panel);border:1px solid var(--edge);border-top:4px solid var(--green);border-radius:5px;margin:0!important;min-width:0;padding:10px!important}.visual-node:nth-child(3n+2){border-top-color:#b07d49}.visual-node:nth-child(3n){border-top-color:#77877f}.visual-node summary{cursor:pointer;display:flex;gap:8px;align-items:flex-start;font-size:17px;line-height:1.35;padding:3px!important;list-style:none}.visual-node summary::-webkit-details-marker{display:none}.visual-node summary:after{content:"+";margin-left:auto;align-self:center;color:var(--green);font-weight:bold}.visual-node[open] summary:after{content:"−"}.visual-node summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}.visual-node summary strong{display:block;font-size:17px}.visual-index{font:700 11px/1 system-ui,sans-serif;display:grid;place-items:center;min-width:25px;height:25px;border:1px solid var(--edge);border-radius:50%;color:var(--green);background:var(--panel2)}.visual-label{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}.visual-node p{font-size:16px;line-height:1.6;margin:12px 2px 2px!important}.visual-nodes.flow .visual-node:not(:last-child):after{content:"→";position:absolute;right:-15px;top:44%;font-weight:bold;color:var(--green);font-size:17px;pointer-events:none}.visual-caption{font-size:16px!important;border-top:1px solid var(--edge);padding-top:12px;margin:16px 0 0!important;line-height:1.6}.module-overview>.teaching-visual{margin-top:0}.module-reading .teaching-visual+ h3{margin-top:26px}.module-reading .formal-definition{border-left:3px solid var(--green);padding:8px 14px;background:var(--panel2)}
 @media(max-width:600px){.thinker-grid.single .thinker-card{grid-template-columns:105px minmax(0,1fr);gap:12px;padding:10px}.thinker-grid.single .thinker-image{height:155px}.thinker-card figcaption p{font-size:15px}.thinker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thinker-grid.single{grid-template-columns:1fr}.thinker-image{height:145px}.thinker-card figcaption>strong{font-size:18px}.visual-nodes.flow{grid-template-columns:1fr;gap:15px}.visual-nodes.flow .visual-node:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-18px}.visual-nodes.grid,.visual-nodes.compare{grid-template-columns:1fr}.visual-node summary strong{font-size:16px}.visual-node p{font-size:15px}}
+</style><style>
+/* Readability-first teaching layout: generous type, short reasoning blocks, no decorative clutter. */
+.tutor-reading{max-width:760px!important;line-height:1.7}.tutor-reading .module-section{margin:32px 0!important;padding:30px 0!important}.tutor-reading h2{margin:7px 0 22px;max-width:28ch;line-height:1.25}.tutor-explanation{margin:0 0 24px}.tutor-reading .tutor-lead{font:700 clamp(21px,2.5vw,28px)/1.4 Georgia,serif;color:var(--ink);margin:0 0 16px;letter-spacing:-.3px}.tutor-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tutor-steps>div{min-width:0;border:1px solid var(--edge);border-radius:6px;padding:16px;background:var(--panel2)}.tutor-label{font:750 11px/1.4 system-ui,sans-serif;letter-spacing:1.1px;color:var(--green);display:block;margin:0 0 8px}.tutor-steps p{margin:0!important;line-height:1.65!important;font-size:1em}.tutor-reading .reading-depth{margin:28px 0}.tutor-reading .reading-depth h3{margin:0 0 12px;font-size:1.2em}.depth-groups{display:grid;gap:0;border-top:1px solid var(--edge)}.depth-group{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;padding:13px 0;border-bottom:1px solid var(--edge);align-items:start}.depth-marker{display:grid;place-items:center;background:var(--panel2);border:1px solid var(--edge);border-radius:50%;width:25px;height:25px;font:700 12px system-ui,sans-serif;color:var(--green);margin-top:4px}.depth-group ul,.synthesis-points{padding-left:1.15em;margin:0;list-style-type:disc}.depth-group li,.synthesis-points li{padding-left:3px;margin:0 0 9px;line-height:1.7}.depth-group li:last-child,.synthesis-points li:last-child{margin-bottom:0}.depth-group li::marker,.synthesis-points li::marker{color:var(--green)}.academic-recap,.concept-check,.synthesis-reading{margin:18px 0;border:1px solid var(--edge);border-radius:6px;background:var(--panel);padding:10px 14px}.academic-recap>summary,.concept-check>summary,.synthesis-reading>summary{font:650 15px/1.5 system-ui,sans-serif;color:var(--green);cursor:pointer;padding:5px!important}.academic-content{padding-top:10px}.synthesis-reading .synthesis-points{margin:12px 0}.tutor-reading .tutor-taglish{padding:12px 16px;margin:18px 0;background:var(--panel2);border-left:3px solid var(--green);border-top:0;border-bottom:0;border-right:0;color:var(--ink)}.tutor-taglish strong,.compact-example strong{font:700 13px/1.5 system-ui,sans-serif;color:var(--green)}.tutor-taglish p,.compact-example p{margin:5px 0 0!important}.tutor-reading .compact-takeaway{padding:13px 16px;margin:16px 0;background:var(--panel2);border:1px solid var(--edge);border-left:4px solid var(--green);color:var(--ink)}.compact-takeaway strong{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--green)}.compact-takeaway p{font-size:1em!important;line-height:1.5!important;margin:5px 0 0!important}.tutor-reading .teaching-visual{margin:18px 0 22px}.tutor-reading .lesson-writing,.tutor-reading .lesson-source{margin:12px 0}.tutor-reading .lesson-writing>summary{font-size:15px}.tutor-reading .lesson-choices{gap:8px}.tutor-reading .lesson-choices button{font-size:.9em}.tutor-reading .module-overview{padding-top:4px}.tutor-reading .concept-check .recall-feedback{margin-top:10px}.tutor-reading .module-section .row.space{margin-top:20px}.tutor-reading .compact-example{padding:13px 16px}.tutor-reading .academic-recap .formal-definition{font-weight:500}.tutor-reading .module-end{margin-top:34px}.tutor-reading .module-end textarea{line-height:1.6}
+@media(min-width:761px){.tutor-reading{font-size:20px}body[data-font="normal"] .tutor-reading{font-size:18px}body[data-font="xl"] .tutor-reading{font-size:23px}}
+@media(max-width:600px){.tutor-steps{grid-template-columns:1fr;gap:8px}.tutor-steps>div{padding:12px}.tutor-reading .tutor-lead{font-size:23px}.depth-group{grid-template-columns:22px minmax(0,1fr);gap:7px}.depth-marker{width:21px;height:21px}.tutor-reading .module-section{margin:24px 0!important;padding:22px 0!important}.tutor-reading .reading-depth{margin:22px 0}.tutor-reading .compact-takeaway{padding:12px}.tutor-reading h2{max-width:none}.tutor-reading .academic-recap,.tutor-reading .concept-check,.tutor-reading .synthesis-reading{padding:8px 10px}}
 </style></head><body data-view="minimal" data-edition="share">
 <div class="app-shell"><aside class="leftnav"><button type="button" class="brand" data-act="nav" data-to="home"><span id="reviewer-brand">Ethics Study Guide</span></button><div class="ribbon">Ethics Reviewer</div><nav class="nav" aria-label="Main navigation"><button type="button" data-mode="home"><span class="nav-symbol" aria-hidden="true">⌂</span>Home</button><button type="button" data-mode="chapters"><span class="nav-symbol" aria-hidden="true">▤</span>Study</button><button type="button" data-mode="challenge"><span class="nav-symbol" aria-hidden="true">⚔</span><span id="practice-nav-label">Practice</span></button><button type="button" data-mode="progress"><span class="nav-symbol" aria-hidden="true">▥</span>Progress</button><button type="button" data-mode="settings"><span class="nav-symbol" aria-hidden="true">⚙</span>Settings</button></nav><p class="nav-caption">By Elemewind</p></aside>
 <div class="center"><main id="view" tabindex="-1"><div class="card"><h2>Loading reviewer…</h2><p>Preparing your lessons.</p><noscript>JavaScript is required for the interactive reviewer.</noscript></div></main><footer class="footer"><p id="storage" hidden>Local save storage is unavailable. Progress may be lost on reload.</p>Independent study resources · Original practice questions · Progress saved on this browser</footer></div>
@@ -4558,6 +4563,400 @@ window.LORE_VISUAL = {
   }
 };
 
+/* Teaching-first explanations: an opening intuition, the reasoning, and an application or contrast. */
+window.LORE_TEACHING = {
+  "11": [
+    "Think of a book: how was it made, and what is it for?",
+    "Printing and binding are efficient causes. Communicating ideas is its final cause.",
+    "Aquinas connects rationally understood human purposes with genuine goods."
+  ],
+  "12": [
+    "Natural law does not mean copying everything that happens in nature.",
+    "Illness is natural, but treating illness can protect the good of life.",
+    "Casuistry applies general principles to cases. The hard question is how to identify and reconcile genuine goods."
+  ],
+  "13": [
+    "All three thinkers explain why common rules matter.",
+    "Hobbes emphasizes security; Locke emphasizes rights; Rousseau emphasizes the common good.",
+    "Compare their reasons for legitimate authority, not just their attitudes toward government."
+  ],
+  "14": [
+    "Cooperation can be motivated by benefit or by concern.",
+    "A mutually beneficial agreement can explain why people cooperate. Sympathy can explain help without expected reward.",
+    "Feeling satisfied after helping does not prove that satisfaction was your only motive."
+  ],
+  "15": [
+    "Do not count only how many people benefit.",
+    "Bentham asks us to compare the pleasure and suffering of everyone affected.",
+    "A small gain for many people may be outweighed by serious harm to fewer people."
+  ],
+  "16": [
+    "A brief amusement and the satisfaction of learning are not necessarily equal in quality.",
+    "Mill distinguishes higher and lower pleasures, not merely their quantity.",
+    "This is still utilitarianism: happiness remains central, but it is not reduced to amount alone."
+  ],
+  "17": [
+    "Four approaches evaluate different things.",
+    "Act asks about this action; rule asks about generally accepted rules.",
+    "Preference considers interests; motive considers the consequences of dispositions. All remain consequentialist."
+  ],
+  "18": [
+    "Why should a practice be prohibited?",
+    "Rachels asks us to examine its actual effects instead of treating tradition as sufficient justification.",
+    "Consequences include suffering, benefits, affected interests and credible alternatives."
+  ],
+  "19": [
+    "What if a benefit for many requires harming an innocent person?",
+    "Justice and rights objections challenge the idea that aggregate welfare alone always settles a decision.",
+    "Rule utilitarians can defend protections by their long-term consequences, but must still answer the objection."
+  ],
+  "20": [
+    "Two people can do the same right thing for different reasons.",
+    "Returning a wallet for a reward conforms to duty. Returning it because it is right illustrates acting from duty.",
+    "For Kant, a good will has moral worth independently of how much reward or success it produces."
+  ],
+  "21": [
+    "Test the principle behind your action, not just the result.",
+    "Universal law asks whether the maxim can be willed for everyone. Humanity asks whether people are respected as ends.",
+    "The kingdom of ends imagines rational agents as co-legislators of shared moral law."
+  ],
+  "22": [
+    "Imagine a society no longer accepting its inherited source of values.",
+    "Nietzsche calls this a crisis of authority, not the literal death of a being.",
+    "Revaluation asks whether inherited values deserve continued acceptance."
+  ],
+  "23": [
+    "Nietzsche contrasts two ways of forming values.",
+    "Affirmative valuation begins with one's own qualities; reactive valuation defines goodness against what is resented.",
+    "Ressentiment helps explain the latter. The contrast is not permission to dominate others."
+  ],
+  "24": [
+    "Would you be willing to live your life again?",
+    "Eternal recurrence challenges life affirmation; the Übermensch represents self-overcoming and creating values.",
+    "A critical question remains: how do we evaluate the values a person creates?"
+  ],
+  "25": [
+    "Both thinkers challenge passive conformity, but from different directions.",
+    "Kierkegaard emphasizes lived commitment; Heidegger examines situated existence and authenticity.",
+    "Compare their questions rather than treating existentialism as a single fixed rule."
+  ],
+  "26": [
+    "Sartre and Beauvoir connect freedom with responsibility.",
+    "Sartre emphasizes ownership of choices; Beauvoir emphasizes situated freedom and the possibilities of others.",
+    "A good analysis considers agency and actual power together."
+  ],
+  "27": [
+    "Science can tell us how much pollution a project may create.",
+    "Ethics asks whether that harm is justified, who bears it and what alternatives exist.",
+    "Evidence informs a decision; it cannot replace moral evaluation."
+  ],
+  "28": [
+    "One environmental conflict can be evaluated through several theories.",
+    "Utility compares welfare; rights ask what protections people deserve; justice examines distribution.",
+    "Do not assume a profitable project is ethically acceptable just because its benefits are measurable."
+  ],
+  "29": [
+    "A wetland can be useful and valuable in its own right.",
+    "Instrumental value means usefulness; intrinsic value means worth in itself.",
+    "Leopold expands the moral community to soil, water, plants and animals."
+  ],
+  "30": [
+    "The same forest can be protected for different reasons.",
+    "Anthropocentrism centers humans; biocentrism centers living beings; ecocentrism centers ecological systems.",
+    "The reason for protection reveals the moral perspective, not just the outcome."
+  ],
+  "31": [
+    "Deep ecology challenges treating nature only as a human resource.",
+    "Animal ethics considers the treatment of individual animals, including welfare and rights.",
+    "Ecological wholes and individual welfare can matter in different ways and sometimes conflict."
+  ],
+  "32": [
+    "A cheap product can have costs someone else pays.",
+    "Pollution-related costs outside a transaction are negative externalities.",
+    "Market prices can help compare effects but may miss rights, unequal burdens and ecological value."
+  ],
+  "33": [
+    "Future people cannot vote on choices they will inherit.",
+    "Ignorance, disappearing beneficiaries and temporal location are three distinct objections to future duties.",
+    "Utility, rights and care give different reasons for protecting foreseeable needs and avoiding long-term harm."
+  ],
+  "34": [
+    "Moral standing asks who or what matters directly.",
+    "Something may have moral significance independently of its usefulness to someone else.",
+    "This is different from saying a being is capable of making moral judgments."
+  ],
+  "35": [
+    "An identical rule can operate differently under unequal conditions.",
+    "Feminist ethics examines how gender and power shape actual moral life.",
+    "Description identifies what happens; prescription evaluates what should change."
+  ],
+  "36": [
+    "A workplace can assume everyone has someone else doing unpaid care.",
+    "Androcentrism treats men's socially privileged experience as the norm.",
+    "Structural inequality can persist even when nobody writes an openly discriminatory rule."
+  ],
+  "37": [
+    "One person may face interacting forms of disadvantage.",
+    "Intersectionality examines how gender, class and other structures shape each other.",
+    "Microaggressions can express degrading assumptions in everyday interactions."
+  ],
+  "38": [
+    "Identity is partly shaped through social recognition.",
+    "A damaging story may narrow how others understand a person's agency and possibilities.",
+    "Counterstories challenge the dominant account; repair also depends on recognition and changed practices."
+  ],
+  "39": [
+    "Look at the person, society and reason imagined by standard theories.",
+    "Is the agent independent? Is bargaining power equal? Which kinds of knowledge receive attention?",
+    "Lindemann critiques recurring assumptions and omissions, not merely the names of the theories."
+  ],
+  "40": [
+    "One question is what care is needed; another is who bears the burden.",
+    "Care ethics attends to concrete needs. Responsibility ethics also investigates unequal obligations and power.",
+    "Together they can reveal both immediate needs and structural unfairness."
+  ],
+  "41": [
+    "Difference from a convention does not establish wrongdoing.",
+    "Jennings begins from the legitimacy of same-sex relationships and questions demands for conformity.",
+    "Ethical assessment concerns conduct, dignity, justice and welfare rather than labels alone."
+  ],
+  "42": [
+    "No rulebook can anticipate every real situation.",
+    "Justice and mercy give neighbor-love practical direction; improvisation applies those commitments in context.",
+    "Responsible freedom requires judgment and accountability, not permission to do anything."
+  ],
+  "100": [
+    "What makes a moral rule authoritative?",
+    "One Christian approach emphasizes revelation; Aquinas also uses reason to recognize human goods.",
+    "Natural law does not reject revelation. It asks how reason can help justify moral principles."
+  ],
+  "101": [
+    "Imagine a community where promises cannot be enforced.",
+    "Even cooperative people may fear betrayal. Hobbes sees a common authority as a way to secure cooperation.",
+    "The agreement is justified by escaping insecurity, not by the assumption that everyone naturally trusts each other."
+  ],
+  "102": [
+    "Government is entrusted with protecting rights.",
+    "For Locke, rights precede government and legitimate authority depends on consent.",
+    "If a ruler violates those rights, the title of ruler alone does not justify the action."
+  ],
+  "103": [
+    "A majority can still act selfishly.",
+    "Rousseau's general will concerns the shared good of citizens rather than merely the sum of private wishes.",
+    "Collective self-rule aims to reconcile living under law with civic freedom."
+  ],
+  "104": [
+    "Make a rule before discovering which social position you occupy.",
+    "Rawls's veil of ignorance removes knowledge of your own advantages, helping model impartial choice.",
+    "The point is not to ignore society's needs: it is to avoid selecting principles that favor yourself."
+  ],
+  "105": [
+    "Knowing someone is hungry is different from caring about their hunger.",
+    "Hume emphasizes moral sentiments such as sympathy; reason informs us about facts and effective means.",
+    "An emotion is not identical to a calculation of personal advantage."
+  ],
+  "106": [
+    "Seven factors describe different features of pleasure and pain.",
+    "Strength, length, likelihood and timing are separate. Fecundity asks about further effects of the same kind; purity asks about opposite effects.",
+    "Extent counts the people affected. None of these factors alone settles the decision."
+  ],
+  "107": [
+    "The philosophical case concerns end-of-life ethics.",
+    "A utilitarian weighs suffering, informed wishes and effects on patients and others.",
+    "The argument depends on the facts and possible safeguards; it is not an individual medical recommendation."
+  ],
+  "108": [
+    "A prohibition can produce harms of its own.",
+    "Compare health effects, enforcement costs and the harms and benefits of alternative policies.",
+    "Rachels's analysis illustrates welfare-based policy reasoning; it is not advice to use a substance."
+  ],
+  "109": [
+    "A nonhuman animal's pain is still pain.",
+    "Utilitarianism considers suffering and interests wherever they occur.",
+    "Equal consideration means similar interests receive similar weight, not that all beings must be treated identically."
+  ],
+  "110": [
+    "If you want a good grade, study: the instruction depends on a goal.",
+    "That is a hypothetical imperative. A categorical imperative binds independently of a desired reward.",
+    "Moral duty is not just a strategy for getting something you want."
+  ],
+  "111": [
+    "Kant's postulates are not laboratory findings.",
+    "Freedom makes responsible action intelligible. God and immortality concern the highest good and moral progress.",
+    "Distinguish practical moral reasoning from theoretical knowledge; the postulates do not turn duty into a pursuit of reward."
+  ],
+  "112": [
+    "Is rejecting earthly life necessarily morally admirable?",
+    "Nietzsche questions ideals that glorify self-denial and treat bodily life as suspect.",
+    "He asks whether a value expresses life affirmation or a rejection of life."
+  ],
+  "113": [
+    "Knowing what a commitment means is not the same as living it.",
+    "Kierkegaard emphasizes personal choice and the individual's way of existing.",
+    "Aesthetic, ethical and religious ways of life raise different questions about commitment."
+  ],
+  "114": [
+    "We live in a world we did not choose, with limited time.",
+    "Heidegger's authenticity concerns owning our situated possibilities instead of unreflectively following expectations.",
+    "Finitude means our possibilities are limited; authenticity is not simply doing whatever feels good."
+  ],
+  "115": [
+    "A role does not completely define who you are.",
+    "For Sartre, choices help shape identity. Bad faith involves denying one's agency by treating oneself as a fixed thing.",
+    "Recognize genuine constraints without automatically using a role as an excuse."
+  ],
+  "116": [
+    "Freedom does not mean everyone has the same options.",
+    "Beauvoir emphasizes the social conditions within which people act.",
+    "Our projects can expand or restrict other people's possibilities, so their freedom matters too."
+  ],
+  "117": [
+    "Disagreement is a fact; relativism is a philosophical position.",
+    "Different communities may use different standards to assess nature.",
+    "The existence of disagreement does not by itself prove that shared moral criticism is impossible."
+  ],
+  "118": [
+    "Follow both the benefits and the burdens.",
+    "The owner may gain profit while neighbors suffer pollution. Ownership does not erase their moral claims.",
+    "Environmental justice also asks whose voices shape the decision."
+  ],
+  "119": [
+    "Why protect a watershed? Because people need clean water.",
+    "That is anthropocentric reasoning: human welfare is the central justification.",
+    "Human-centered ethics can still support strong conservation."
+  ],
+  "120": [
+    "A rare plant may matter even without a human use.",
+    "Biocentrism recognizes the moral significance of living beings.",
+    "Its focus differs from ecocentrism, which also considers ecological wholes and nonliving components."
+  ],
+  "121": [
+    "A river is more than the individual fish in it.",
+    "Ecocentrism considers soil, water, organisms and their relationships as a system.",
+    "Protecting an ecosystem may raise difficult questions about individual organisms."
+  ],
+  "122": [
+    "Singer and Regan both challenge treating animals as resources.",
+    "Singer emphasizes interests and suffering; Regan emphasizes inherent value and rights.",
+    "A welfare calculation and a rights-based restriction can reach similar or different conclusions."
+  ],
+  "123": [
+    "Neutral wording does not guarantee neutral effects.",
+    "Ask whose circumstances the rule assumes and who faces additional barriers.",
+    "The problem is not merely individual prejudice: ordinary arrangements can preserve power differences."
+  ],
+  "124": [
+    "Both ignoring and emphasizing difference can cause harm.",
+    "Ignoring difference may leave barriers untouched; emphasizing it can reinforce stigma.",
+    "Affirmative action needs evaluation of actual access, disadvantages and effects."
+  ],
+  "125": [
+    "A better story is important, but not always enough.",
+    "Counterstories resist degrading assumptions and offer more just recognition.",
+    "Ask whether institutions and other people actually take up that changed understanding."
+  ],
+  "126": [
+    "A format can repeatedly make some ideas harder to express.",
+    "Lindemann's PowerPoint analogy illustrates how dominant theories foreground certain experiences and neglect others.",
+    "The problem is the repeated, politically significant omission of lived moral concerns."
+  ],
+  "127": [
+    "Care is not just affection.",
+    "Ask what this particular person needs, and respond competently within the relationship.",
+    "Caregivers also have needs, and care does not require unlimited self-sacrifice."
+  ],
+  "128": [
+    "Who is expected to do the work, and who can change that expectation?",
+    "Responsibility ethics examines how obligations and authority are allocated in social practices.",
+    "Look beyond isolated good intentions to actual relationships and accountability."
+  ],
+  "129": [
+    "Inclusion should not depend on erasing differences.",
+    "Jennings asks whose practices remain marginalized when dominant norms set the terms of recognition.",
+    "Affirming variation does not mean overlooking coercion, exploitation or harm."
+  ],
+  "130": [
+    "Character matters more than whether a relationship fits a familiar label.",
+    "Virtues such as honesty, generosity and care concern how people treat others.",
+    "Variation does not remove accountability for conduct."
+  ],
+  "131": [
+    "Concern for another person has to become action.",
+    "Justice and mercy direct attention to dignity, welfare and vulnerability; dialogue helps examine our own judgments.",
+    "Where power is unequal, consider freedom to refuse and protection from exploitation."
+  ],
+  "200": [
+    "Start with an action: returning a lost wallet.",
+    "Morality tells us what people consider right or wrong. Ethics asks whether their reasons hold up.",
+    "Returning it because everyone says so is different from explaining why the owner deserves it back."
+  ],
+  "201": [
+    "A fact is not yet a moral conclusion.",
+    "Many students cheat describes behavior. Students should not cheat evaluates behavior.",
+    "To move from is to ought, explain a reason such as fairness or honesty."
+  ],
+  "202": [
+    "Three questions, three branches.",
+    "What does right mean? Metaethics. What standard should guide us? Normative ethics.",
+    "What should we do about this real problem? Practical ethics."
+  ],
+  "203": [
+    "Different theories look for different reasons.",
+    "A utilitarian asks about welfare. Kant asks about duty. Natural law asks about human goods.",
+    "Two theories can agree on what to do while disagreeing about why."
+  ],
+  "204": [
+    "Build an answer, not a list of terms.",
+    "State your answer. Explain the principle. Apply it to the particular facts.",
+    "For an evaluation, discuss an objection and defend your conclusion."
+  ],
+  "210": [
+    "A choice depends on the options you actually have.",
+    "Deliberation means weighing options; an action puts a choice into practice.",
+    "When judging afterward, distinguish what someone could reasonably do then from what we know now."
+  ],
+  "211": [
+    "Not every difficult decision is a moral dilemma.",
+    "A trade-off weighs benefits and losses. A dilemma puts serious commitments into conflict.",
+    "A forced choice between vital goods is much more severe than choosing which subject to review first."
+  ],
+  "212": [
+    "A double bind makes competing demands impossible to satisfy together.",
+    "Imagine being told to act independently, then being punished for disagreeing.",
+    "The trap is not merely confusion: it is difficult to challenge the contradiction or escape the situation."
+  ],
+  "213": [
+    "Intending a harm differs from foreseeing it.",
+    "The act must be permissible, the bad effect must not be intended or used as the means to the good effect.",
+    "A proportionately serious reason is also required. Good intentions by themselves are insufficient."
+  ],
+  "214": [
+    "Two apparent choices can hide very different traps.",
+    "Hobson: accept the one real offer or walk away. Morton: whichever reply you give, the same adverse conclusion follows.",
+    "Ask whether the options are genuinely different and whether the reasoning is fair."
+  ],
+  "215": [
+    "Character, custom and moral judgment are related but distinct.",
+    "Ethos concerns character; mores concern shared customs and norms.",
+    "An inherited custom can be examined and challenged rather than accepted automatically."
+  ],
+  "216": [
+    "Ask what makes a moral claim meaningful or justified.",
+    "Metaethics looks beneath specific rules to the meaning and status of moral judgments.",
+    "The course contrasts naturalistic approaches with approaches it calls metaphysical; this is the course's particular terminology."
+  ],
+  "217": [
+    "Four challenges ask whether moral authority or motivation can be trusted.",
+    "Death of God, relativism, egoism and evolution raise different questions about where morality comes from.",
+    "Explaining the origin of a moral belief does not automatically refute its justification."
+  ],
+  "218": [
+    "Three more challenges concern agency, demands and power.",
+    "Determinism asks about freedom; excessive demands ask whether morality is livable; false consciousness asks whose interests a norm serves.",
+    "Do not assume that these challenges prove responsibility or morality impossible."
+  ]
+};
+
 </script><script>
 /* Lorehaven Ethics — static learning engine */
 (function game(){
@@ -4802,24 +5201,45 @@ function visualImages(){
  });
 }
 
+/* Present reasoning in small, complete units instead of repeated walls of prose. */
+function readablePoints(note){
+ const s=String(note).trim();
+ const pieces=s.split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
+ return pieces.length>1?pieces:[s];
+}
+function teachingSteps(t){
+ const points=window.LORE_TEACHING?.[t.id]||[t.guide.explain,t.d,t.guide.hook];
+ return '<div class="tutor-explanation"><p class="tutor-lead">'+esc(points[0])+'</p><div class="tutor-steps"><div><span class="tutor-label">HOW IT WORKS</span><p>'+esc(points[1])+'</p></div><div><span class="tutor-label">WHAT TO NOTICE</span><p>'+esc(points[2])+'</p></div></div></div>';
+}
+function deepNotes(t){
+ if(!t.reading?.length)return "";
+ return '<section class="reading-depth"><h3>Go deeper</h3><div class="depth-groups">'+t.reading.map((note,i)=>'<div class="depth-group"><span class="depth-marker" aria-hidden="true">'+(i+1)+'</span><ul>'+readablePoints(note).map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></div>').join("")+'</div></section>';
+}
+function academicRecap(t){
+ return '<details class="academic-recap"><summary>Formal definition &amp; academic wording</summary><div class="academic-content"><p class="formal-definition">'+esc(t.d)+'</p><p>'+esc(t.guide.explain)+'</p><p class="key-terms">'+t.k.map(k=>'<span>'+esc(k)+'</span>').join(" ")+'</p></div></details>';
+}
+function synthesisReading(route){
+ return '<details class="synthesis-reading"><summary>How these ideas connect · full explanation</summary><div>'+route.synthesis.paragraphs.map(p=>'<ul class="synthesis-points">'+readablePoints(p).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>').join("")+'</div></details>';
+}
+
 function lessonView(){
   const active=get(lesson)||pool()[0],route=trailFor(active),topics=trailLessons(route),{previous,next}=adjacentLessons(active);
   V.innerHTML=`<section class="card lesson-page module-page">
     <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
     <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>${teachingPortraits(route.ids[0])}
     <nav id="module-outline" class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
-    <div class="lesson-reading module-reading"><section class="module-overview">${teachingVisual(window.LORE_VISUAL?.moduleVisuals[route.ids[0]])}<h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
+    <div class="lesson-reading module-reading tutor-reading"><section class="module-overview">${teachingVisual(window.LORE_VISUAL?.moduleVisuals[route.ids[0]])}${synthesisReading(route)}</section>${topics.map((t,i)=>{
       const g=t.guide,activity=activities[t.id],check=checkFor(t);
       return `<section class="module-section lesson-section" id="concept-${t.id}">
         <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
-        ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box"><strong>Consider this</strong><p>${esc(t.e)}</p></div>`}
-        ${teachingVisual(window.LORE_VISUAL?.sectionVisuals[t.id])}<h3>Understand the idea</h3><p>${esc(g.explain)}</p>
-        ${S.lang!=="english"?`<div class="plain-language"><strong>In Taglish</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
-        <p class="formal-definition">${esc(t.d)}</p>
-        ${t.reading?.length?`<h3>Study in depth</h3>${t.reading.map(note=>`<p>${esc(note)}</p>`).join("")}`:""}
-        <div class="remember-box"><strong>Key distinction</strong><p>${esc(g.hook)}</p></div>
-        <p class="key-terms">${t.k.map(k=>`<span>${esc(k)}</span>`).join(" ")}</p>
-        <h3>Check your understanding</h3><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div>
+        ${teachingSteps(t)}
+        ${teachingVisual(window.LORE_VISUAL?.sectionVisuals[t.id])}
+        ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box compact-example"><strong>Picture this</strong><p>${esc(t.e)}</p></div>`}
+        ${S.lang!=="english"?`<div class="plain-language tutor-taglish"><strong>Sa madaling salita</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
+        ${deepNotes(t)}
+        ${academicRecap(t)}
+        <div class="remember-box compact-takeaway"><strong>Remember</strong><p>${esc(g.hook)}</p></div>
+        <details class="concept-check"><summary>Try a quick understanding check</summary><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div></details>
         <details class="lesson-writing"><summary>Written practice and model answer</summary>${written(t,"lesson-"+t.id)}</details>
         ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(t)}</details>`:""}
         <div class="row space">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`)}${btn("↑ Lesson contents","moduleOutline")}</div>

@@ -241,24 +241,45 @@ function visualImages(){
  });
 }
 
+/* Present reasoning in small, complete units instead of repeated walls of prose. */
+function readablePoints(note){
+ const s=String(note).trim();
+ const pieces=s.split(/(?<=[.!?])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
+ return pieces.length>1?pieces:[s];
+}
+function teachingSteps(t){
+ const points=window.LORE_TEACHING?.[t.id]||[t.guide.explain,t.d,t.guide.hook];
+ return '<div class="tutor-explanation"><p class="tutor-lead">'+esc(points[0])+'</p><div class="tutor-steps"><div><span class="tutor-label">HOW IT WORKS</span><p>'+esc(points[1])+'</p></div><div><span class="tutor-label">WHAT TO NOTICE</span><p>'+esc(points[2])+'</p></div></div></div>';
+}
+function deepNotes(t){
+ if(!t.reading?.length)return "";
+ return '<section class="reading-depth"><h3>Go deeper</h3><div class="depth-groups">'+t.reading.map((note,i)=>'<div class="depth-group"><span class="depth-marker" aria-hidden="true">'+(i+1)+'</span><ul>'+readablePoints(note).map(p=>'<li>'+esc(p)+'</li>').join("")+'</ul></div>').join("")+'</div></section>';
+}
+function academicRecap(t){
+ return '<details class="academic-recap"><summary>Formal definition &amp; academic wording</summary><div class="academic-content"><p class="formal-definition">'+esc(t.d)+'</p><p>'+esc(t.guide.explain)+'</p><p class="key-terms">'+t.k.map(k=>'<span>'+esc(k)+'</span>').join(" ")+'</p></div></details>';
+}
+function synthesisReading(route){
+ return '<details class="synthesis-reading"><summary>How these ideas connect · full explanation</summary><div>'+route.synthesis.paragraphs.map(p=>'<ul class="synthesis-points">'+readablePoints(p).map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>').join("")+'</div></details>';
+}
+
 function lessonView(){
   const active=get(lesson)||pool()[0],route=trailFor(active),topics=trailLessons(route),{previous,next}=adjacentLessons(active);
   V.innerHTML=`<section class="card lesson-page module-page">
     <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
     <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>${teachingPortraits(route.ids[0])}
     <nav id="module-outline" class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
-    <div class="lesson-reading module-reading"><section class="module-overview">${teachingVisual(window.LORE_VISUAL?.moduleVisuals[route.ids[0]])}<h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
+    <div class="lesson-reading module-reading tutor-reading"><section class="module-overview">${teachingVisual(window.LORE_VISUAL?.moduleVisuals[route.ids[0]])}${synthesisReading(route)}</section>${topics.map((t,i)=>{
       const g=t.guide,activity=activities[t.id],check=checkFor(t);
       return `<section class="module-section lesson-section" id="concept-${t.id}">
         <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
-        ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box"><strong>Consider this</strong><p>${esc(t.e)}</p></div>`}
-        ${teachingVisual(window.LORE_VISUAL?.sectionVisuals[t.id])}<h3>Understand the idea</h3><p>${esc(g.explain)}</p>
-        ${S.lang!=="english"?`<div class="plain-language"><strong>In Taglish</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
-        <p class="formal-definition">${esc(t.d)}</p>
-        ${t.reading?.length?`<h3>Study in depth</h3>${t.reading.map(note=>`<p>${esc(note)}</p>`).join("")}`:""}
-        <div class="remember-box"><strong>Key distinction</strong><p>${esc(g.hook)}</p></div>
-        <p class="key-terms">${t.k.map(k=>`<span>${esc(k)}</span>`).join(" ")}</p>
-        <h3>Check your understanding</h3><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div>
+        ${teachingSteps(t)}
+        ${teachingVisual(window.LORE_VISUAL?.sectionVisuals[t.id])}
+        ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box compact-example"><strong>Picture this</strong><p>${esc(t.e)}</p></div>`}
+        ${S.lang!=="english"?`<div class="plain-language tutor-taglish"><strong>Sa madaling salita</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
+        ${deepNotes(t)}
+        ${academicRecap(t)}
+        <div class="remember-box compact-takeaway"><strong>Remember</strong><p>${esc(g.hook)}</p></div>
+        <details class="concept-check"><summary>Try a quick understanding check</summary><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div></details>
         <details class="lesson-writing"><summary>Written practice and model answer</summary>${written(t,"lesson-"+t.id)}</details>
         ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(t)}</details>`:""}
         <div class="row space">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`)}${btn("↑ Lesson contents","moduleOutline")}</div>
