@@ -1,4 +1,4 @@
-/* Original summaries and interactive study examples. */
+/* Original summaries and expanded study explanations. */
 window.LORE_DATA = [
   {
     "id": 200,
@@ -468,7 +468,8 @@ window.LORE_DATA = [
     "reading": [
       "Intensity is how strong the pleasure or pain is; duration is how long it lasts; certainty is its likelihood; proximity (propinquity) is how soon it occurs.",
       "Fecundity concerns the likelihood of further experiences of the same kind following the first experience. Purity concerns the likelihood that it is not followed by an opposite experience, such as pleasure followed by pain. Extent is the number of people affected.",
-      "Compare an enjoyable school event with a long-term tutoring program. The event may give immediate pleasure to many; tutoring may yield delayed benefits that continue and generate further benefits. The dimensions help structure comparison, not guarantee that every form of welfare can be measured with exact units."
+      "Compare an enjoyable school event with a long-term tutoring program. The event may give immediate pleasure to many; tutoring may yield delayed benefits that continue and generate further benefits. The dimensions help structure comparison, not guarantee that every form of welfare can be measured with exact units.",
+      "Worked comparison: a free concert provides short-lived enjoyment, while tutoring may yield delayed benefits that last months. Intensity asks how strong pleasure or pain is; duration how long; certainty how likely; proximity how soon. Fecundity concerns further experiences of the same kind, such as learning opening opportunities for further satisfaction; purity concerns avoiding an opposite experience, such as enjoyment followed by exhaustion. Extent asks how many people are affected. A large extent does not settle the comparison."
     ]
   },
   {
@@ -773,7 +774,8 @@ window.LORE_DATA = [
     },
     "reading": [
       "Thompson connects the postulates to the experience of moral obligation. Freedom is presupposed by responsible choice; God and immortality concern the possibility of the highest good, in which virtue and happiness are reconciled. These are practical postulates rather than theoretical proofs or experimental discoveries.",
-      "Kant distinguishes phenomena, things as experienced through our senses and organized by our understanding, from noumena, things considered independently of that experience. His account allows us to consider human action causally as an appearance and morally from the standpoint of rational freedom. A priori knowledge is independent of particular experience; synthetic a priori judgments are informative yet not derived from observation alone. This is part of the philosophical background, not another formulation of the moral law."
+      "Kant distinguishes phenomena, things as experienced through our senses and organized by our understanding, from noumena, things considered independently of that experience. His account allows us to consider human action causally as an appearance and morally from the standpoint of rational freedom. A priori knowledge is independent of particular experience; synthetic a priori judgments are informative yet not derived from observation alone. This is part of the philosophical background, not another formulation of the moral law.",
+      "Freedom is presupposed by morally responsible agency. Immortality relates to continued moral progress, and God to the possibility of reconciling virtue and happiness in the highest good. These are distinct practical postulates, not empirical findings or reasons to act merely for reward."
     ]
   },
   {
@@ -1365,7 +1367,8 @@ window.LORE_DATA = [
       "Utility, rights and care (§§4.4–4.6). Utility compares effects on future welfare. A rights approach asks what basic interests deserve protection. Care asks what it means to sustain relationships and conditions for people who depend on us.",
       "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit.",
       "Des Jardins distinguishes three objections to responsibility for future people. Ignorance: we cannot know exactly who will exist or what they will need; nevertheless, basic conditions such as clean air and water are reasonably foreseeable. Disappearing beneficiaries: choosing another policy may change which people are born, complicating a claim that a particular future individual was harmed. Temporal location: future people do not yet exist, raising the question of whether present obligations can be owed to them.",
-      "Compare utility, which weighs future welfare; rights, which ask what basic protections future people should have; and care, which considers responsibilities across dependent relationships. Sustainable living also requires attention to consumption and distribution rather than population alone."
+      "Compare utility, which weighs future welfare; rights, which ask what basic protections future people should have; and care, which considers responsibilities across dependent relationships. Sustainable living also requires attention to consumption and distribution rather than population alone.",
+      "The argument from ignorance confuses precise future preferences with foreseeable basic needs. We cannot know specific future identities, but can reasonably anticipate the need for clean air and water. Des Jardins compares this with responsibility for foreseeable, avoidable future harm even when the victims are unknown."
     ],
     "guide": {
       "q": "A decision benefits people today but leaves preventable environmental damage for future generations. What is morally relevant?",
@@ -1637,7 +1640,8 @@ window.LORE_DATA = [
       "hook": "Ask whose circumstances the theory assumes."
     },
     "reading": [
-      "Lindemann examines the idealized agents underlying contract theory, utilitarianism and Kantian ethics: independent contractors, planners of welfare, and autonomous rational agents. These pictures can illuminate some moral problems while leaving dependency, unequal bargaining power and caregiving at the margins. Her question is not simply whether a theory can logically accommodate an example, but whether its dominant practice has actually attended to such experiences."
+      "Lindemann examines the idealized agents underlying contract theory, utilitarianism and Kantian ethics: independent contractors, planners of welfare, and autonomous rational agents. These pictures can illuminate some moral problems while leaving dependency, unequal bargaining power and caregiving at the margins. Her question is not simply whether a theory can logically accommodate an example, but whether its dominant practice has actually attended to such experiences.",
+      "Lindemann identifies three recurring pictures: the moral person, society, and reason. Does the model person appear independent of relationships? Does it assume a fair society? Does the favored kind of reasoning leave out knowledge of concrete needs? The criticism is about recurrent emphases and actual neglect, not a proof that a theory could never address such experiences."
     ]
   },
   {
@@ -1849,7 +1853,8 @@ window.LORE_DATA = [
     "reading": [
       "Jennings develops this method within Christian ethics. He understands neighbor-love as a practical commitment to the dignity and welfare of other people. Justice and mercy give it direction, especially when someone is vulnerable.",
       "In Jennings's concluding ethical-method discussion, neighbor-love is not simply a sympathetic feeling: it concerns actions that support another person's dignity and welfare. Justice and mercy give this commitment practical content. Improvisation is contextual judgment in circumstances that general rules do not fully anticipate, guided by ethical commitments rather than arbitrary preference.",
-      "When power is unequal, pay particular attention to vulnerability, the freedom to refuse, and protection against exploitation. Discuss relationships between consenting adults respectfully and distinguish interpretation of the author's framework from endorsement of every position in a text."
+      "When power is unequal, pay particular attention to vulnerability, the freedom to refuse, and protection against exploitation. Discuss relationships between consenting adults respectfully and distinguish interpretation of the author's framework from endorsement of every position in a text.",
+      "For Jennings, following rules cannot ensure that actions avoid harm or remove the need to make responsible decisions. Justice and mercy direct responsible improvisation toward the dignity and welfare of others, especially those whose social circumstances make them vulnerable."
     ],
     "optional": false,
     "guide": {

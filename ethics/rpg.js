@@ -46,7 +46,7 @@ function go(m) {
 }
 function openLesson(id){const x=get(id);if(!x||(!S.optional&&x.optional))return;lesson=x.id;group=x.g;trailIndex=routes[group].indexOf(trailFor(x));S.last=lesson;S.visited=true;save();go("lesson");if(trailLessons(trailFor(x))[0].id!==id)document.getElementById("concept-"+id)?.scrollIntoView({block:"start",behavior:"instant"});}
 function home(){
-const x=(get(S.last)||pool()[0]),a=trailLessons(trailFor(x)),n=a.filter(y=>S.seen[y.id]).length;
+const x=(pool().find(t=>t.id===S.last)||pool()[0]),a=trailLessons(trailFor(x)),n=a.filter(y=>S.seen[y.id]).length;
 V.innerHTML='<section class="home-paper"><h1>'+ (displayView==="minimal"?"Ethics Study Guide":copy("Ethics Reviewer","Welcome, Scholar!"))+'</h1><div class="divider">✦</div><p class="sub">'+copy("Pick up where you left off.","Continue your Ethics journey.")+'</p><div class="main-actions"><button type="button" data-act="nav" data-to="chapters"><span class="art art-book" aria-hidden="true"></span><strong>Study Map</strong><small>'+copy("Pick a lesson.","Pick a theory and follow its trail.")+'</small></button><button type="button" data-act="nav" data-to="challenge" class="challenge"><span class="art art-swords" aria-hidden="true"></span><strong>'+copy("Practice","Challenge")+'</strong><small>'+copy("Take a quiz or a mock exam.","Test your understanding through quests.")+'</small></button></div><div class="home-review">'+reviewButton()+ '</div><div class="continue-title"><h2>Continue Learning</h2>'+btn("Study Map →","nav",'data-to="chapters"')+'</div><div class="continue-card"><span class="art art-temple" aria-hidden="true"></span><div class="continue-info"><div class="small muted">'+lessonLabel(x)+" · "+titles[x.g]+'</div><h3>'+esc(trailFor(x).name)+'</h3>'+meter(pct(n,a.length))+'<small class="muted">Lesson progress · '+pct(n,a.length)+'%</small></div>'+btn("▶","open",'data-id="'+x.id+'" aria-label="Continue learning"')+'</div></section>';
 }
 function challenge(){
@@ -96,22 +96,21 @@ const reviewButton=()=>btn(S.review && S.review.phase<3?"Continue 10-minute revi
 const visited=()=>S.visited||Boolean(S.seen[S.last])||S.last!==D[0].id;
 
 function chapters(){
-  const last=get(S.last)||D[0];
-  V.innerHTML=`<section class="card map-page consolidated-map">
-    <div class="row space map-heading"><h1>Study</h1>${reviewButton()}</div>
-    <p class="map-intro">Follow 17 complete lessons, grouped by theory. Each lesson contains its explanations, examples and activities in one place.</p>
-    <div class="row map-tools">${btn(visited()?"Continue learning":"Start learning","open",`data-id="${visited()?last.id:coreOrder[0].id}"`,"primary")}${btn("Find a concept","nav",'data-to="quick"')}${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}</div>
-    <div class="module-chapters">${routes.map((region,index)=>`<section class="module-chapter" id="chapter-${index}">
-       <h2><span class="eyebrow">Chapter ${index+1}</span> ${esc(titles[index])}</h2>
-       <div class="module-list">${region.map(route=>{const topics=trailLessons(route),next=topics.find(t=>!S.seen[t.id])||topics[0],done=topics.filter(t=>S.seen[t.id]).length;return btn(studyIcon(route.icon)+`<span class="module-card-text"><small>LESSON ${moduleNumber(route)}</small><strong>${esc(route.name)}</strong><span>${esc(route.intro)}</span><small>${done}/${topics.length} concepts studied</small></span><span class="module-arrow" aria-hidden="true">→</span>`,"open",`data-id="${next.id}"`,"module-card");}).join("")}</div>
-    </section>`).join("")}</div>
-    <div class="row">${btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"')}</div>
-  </section>`;
+ const last=pool().find(t=>t.id===S.last)||D[0];
+ V.innerHTML=`<section class="card map-page consolidated-map">
+ <div class="row space map-heading"><h1>Study</h1>${reviewButton()}</div>
+ <p class="map-intro">17 complete lessons in six chapters. Choose a chapter, then a lesson. All related concepts are together.</p>
+ <div class="row map-tools">${btn(visited()?"Continue learning":"Start learning","open",'data-id="'+(visited()?last.id:coreOrder[0].id)+'"',"primary")}${btn("Find a concept","nav",'data-to="quick"')}${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}</div>
+ <nav class="chapter-tabs" aria-label="Choose chapter">${titles.map((title,i)=>btn('<small>Chapter '+(i+1)+'</small><strong>'+esc(title)+'</strong>',"group",'data-g="'+i+'" aria-pressed="'+(i===group)+'" aria-controls="chapter-content"',i===group?"active":"")).join("")}</nav>
+ <section id="chapter-content" class="module-chapter"><h2 id="chapter-title" tabindex="-1"><span class="eyebrow">Chapter ${group+1} of 6</span>${esc(titles[group])}</h2><div class="module-list">${routes[group].map(route=>{const topics=trailLessons(route),next=topics.find(t=>!S.seen[t.id])||topics[0],done=topics.filter(t=>S.seen[t.id]).length;return btn(studyIcon(route.icon)+`<span class="module-card-text"><small>LESSON ${moduleNumber(route)} · ${done===topics.length?"Completed":done+"/"+topics.length+" sections studied"}</small><strong>${esc(route.name)}</strong><span>${esc(route.intro)}</span></span><span class="module-arrow" aria-hidden="true">→</span>`,"open",'data-id="'+next.id+'"',"module-card");}).join("")}</div></section>
+ <div class="row space">${group>0?btn("← Previous chapter","group",'data-g="'+(group-1)+'"'):"<span></span>"}${group<5?btn("Next chapter →","group",'data-g="'+(group+1)+'"',"primary"):""}</div>
+ ${group===2?btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"'):""}
+ </section>`;
 }
 function selectRegion(index){
-  group=index;trailIndex=-1;
-  if(mode!=="chapters")go("chapters");
-  document.getElementById("chapter-"+index)?.scrollIntoView({block:"start",behavior:"instant"});
+ if(!Number.isInteger(index)||!routes[index])return;
+ group=index;trailIndex=-1;
+ if(mode!=="chapters")go("chapters");else{chapters();$("#chapter-title")?.focus({preventScroll:true});}
 }
 function startReview() {
   if(!S.review||S.review.phase===3){
@@ -228,8 +227,8 @@ function lessonView(){
   V.innerHTML=`<section class="card lesson-page module-page">
     <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
     <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>
-    <nav class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
-    <div class="lesson-reading module-reading">${topics.map((t,i)=>{
+    <nav id="module-outline" class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
+    <div class="lesson-reading module-reading"><section class="module-overview"><h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
       const g=t.guide,activity=activities[t.id],check=checkFor(t);
       return `<section class="module-section lesson-section" id="concept-${t.id}">
         <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
@@ -243,10 +242,10 @@ function lessonView(){
         <h3>Check your understanding</h3><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div>
         <details class="lesson-writing"><summary>Written practice and model answer</summary>${written(t,"lesson-"+t.id)}</details>
         ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(t)}</details>`:""}
-        <div class="row">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`,"primary")}</div>
+        <div class="row space">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`)}${btn("↑ Lesson contents","moduleOutline")}</div>
       </section>`;
     }).join("")}
-    <section class="module-end"><h2>Connect the ideas</h2><p>Before moving on, explain how the concepts in this lesson relate. Use a concrete example, distinguish the major terms, and give a justified conclusion. Revisit any section you cannot explain without looking.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${next?btn("Next lesson: "+esc(trailFor(next).name)+" →","open",`data-id="${next.id}"`,"primary"):btn("Return to study","nav",'data-to="chapters"',"primary")}</div></section>
+    <section class="module-end"><h2>Apply the whole lesson</h2><p class="written-prompt">${esc(route.synthesis.question)}</p><label for="module-answer">Your explanation</label><textarea id="module-answer" data-draft="module-${route.ids[0]}" placeholder="Explain the concepts, apply them to the case and justify your conclusion.">${esc(S.drafts["module-"+route.ids[0]]||"")}</textarea><details class="lesson-writing"><summary>Compare with a worked answer</summary><div class="answer"><p>${esc(route.synthesis.model)}</p></div></details><p class="small muted">Mark the lesson complete after studying its sections. You can revisit them anytime.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${btn(moduleDone(route)?(next?"Next lesson →":"Return to study"):(next?"Complete lesson & continue →":"Complete lesson"),"moduleFinish",`data-id="${active.id}"`,"primary")}${!moduleDone(route)&&next?btn("Next without marking complete","open",`data-id="${next.id}"`):""}</div></section>
     </div></section>`;
   for(const t of topics){if(activities[t.id])mountActivity("#activity-"+t.id,t);showModuleRecall(t);}
 }
@@ -341,6 +340,8 @@ case "bridgeRecall":
   S.comparison.answer=Number(b.dataset.choice);
   save();showRecall(bridgeCheck(),S.comparison.answer,"bridgeRecall");
   break;
+case "moduleOutline": {$("#module-outline")?.scrollIntoView({block:"start",behavior:"instant"});$("#module-outline")?.querySelector("button")?.focus({preventScroll:true});break;}
+case "moduleFinish": {const t=get(id);if(!t)break;const route=trailFor(t),{next}=adjacentLessons(t);for(const part of trailLessons(route)){if(!S.seen[part.id]){S.seen[part.id]=true;award("lesson-"+part.id,10);}}save();if(next)openLesson(next.id);else go("chapters");break;}
 case "moduleJump": {
   const section=document.getElementById("concept-"+id);if(!section)break;
   lesson=id;S.last=id;save();section.querySelector("h2").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:"instant"});break;

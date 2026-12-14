@@ -630,11 +630,14 @@ body[data-wording="simple"] :is(#xp, #xpbar) { display: none; }
 /* Consolidated chapters and continuous, substantive lessons */
 .module-chapter{margin:28px 0;scroll-margin-top:20px}.module-chapter h2{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}.module-list{display:grid;gap:10px}.module-card{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px!important;box-shadow:none!important;border:1px solid var(--edge);background:var(--panel2);min-width:0}.module-card-text{display:grid;gap:6px;flex:1;min-width:0}.module-card-text strong{font-size:20px;line-height:1.3}.module-card-text span{font-size:15px;line-height:1.55;color:var(--muted)}.module-card-text small{font-size:12px;color:var(--muted)}.module-arrow{font-size:22px;flex:none}.module-outline{border:1px solid var(--edge);padding:16px 20px;margin:20px 0;background:var(--panel2)}.module-outline ol{margin:8px 0;padding-left:24px;display:grid;gap:5px}.module-outline button{padding:5px 8px;box-shadow:none;background:transparent;border:0;text-align:left;line-height:1.45;font-size:16px}.module-outline button:hover{text-decoration:underline}.module-intro{font-size:19px;line-height:1.6;color:var(--muted)}.module-section{border-top:2px solid var(--edge);padding:28px 0!important;margin:24px 0!important;scroll-margin-top:18px}.module-reading h2{font-size:clamp(25px,3vw,32px);line-height:1.28;margin:10px 0 20px}.module-reading h3{font-size:1.12em;margin-top:24px}.module-reading p{margin:12px 0;line-height:1.75}.module-reading .formal-definition{font-weight:600}.module-section .lesson-activity{margin:14px 0 24px}.module-section .lesson-writing{margin:20px 0}.section-done{color:var(--green);font-weight:bold}.module-end{border-top:1px solid var(--edge);padding-top:24px}.module-end button{white-space:normal;text-align:left}.module-page .lesson-title{max-width:25ch}.module-reading .key-terms{line-height:1.8}.module-reading .key-terms span{display:inline-block;background:var(--panel2);padding:3px 8px;margin:2px;border:1px solid var(--edge);font-size:.8em}.module-reading .lesson-choices button{white-space:normal}.module-reading .lesson-source{font-size:13px}.module-section .row button:disabled{opacity:.75}.module-outline button:focus-visible{outline:2px solid var(--green)}
 @media(max-width:600px){.module-card{padding:12px!important;gap:8px}.module-card-text strong{font-size:18px}.module-card-text span{font-size:14px}.module-arrow{display:none}.module-outline{padding:12px}.module-section{padding:20px 0!important}.module-intro{font-size:17px}}
+</style><style>
+/* Direct chapter navigation and integrative writing. */
+.chapter-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:24px 0 8px}.chapter-tabs button{min-width:0;text-align:left;padding:12px;display:flex;flex-direction:column;gap:5px;box-shadow:none;border:1px solid var(--edge);background:var(--panel2);font-family:inherit;white-space:normal;line-height:1.35}.chapter-tabs button small{font-size:12px;color:var(--muted)}.chapter-tabs button strong{font-size:15px}.chapter-tabs button.active,.chapter-tabs button[aria-pressed="true"]{background:var(--panel2);border:2px solid var(--green);color:var(--green);box-shadow:inset 0 -3px var(--green)}.module-overview{padding:20px 0 8px;border-bottom:1px solid var(--edge)}.module-overview h2{margin-top:0}.module-overview p{line-height:1.8}.module-outline{scroll-margin-top:12px}.module-end textarea{min-height:150px;width:100%;font:inherit;padding:12px;resize:vertical}.module-end .written-prompt{font-weight:650}.module-end .row,.module-section .row.space{gap:10px;flex-wrap:wrap}.chapter-tabs button:focus-visible{outline:2px solid var(--green);outline-offset:3px}@media(max-width:600px){.chapter-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.chapter-tabs button{padding:9px;min-height:68px}.chapter-tabs button strong{font-size:13px}.module-overview{padding:12px 0}.module-end textarea{min-height:130px}}
 </style></head><body data-view="minimal" data-edition="share">
 <div class="app-shell"><aside class="leftnav"><button type="button" class="brand" data-act="nav" data-to="home"><span id="reviewer-brand">Ethics Study Guide</span></button><div class="ribbon">Ethics Reviewer</div><nav class="nav" aria-label="Main navigation"><button type="button" data-mode="home"><span class="nav-symbol" aria-hidden="true">⌂</span>Home</button><button type="button" data-mode="chapters"><span class="nav-symbol" aria-hidden="true">▤</span>Study</button><button type="button" data-mode="challenge"><span class="nav-symbol" aria-hidden="true">⚔</span><span id="practice-nav-label">Practice</span></button><button type="button" data-mode="progress"><span class="nav-symbol" aria-hidden="true">▥</span>Progress</button><button type="button" data-mode="settings"><span class="nav-symbol" aria-hidden="true">⚙</span>Settings</button></nav><p class="nav-caption">By Elemewind</p></aside>
 <div class="center"><main id="view" tabindex="-1"><div class="card"><h2>Loading reviewer…</h2><p>Preparing your lessons.</p><noscript>JavaScript is required for the interactive reviewer.</noscript></div></main><footer class="footer"><p id="storage" hidden>Local save storage is unavailable. Progress may be lost on reload.</p>Independent study resources · Original practice questions · Progress saved on this browser</footer></div>
 <aside class="rightnav" aria-label="Learning progress"><section class="panel"><div class="profile-row"><strong id="level">Study progress</strong></div><div id="xpbar"></div><p id="xp" class="small" style="text-align:right;margin:4px 0">0 XP</p><p id="progress" class="small">Loading lessons…</p><div id="progressbar"></div><p id="weakcount" class="small muted"></p></section><section class="panel"><h2 id="journey-title">Topics</h2><div class="journey" id="journey"></div><p class="small muted">All chapters are open.</p></section></aside></div><script>
-/* Original summaries and interactive study examples. */
+/* Original summaries and expanded study explanations. */
 window.LORE_DATA = [
   {
     "id": 200,
@@ -1104,7 +1107,8 @@ window.LORE_DATA = [
     "reading": [
       "Intensity is how strong the pleasure or pain is; duration is how long it lasts; certainty is its likelihood; proximity (propinquity) is how soon it occurs.",
       "Fecundity concerns the likelihood of further experiences of the same kind following the first experience. Purity concerns the likelihood that it is not followed by an opposite experience, such as pleasure followed by pain. Extent is the number of people affected.",
-      "Compare an enjoyable school event with a long-term tutoring program. The event may give immediate pleasure to many; tutoring may yield delayed benefits that continue and generate further benefits. The dimensions help structure comparison, not guarantee that every form of welfare can be measured with exact units."
+      "Compare an enjoyable school event with a long-term tutoring program. The event may give immediate pleasure to many; tutoring may yield delayed benefits that continue and generate further benefits. The dimensions help structure comparison, not guarantee that every form of welfare can be measured with exact units.",
+      "Worked comparison: a free concert provides short-lived enjoyment, while tutoring may yield delayed benefits that last months. Intensity asks how strong pleasure or pain is; duration how long; certainty how likely; proximity how soon. Fecundity concerns further experiences of the same kind, such as learning opening opportunities for further satisfaction; purity concerns avoiding an opposite experience, such as enjoyment followed by exhaustion. Extent asks how many people are affected. A large extent does not settle the comparison."
     ]
   },
   {
@@ -1409,7 +1413,8 @@ window.LORE_DATA = [
     },
     "reading": [
       "Thompson connects the postulates to the experience of moral obligation. Freedom is presupposed by responsible choice; God and immortality concern the possibility of the highest good, in which virtue and happiness are reconciled. These are practical postulates rather than theoretical proofs or experimental discoveries.",
-      "Kant distinguishes phenomena, things as experienced through our senses and organized by our understanding, from noumena, things considered independently of that experience. His account allows us to consider human action causally as an appearance and morally from the standpoint of rational freedom. A priori knowledge is independent of particular experience; synthetic a priori judgments are informative yet not derived from observation alone. This is part of the philosophical background, not another formulation of the moral law."
+      "Kant distinguishes phenomena, things as experienced through our senses and organized by our understanding, from noumena, things considered independently of that experience. His account allows us to consider human action causally as an appearance and morally from the standpoint of rational freedom. A priori knowledge is independent of particular experience; synthetic a priori judgments are informative yet not derived from observation alone. This is part of the philosophical background, not another formulation of the moral law.",
+      "Freedom is presupposed by morally responsible agency. Immortality relates to continued moral progress, and God to the possibility of reconciling virtue and happiness in the highest good. These are distinct practical postulates, not empirical findings or reasons to act merely for reward."
     ]
   },
   {
@@ -2001,7 +2006,8 @@ window.LORE_DATA = [
       "Utility, rights and care (§§4.4–4.6). Utility compares effects on future welfare. A rights approach asks what basic interests deserve protection. Care asks what it means to sustain relationships and conditions for people who depend on us.",
       "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit.",
       "Des Jardins distinguishes three objections to responsibility for future people. Ignorance: we cannot know exactly who will exist or what they will need; nevertheless, basic conditions such as clean air and water are reasonably foreseeable. Disappearing beneficiaries: choosing another policy may change which people are born, complicating a claim that a particular future individual was harmed. Temporal location: future people do not yet exist, raising the question of whether present obligations can be owed to them.",
-      "Compare utility, which weighs future welfare; rights, which ask what basic protections future people should have; and care, which considers responsibilities across dependent relationships. Sustainable living also requires attention to consumption and distribution rather than population alone."
+      "Compare utility, which weighs future welfare; rights, which ask what basic protections future people should have; and care, which considers responsibilities across dependent relationships. Sustainable living also requires attention to consumption and distribution rather than population alone.",
+      "The argument from ignorance confuses precise future preferences with foreseeable basic needs. We cannot know specific future identities, but can reasonably anticipate the need for clean air and water. Des Jardins compares this with responsibility for foreseeable, avoidable future harm even when the victims are unknown."
     ],
     "guide": {
       "q": "A decision benefits people today but leaves preventable environmental damage for future generations. What is morally relevant?",
@@ -2273,7 +2279,8 @@ window.LORE_DATA = [
       "hook": "Ask whose circumstances the theory assumes."
     },
     "reading": [
-      "Lindemann examines the idealized agents underlying contract theory, utilitarianism and Kantian ethics: independent contractors, planners of welfare, and autonomous rational agents. These pictures can illuminate some moral problems while leaving dependency, unequal bargaining power and caregiving at the margins. Her question is not simply whether a theory can logically accommodate an example, but whether its dominant practice has actually attended to such experiences."
+      "Lindemann examines the idealized agents underlying contract theory, utilitarianism and Kantian ethics: independent contractors, planners of welfare, and autonomous rational agents. These pictures can illuminate some moral problems while leaving dependency, unequal bargaining power and caregiving at the margins. Her question is not simply whether a theory can logically accommodate an example, but whether its dominant practice has actually attended to such experiences.",
+      "Lindemann identifies three recurring pictures: the moral person, society, and reason. Does the model person appear independent of relationships? Does it assume a fair society? Does the favored kind of reasoning leave out knowledge of concrete needs? The criticism is about recurrent emphases and actual neglect, not a proof that a theory could never address such experiences."
     ]
   },
   {
@@ -2485,7 +2492,8 @@ window.LORE_DATA = [
     "reading": [
       "Jennings develops this method within Christian ethics. He understands neighbor-love as a practical commitment to the dignity and welfare of other people. Justice and mercy give it direction, especially when someone is vulnerable.",
       "In Jennings's concluding ethical-method discussion, neighbor-love is not simply a sympathetic feeling: it concerns actions that support another person's dignity and welfare. Justice and mercy give this commitment practical content. Improvisation is contextual judgment in circumstances that general rules do not fully anticipate, guided by ethical commitments rather than arbitrary preference.",
-      "When power is unequal, pay particular attention to vulnerability, the freedom to refuse, and protection against exploitation. Discuss relationships between consenting adults respectfully and distinguish interpretation of the author's framework from endorsement of every position in a text."
+      "When power is unequal, pay particular attention to vulnerability, the freedom to refuse, and protection against exploitation. Discuss relationships between consenting adults respectfully and distinguish interpretation of the author's framework from endorsement of every position in a text.",
+      "For Jennings, following rules cannot ensure that actions avoid harm or remove the need to make responsible decisions. Justice and mercy direct responsible improvisation toward the dignity and welfare of others, especially those whose social circumstances make them vulnerable."
     ],
     "optional": false,
     "guide": {
@@ -3292,7 +3300,15 @@ window.LORE_MAP = [
         215,
         216
       ],
-      "intro": "Distinguish moral practices, ethical arguments, facts, values and the branches of ethics."
+      "intro": "Distinguish moral practices, ethical arguments, facts, values and the branches of ethics.",
+      "synthesis": {
+        "paragraphs": [
+          "Begin with a moral belief and ask what justifies it. A practice may be widespread without being morally acceptable. Descriptive ethics reports practices, normative ethics evaluates standards, metaethics asks about moral meaning and justification, and practical ethics deals with particular problems. These questions can all arise from one decision.",
+          "Consider widespread cheating: its frequency is a fact, its fairness is a normative question, what fairness means is a metaethical question, and what a school ought to do is a practical question."
+        ],
+        "question": "Why does a widely accepted practice still need ethical justification? Distinguish the branches of ethics.",
+        "model": "Popularity describes what people do, not what they ought to do. Normative ethics evaluates the reasons for or against the practice, metaethics examines the basis of moral judgments, and practical ethics asks what should happen in the concrete situation."
+      }
     },
     {
       "name": "Choice, freedom and moral dilemmas",
@@ -3304,7 +3320,15 @@ window.LORE_MAP = [
         214,
         213
       ],
-      "intro": "Examine real alternatives, constraints, conflicting duties and the difference between intended and unintended effects."
+      "intro": "Examine real alternatives, constraints, conflicting duties and the difference between intended and unintended effects.",
+      "synthesis": {
+        "paragraphs": [
+          "Distinguish deliberation, decision, action and retrospective judgment. A person may face internal and external constraints, so assess what was realistically possible rather than merely what appears possible in hindsight. A trade-off has gains and losses; a dilemma involves serious conflicting commitments. A double bind places someone under incompatible demands, while Hobson's choice offers only one real option and Morton's fork makes opposite answers lead to the same unfavorable result.",
+          "Double effect considers the permissibility of the act, the intended effect, whether a bad effect is used as a means, and proportionality. Good intentions alone do not settle the question. Examine the circumstances and alternative actions."
+        ],
+        "question": "Analyze an unfair demand from someone in authority using the concepts of constraints, dilemmas and intention.",
+        "model": "Identify genuinely available options and distinguish a conflict of duties from a constructed trap. Consider the student's purpose, foreseeable consequences and avoidable harms. Constraints can reduce agency without removing all responsibility; a good intention alone does not justify harmful means."
+      }
     },
     {
       "name": "Seven threats to ethics",
@@ -3313,7 +3337,15 @@ window.LORE_MAP = [
         217,
         218
       ],
-      "intro": "Investigate challenges to moral truth, motivation, freedom and authority."
+      "intro": "Investigate challenges to moral truth, motivation, freedom and authority.",
+      "synthesis": {
+        "paragraphs": [
+          "The seven threats challenge different aspects of morality. The death of God questions inherited authority; relativism questions shared standards; psychological egoism challenges genuine altruism; evolutionary explanations raise questions about moral motives. Determinism challenges agency, excessive demands challenge livability, and false consciousness challenges apparently natural norms that hide power.",
+          "These are objections to examine, not conclusions to accept automatically. Explaining why a belief arose is not the same as showing whether it is justified. Feeling satisfied after helping does not establish that satisfaction was the only motive."
+        ],
+        "question": "Compare three threats to ethics and offer a response to each.",
+        "model": "Relativism challenges shared standards, but disagreement does not prove shared reasons are impossible. Egoism challenges altruism, but personal satisfaction does not establish sole motivation. Determinism questions agency; a response must explain how responsibility can operate under causal constraints."
+      }
     },
     {
       "name": "Comparing theories and constructing answers",
@@ -3322,7 +3354,15 @@ window.LORE_MAP = [
         203,
         204
       ],
-      "intro": "Build a reasoned answer rather than simply recalling a philosopher's name."
+      "intro": "Build a reasoned answer rather than simply recalling a philosopher's name.",
+      "synthesis": {
+        "paragraphs": [
+          "Ethical theories organize reasons differently. Natural law asks about purposes and goods; utilitarianism evaluates welfare consequences; Kant emphasizes rationally binding duties; contract theory examines legitimate rules; feminist ethics investigates power and relationships. Agreement on a conclusion does not mean agreement on its justification.",
+          "For constructed responses, identify the principle, explain why it matters, apply it to specific facts, and evaluate limitations when requested. Avoid giving only a philosopher's name or an unsupported personal opinion."
+        ],
+        "question": "Compare two theories using a student's decision to report cheating.",
+        "model": "A utilitarian considers trust, fairness and likely effects on welfare. A Kantian asks whether deception is a defensible universal policy and whether it respects others as rational agents. Both might oppose cheating for different reasons."
+      }
     }
   ],
   [
@@ -3334,7 +3374,15 @@ window.LORE_MAP = [
         11,
         12
       ],
-      "intro": "Explore Christian revelation, rationally understood purposes, moral goods and their application."
+      "intro": "Explore Christian revelation, rationally understood purposes, moral goods and their application.",
+      "synthesis": {
+        "paragraphs": [
+          "Thompson distinguishes Christian morality based on revelation from natural law's rational recognition of goods and purposes. Aquinas draws on Aristotle's purposive account of nature without rejecting revelation. Efficient causes explain what produces an event; final causes explain the end toward which it is directed. Natural law connects goodness with appropriate human ends, rather than equating whatever occurs naturally with what is morally right.",
+          "Casuistry applies general precepts to particular circumstances. The appeal of stable rational principles depends on a defensible understanding of human goods; disagreement about purposes and competing goods makes application difficult."
+        ],
+        "question": "Explain how final causes relate to moral precepts and assess the objection that disease is natural.",
+        "model": "Aquinas connects morality to goods and ends appropriate to human nature, identified through reason. General principles guide particular decisions. Disease being natural does not make it good: treatment can protect life. A deeper objection asks whether the proposed natural ends justify the moral standards."
+      }
     },
     {
       "name": "Social contract theory and justice",
@@ -3346,7 +3394,15 @@ window.LORE_MAP = [
         13,
         104
       ],
-      "intro": "Compare security, rights, collective self-rule and impartial justice."
+      "intro": "Compare security, rights, collective self-rule and impartial justice.",
+      "synthesis": {
+        "paragraphs": [
+          "Hobbes explains agreement through insecurity without common authority; Locke stresses consent, natural rights and law above rulers; Rousseau connects legitimate authority to the general will oriented toward the common good. Rawls models impartial selection of principles by withholding knowledge of one's own position. The contrast concerns what legitimizes rules, not whether rules should exist.",
+          "Imagine a shared water supply. Hobbes asks about enforcement and security, Locke about rights and limits on authority, Rousseau about the common good rather than private advantage, and Rawls about what rules are fair without knowing your own circumstances."
+        ],
+        "question": "Compare Hobbes, Locke, Rousseau and Rawls on the justification of fair social rules.",
+        "model": "Hobbes emphasizes security; Locke emphasizes consent and protection of rights; Rousseau emphasizes collective self-rule oriented to the common good; Rawls models impartial choice through the original position and veil of ignorance."
+      }
     },
     {
       "name": "Self-interest, sympathy and Hume",
@@ -3355,7 +3411,15 @@ window.LORE_MAP = [
         14,
         105
       ],
-      "intro": "Distinguish mutual advantage from moral concern and ask what motivates ethical action."
+      "intro": "Distinguish mutual advantage from moral concern and ask what motivates ethical action.",
+      "synthesis": {
+        "paragraphs": [
+          "Mutual self-interest explains why agreement may be beneficial to cooperating people. That does not establish psychological egoism. Hume's moral-sentiment account gives sympathy and benevolence a central role in moral evaluation and motivation. Reason supplies knowledge of circumstances and effective means but is not the whole account of moral concern.",
+          "An anonymous helper may be moved by sympathy even if they also feel satisfaction afterward. Separate an action's benefit to the agent from the motive that explains it."
+        ],
+        "question": "Contrast mutual advantage with moral sentiment and explain reason's role.",
+        "model": "Mutual advantage can explain cooperation for security or benefit. Hume emphasizes sentiments such as sympathy while reason informs us about facts and means. The approaches address different motivations; benefiting from an action does not prove selfishness."
+      }
     }
   ],
   [
@@ -3373,7 +3437,15 @@ window.LORE_MAP = [
         109,
         19
       ],
-      "intro": "Develop the principle of utility, learn the calculus, compare variants, apply the theory and examine its limitations."
+      "intro": "Develop the principle of utility, learn the calculus, compare variants, apply the theory and examine its limitations.",
+      "synthesis": {
+        "paragraphs": [
+          "Utilitarianism evaluates available actions through consequences for the welfare of all affected. Bentham's calculus offers seven dimensions for comparing pleasure and pain; Mill considers quality as well as quantity. Act, rule, preference and motive approaches differ in what they evaluate, while remaining consequentialist. The calculus structures reasoning; it does not make uncertain welfare exactly measurable.",
+          "Rachels applies the approach to euthanasia, marijuana policy and nonhuman animals. Study the author's reasoning about suffering, interests, empirical assumptions and alternatives. Justice objections ask whether aggregate benefits might justify sacrificing an innocent individual; a rule-based response appeals to the consequences of protecting trustworthy institutions."
+        ],
+        "question": "Evaluate the claim that a policy benefiting the greatest number must be morally right. Use Bentham, Mill and a criticism.",
+        "model": "Headcount is only one dimension. Severity, duration, probability and later effects may outweigh the number helped. Mill also considers quality. Rights and justice objections ask whether aggregate welfare can justify injustice. A consequentialist may defend protective rules by their long-term benefits, but the objection needs evaluation."
+      }
     },
     {
       "name": "Kantian ethics: duty, reason and moral law",
@@ -3384,7 +3456,15 @@ window.LORE_MAP = [
         21,
         111
       ],
-      "intro": "Understand good will, imperatives, autonomy, the formulations of the moral law and the postulates."
+      "intro": "Understand good will, imperatives, autonomy, the formulations of the moral law and the postulates.",
+      "synthesis": {
+        "paragraphs": [
+          "Kant distinguishes acting in accordance with duty from acting from duty: the same outward action can have different determining motives. A hypothetical imperative depends on a goal; a categorical imperative binds independently of personal desires. Test the maxim by universal law, humanity as an end, and rational legislation in a kingdom of ends. Autonomy means rational self-legislation, not doing anything one wants.",
+          "The postulates of freedom, God and immortality relate to practical reason and the highest good, not experimental proof. Thompson relates moral obligation to Kant's philosophical distinction between experienced phenomena and things considered independently of experience. Kant's approach offers consistency and respect for persons, but raises questions about rigidity in difficult situations."
+        ],
+        "question": "A lie would produce a benefit. Compare Kantian and utilitarian evaluation and identify a criticism of Kant.",
+        "model": "Kant tests whether the maxim can be universally willed and whether deception respects agency. A false promise relies on trust that its universal adoption would undermine. A utilitarian compares expected welfare effects, including trust. Kant's approach may be criticized when adherence to duty appears to cause preventable harm."
+      }
     }
   ],
   [
@@ -3397,7 +3477,15 @@ window.LORE_MAP = [
         112,
         24
       ],
-      "intro": "Explore the crisis of inherited values, ressentiment, asceticism and life affirmation."
+      "intro": "Explore the crisis of inherited values, ressentiment, asceticism and life affirmation.",
+      "synthesis": {
+        "paragraphs": [
+          "Nietzsche diagnoses a crisis of inherited values in the death of God and responds with revaluation, self-overcoming and affirmation of life. Master and slave morality describe affirmative and reactive ways of creating values; ressentiment is central to the latter. Ascetic ideals are criticized for devaluing earthly life.",
+          "The Übermensch represents self-overcoming and value creation; eternal recurrence invites reflection on whether one can affirm life as it is. An unresolved ethical challenge is how to assess new values and avoid domination. These concepts are not instructions to harm other people."
+        ],
+        "question": "Connect the death of God, self-overcoming and eternal recurrence. Evaluate the ethical challenge.",
+        "model": "The loss of inherited authority raises the problem of grounding values. Revaluation and self-overcoming challenge passive conformity; eternal recurrence tests life affirmation. A difficulty is how to justify newly created values and prevent abuse."
+      }
     },
     {
       "name": "Existentialism: freedom, authenticity and responsibility",
@@ -3410,7 +3498,15 @@ window.LORE_MAP = [
         116,
         26
       ],
-      "intro": "Compare Kierkegaard, Heidegger, Sartre and Beauvoir through choice and situated freedom."
+      "intro": "Compare Kierkegaard, Heidegger, Sartre and Beauvoir through choice and situated freedom.",
+      "synthesis": {
+        "paragraphs": [
+          "Existential approaches begin from concrete existence. Kierkegaard emphasizes lived commitment; Heidegger examines situated being-in-the-world, finitude and authenticity. Sartre emphasizes the responsibility of shaping oneself through choices; bad faith denies agency by identifying completely with a fixed role.",
+          "Beauvoir connects freedom to social circumstances and other people's possibilities. Real constraints matter; responsibility is not the assumption that everyone has identical options. Ethical reflection asks how a person's projects affect others' freedom."
+        ],
+        "question": "A worker says an unfair custom is unavoidable because of their role. Analyze using Sartre and Beauvoir.",
+        "model": "Sartre asks whether identifying with a role is evasion of agency. Beauvoir adds that social structures genuinely constrain choices and that actions affect others' freedom. Identify actual alternatives and pressures rather than assuming either unlimited freedom or no responsibility."
+      }
     }
   ],
   [
@@ -3424,7 +3520,15 @@ window.LORE_MAP = [
         118,
         32
       ],
-      "intro": "Distinguish evidence from value judgments and apply ethical theories to environmental policy."
+      "intro": "Distinguish evidence from value judgments and apply ethical theories to environmental policy.",
+      "synthesis": {
+        "paragraphs": [
+          "Science describes environmental effects, but cannot by itself determine acceptable risk, justified burdens or duties. Des Jardins uses ethical theories to organize these judgments. Utility considers welfare, rights approaches consider protected interests, and justice asks how costs and benefits are distributed. Property rights do not automatically settle claims about harm.",
+          "Ethical disagreement does not establish that every judgment is equally defensible. Clarify values, identify affected groups, examine evidence, and consider alternatives."
+        ],
+        "question": "Evaluate a development project that creates jobs but exposes nearby residents to pollution.",
+        "model": "Utility compares benefits with health and ecological costs. Rights reasoning asks whether residents' interests are protected. Environmental justice examines unequal burdens and participation. Factual evidence is necessary but must be connected to justified values."
+      }
     },
     {
       "name": "Nature's moral value and environmental perspectives",
@@ -3439,7 +3543,15 @@ window.LORE_MAP = [
         34,
         122
       ],
-      "intro": "Compare human-centered, life-centered and ecosystem-centered ethical reasoning, land ethics and animal ethics."
+      "intro": "Compare human-centered, life-centered and ecosystem-centered ethical reasoning, land ethics and animal ethics.",
+      "synthesis": {
+        "paragraphs": [
+          "Fang and colleagues distinguish anthropocentric, biocentric and ecocentric value systems by what counts morally: human interests, living organisms, and ecological wholes respectively. Leopold's land ethic expands the moral community to soils, water, plants and animals. Instrumental value means usefulness; intrinsic value means worth in itself.",
+          "A forest may be protected for human water security, the value of organisms, or ecosystem integrity. Similar conclusions can have different reasons. Deep ecology challenges human-centered domination, while animal ethics considers individual animals' treatment; ecological integrity and individual welfare can sometimes conflict."
+        ],
+        "question": "Compare the three environmental perspectives using a forest conservation decision.",
+        "model": "Anthropocentrism protects the forest for human needs; biocentrism recognizes individual living beings' value; ecocentrism considers the wider system, including nonliving elements and relationships. Moral standing shapes which interests count directly."
+      }
     },
     {
       "name": "Responsibilities to future generations",
@@ -3447,7 +3559,15 @@ window.LORE_MAP = [
       "ids": [
         33
       ],
-      "intro": "Examine obligations across generations, objections, rights, care and sustainable living."
+      "intro": "Examine obligations across generations, objections, rights, care and sustainable living.",
+      "synthesis": {
+        "paragraphs": [
+          "Des Jardins considers three challenges to duties toward future generations: ignorance of future people and needs, disappearing beneficiaries (different policies may lead to different people existing), and temporal location (future people do not yet exist). Distinguish these arguments rather than treating them as one claim.",
+          "Clean air and water are foreseeable basic needs even when specific identities are unknown. Utility weighs future welfare, rights address basic protections, and care examines intergenerational responsibility. Sustainable living concerns consumption, distribution and ecological conditions, not population alone."
+        ],
+        "question": "Respond to the argument from ignorance and compare utility with rights reasoning.",
+        "model": "Uncertainty about identities does not erase foreseeable basic needs or avoidable harm. Utility considers future welfare along with present welfare; rights reasoning stresses protections for basic interests even when beneficiaries cannot yet be identified."
+      }
     }
   ],
   [
@@ -3465,7 +3585,15 @@ window.LORE_MAP = [
         39,
         126
       ],
-      "intro": "Understand gendered power, structural inequality, identity and feminist criticisms of moral theory."
+      "intro": "Understand gendered power, structural inequality, identity and feminist criticisms of moral theory.",
+      "synthesis": {
+        "paragraphs": [
+          "Lindemann treats feminist ethics as a way of doing ethics through the analysis of gendered power. Description investigates actual practices; prescription evaluates what should change. Gender-neutral wording may conceal unequal conditions. Androcentrism treats men's experience as the norm; the dilemma of difference asks how both ignoring and emphasizing difference can reproduce disadvantage.",
+          "Intersectionality examines interacting systems of disadvantage, while counterstories challenge narratives that damage social identity. Lindemann's criticism of standard theories examines their recurring pictures of the person, society and reason. The PowerPoint Problem concerns systematic exclusion of experiences and moral concerns, not simply bad presentation."
+        ],
+        "question": "Explain why equal wording can perpetuate oppression, using the dilemma of difference and PowerPoint Problem.",
+        "model": "Identical requirements can reproduce inequality when they assume privileged circumstances. Ignoring difference can conceal barriers; highlighting it may stigmatize. Dominant ethical frameworks may repeatedly neglect those experiences. Feminist ethics examines actual power and context before prescribing a remedy."
+      }
     },
     {
       "name": "Care ethics and feminist responsibility",
@@ -3475,7 +3603,15 @@ window.LORE_MAP = [
         128,
         40
       ],
-      "intro": "Explore relationships, dependency, the distribution of obligations and unequal power."
+      "intro": "Explore relationships, dependency, the distribution of obligations and unequal power.",
+      "synthesis": {
+        "paragraphs": [
+          "Care ethics emphasizes particular needs, relationships and competent responsiveness. Care is not simply affection; it involves judgment and attention to both dependent people and caregivers. Feminist responsibility ethics also asks how obligations, power and accountability are distributed in actual social practices.",
+          "In a family where one person carries all caregiving, ask both what care is needed and why the work falls disproportionately on one member. Responsibility may arise from the power to affect another's vulnerability."
+        ],
+        "question": "Compare care ethics and feminist responsibility ethics in an unequal caregiving arrangement.",
+        "model": "Care ethics attends to actual needs, relationships and responsive support. Responsibility ethics examines the allocation of obligations, authority and accountability. Together they address immediate needs and unfair burdens."
+      }
     },
     {
       "name": "Queer ethics: dignity, virtue, justice and mercy",
@@ -3487,7 +3623,15 @@ window.LORE_MAP = [
         42,
         131
       ],
-      "intro": "Examine variation, assimilation, character and contextual ethical judgment."
+      "intro": "Examine variation, assimilation, character and contextual ethical judgment.",
+      "synthesis": {
+        "paragraphs": [
+          "Jennings begins from the legitimacy of same-sex relationships and questions inclusion conditional on conformity to dominant norms. Variation alone is not moral wrongdoing; ethical judgment considers actual conduct and character. His queer perspective challenges marginalization without granting unrestricted moral permission.",
+          "In the concluding excursus, neighbor-love is a practical commitment to others' dignity and welfare, given direction by justice and mercy. Conscientious improvisation is responsible judgment in contexts that rules cannot fully anticipate. Dialogue and attention to vulnerability help expose unequal power and possible harms."
+        ],
+        "question": "How can Jennings affirm variation while requiring ethical responsibility? Explain justice, mercy and improvisation.",
+        "model": "He rejects conformity as the sole measure of moral worth, while evaluating actual conduct through dignity, welfare and justice. Neighbor-love requires practical concern for vulnerable people. Improvisation means applying ethical commitments responsibly in particular circumstances, not ignoring all standards."
+      }
     }
   ]
 ];
@@ -3558,7 +3702,7 @@ function go(m) {
 }
 function openLesson(id){const x=get(id);if(!x||(!S.optional&&x.optional))return;lesson=x.id;group=x.g;trailIndex=routes[group].indexOf(trailFor(x));S.last=lesson;S.visited=true;save();go("lesson");if(trailLessons(trailFor(x))[0].id!==id)document.getElementById("concept-"+id)?.scrollIntoView({block:"start",behavior:"instant"});}
 function home(){
-const x=(get(S.last)||pool()[0]),a=trailLessons(trailFor(x)),n=a.filter(y=>S.seen[y.id]).length;
+const x=(pool().find(t=>t.id===S.last)||pool()[0]),a=trailLessons(trailFor(x)),n=a.filter(y=>S.seen[y.id]).length;
 V.innerHTML='<section class="home-paper"><h1>'+ (displayView==="minimal"?"Ethics Study Guide":copy("Ethics Reviewer","Welcome, Scholar!"))+'</h1><div class="divider">✦</div><p class="sub">'+copy("Pick up where you left off.","Continue your Ethics journey.")+'</p><div class="main-actions"><button type="button" data-act="nav" data-to="chapters"><span class="art art-book" aria-hidden="true"></span><strong>Study Map</strong><small>'+copy("Pick a lesson.","Pick a theory and follow its trail.")+'</small></button><button type="button" data-act="nav" data-to="challenge" class="challenge"><span class="art art-swords" aria-hidden="true"></span><strong>'+copy("Practice","Challenge")+'</strong><small>'+copy("Take a quiz or a mock exam.","Test your understanding through quests.")+'</small></button></div><div class="home-review">'+reviewButton()+ '</div><div class="continue-title"><h2>Continue Learning</h2>'+btn("Study Map →","nav",'data-to="chapters"')+'</div><div class="continue-card"><span class="art art-temple" aria-hidden="true"></span><div class="continue-info"><div class="small muted">'+lessonLabel(x)+" · "+titles[x.g]+'</div><h3>'+esc(trailFor(x).name)+'</h3>'+meter(pct(n,a.length))+'<small class="muted">Lesson progress · '+pct(n,a.length)+'%</small></div>'+btn("▶","open",'data-id="'+x.id+'" aria-label="Continue learning"')+'</div></section>';
 }
 function challenge(){
@@ -3608,22 +3752,21 @@ const reviewButton=()=>btn(S.review && S.review.phase<3?"Continue 10-minute revi
 const visited=()=>S.visited||Boolean(S.seen[S.last])||S.last!==D[0].id;
 
 function chapters(){
-  const last=get(S.last)||D[0];
-  V.innerHTML=`<section class="card map-page consolidated-map">
-    <div class="row space map-heading"><h1>Study</h1>${reviewButton()}</div>
-    <p class="map-intro">Follow 17 complete lessons, grouped by theory. Each lesson contains its explanations, examples and activities in one place.</p>
-    <div class="row map-tools">${btn(visited()?"Continue learning":"Start learning","open",`data-id="${visited()?last.id:coreOrder[0].id}"`,"primary")}${btn("Find a concept","nav",'data-to="quick"')}${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}</div>
-    <div class="module-chapters">${routes.map((region,index)=>`<section class="module-chapter" id="chapter-${index}">
-       <h2><span class="eyebrow">Chapter ${index+1}</span> ${esc(titles[index])}</h2>
-       <div class="module-list">${region.map(route=>{const topics=trailLessons(route),next=topics.find(t=>!S.seen[t.id])||topics[0],done=topics.filter(t=>S.seen[t.id]).length;return btn(studyIcon(route.icon)+`<span class="module-card-text"><small>LESSON ${moduleNumber(route)}</small><strong>${esc(route.name)}</strong><span>${esc(route.intro)}</span><small>${done}/${topics.length} concepts studied</small></span><span class="module-arrow" aria-hidden="true">→</span>`,"open",`data-id="${next.id}"`,"module-card");}).join("")}</div>
-    </section>`).join("")}</div>
-    <div class="row">${btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"')}</div>
-  </section>`;
+ const last=pool().find(t=>t.id===S.last)||D[0];
+ V.innerHTML=`<section class="card map-page consolidated-map">
+ <div class="row space map-heading"><h1>Study</h1>${reviewButton()}</div>
+ <p class="map-intro">17 complete lessons in six chapters. Choose a chapter, then a lesson. All related concepts are together.</p>
+ <div class="row map-tools">${btn(visited()?"Continue learning":"Start learning","open",'data-id="'+(visited()?last.id:coreOrder[0].id)+'"',"primary")}${btn("Find a concept","nav",'data-to="quick"')}${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}</div>
+ <nav class="chapter-tabs" aria-label="Choose chapter">${titles.map((title,i)=>btn('<small>Chapter '+(i+1)+'</small><strong>'+esc(title)+'</strong>',"group",'data-g="'+i+'" aria-pressed="'+(i===group)+'" aria-controls="chapter-content"',i===group?"active":"")).join("")}</nav>
+ <section id="chapter-content" class="module-chapter"><h2 id="chapter-title" tabindex="-1"><span class="eyebrow">Chapter ${group+1} of 6</span>${esc(titles[group])}</h2><div class="module-list">${routes[group].map(route=>{const topics=trailLessons(route),next=topics.find(t=>!S.seen[t.id])||topics[0],done=topics.filter(t=>S.seen[t.id]).length;return btn(studyIcon(route.icon)+`<span class="module-card-text"><small>LESSON ${moduleNumber(route)} · ${done===topics.length?"Completed":done+"/"+topics.length+" sections studied"}</small><strong>${esc(route.name)}</strong><span>${esc(route.intro)}</span></span><span class="module-arrow" aria-hidden="true">→</span>`,"open",'data-id="'+next.id+'"',"module-card");}).join("")}</div></section>
+ <div class="row space">${group>0?btn("← Previous chapter","group",'data-g="'+(group-1)+'"'):"<span></span>"}${group<5?btn("Next chapter →","group",'data-g="'+(group+1)+'"',"primary"):""}</div>
+ ${group===2?btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"'):""}
+ </section>`;
 }
 function selectRegion(index){
-  group=index;trailIndex=-1;
-  if(mode!=="chapters")go("chapters");
-  document.getElementById("chapter-"+index)?.scrollIntoView({block:"start",behavior:"instant"});
+ if(!Number.isInteger(index)||!routes[index])return;
+ group=index;trailIndex=-1;
+ if(mode!=="chapters")go("chapters");else{chapters();$("#chapter-title")?.focus({preventScroll:true});}
 }
 function startReview() {
   if(!S.review||S.review.phase===3){
@@ -3740,8 +3883,8 @@ function lessonView(){
   V.innerHTML=`<section class="card lesson-page module-page">
     <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
     <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>
-    <nav class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
-    <div class="lesson-reading module-reading">${topics.map((t,i)=>{
+    <nav id="module-outline" class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
+    <div class="lesson-reading module-reading"><section class="module-overview"><h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
       const g=t.guide,activity=activities[t.id],check=checkFor(t);
       return `<section class="module-section lesson-section" id="concept-${t.id}">
         <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
@@ -3755,10 +3898,10 @@ function lessonView(){
         <h3>Check your understanding</h3><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div>
         <details class="lesson-writing"><summary>Written practice and model answer</summary>${written(t,"lesson-"+t.id)}</details>
         ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(t)}</details>`:""}
-        <div class="row">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`,"primary")}</div>
+        <div class="row space">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`)}${btn("↑ Lesson contents","moduleOutline")}</div>
       </section>`;
     }).join("")}
-    <section class="module-end"><h2>Connect the ideas</h2><p>Before moving on, explain how the concepts in this lesson relate. Use a concrete example, distinguish the major terms, and give a justified conclusion. Revisit any section you cannot explain without looking.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${next?btn("Next lesson: "+esc(trailFor(next).name)+" →","open",`data-id="${next.id}"`,"primary"):btn("Return to study","nav",'data-to="chapters"',"primary")}</div></section>
+    <section class="module-end"><h2>Apply the whole lesson</h2><p class="written-prompt">${esc(route.synthesis.question)}</p><label for="module-answer">Your explanation</label><textarea id="module-answer" data-draft="module-${route.ids[0]}" placeholder="Explain the concepts, apply them to the case and justify your conclusion.">${esc(S.drafts["module-"+route.ids[0]]||"")}</textarea><details class="lesson-writing"><summary>Compare with a worked answer</summary><div class="answer"><p>${esc(route.synthesis.model)}</p></div></details><p class="small muted">Mark the lesson complete after studying its sections. You can revisit them anytime.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${btn(moduleDone(route)?(next?"Next lesson →":"Return to study"):(next?"Complete lesson & continue →":"Complete lesson"),"moduleFinish",`data-id="${active.id}"`,"primary")}${!moduleDone(route)&&next?btn("Next without marking complete","open",`data-id="${next.id}"`):""}</div></section>
     </div></section>`;
   for(const t of topics){if(activities[t.id])mountActivity("#activity-"+t.id,t);showModuleRecall(t);}
 }
@@ -3853,6 +3996,8 @@ case "bridgeRecall":
   S.comparison.answer=Number(b.dataset.choice);
   save();showRecall(bridgeCheck(),S.comparison.answer,"bridgeRecall");
   break;
+case "moduleOutline": {$("#module-outline")?.scrollIntoView({block:"start",behavior:"instant"});$("#module-outline")?.querySelector("button")?.focus({preventScroll:true});break;}
+case "moduleFinish": {const t=get(id);if(!t)break;const route=trailFor(t),{next}=adjacentLessons(t);for(const part of trailLessons(route)){if(!S.seen[part.id]){S.seen[part.id]=true;award("lesson-"+part.id,10);}}save();if(next)openLesson(next.id);else go("chapters");break;}
 case "moduleJump": {
   const section=document.getElementById("concept-"+id);if(!section)break;
   lesson=id;S.last=id;save();section.querySelector("h2").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:"instant"});break;

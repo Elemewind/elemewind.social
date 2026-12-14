@@ -38,3 +38,6 @@ Use assigned textbooks and original paraphrases, cite chapters/sections, disting
 
 ## Forest interface and artwork
 The brown and forest-green pixel art frames Home, Study, Challenge, Progress, and Settings. Pixel artwork lives in `ethics/art/` and is wired through `ethics/art.css`. See `ethics/art/README.md` for replacement dimensions.
+
+## Deeper study and focused navigation
+Choose one of six chapters directly, then open a complete theory lesson. All 17 lessons include synthesis and a whole-lesson constructed-response exercise with a worked answer. Existing section activities, notes, IDs and saved progress remain. The standalone study guide has the same updates. This expands existing source-based notes, not an exhaustive new page-by-page textbook audit.
