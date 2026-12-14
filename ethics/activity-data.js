@@ -1,23 +1,4 @@
 /* Original practice situations. Keys are the existing lesson IDs. */
-function forestDiagram([people, creek, trees]) {
-  return `<svg class="forest-diagram" viewBox="0 0 488 132" aria-hidden="true" focusable="false">
-    <path class="forest-land" d="M0 110H35V101H91V112H163V105H225V114H303V103H380V109H430V98H488V132H0Z"/>
-    <path class="forest-link ${creek ? "in-view" : ""}" d="M139 75H192 M294 75H347"/>
-    <g class="forest-node ${people ? "in-view" : ""}">
-      <path d="M28 53H128V103H28Z" />
-      <path d="M19 62H36V53H49V44H62V35H94V44H107V53H120V62H137 M62 103V77H92V103" fill="none" />
-      <path d="M36 74h14v14H36z M105 74h14v14h-14z" />
-    </g>
-    <g class="forest-node ${creek ? "in-view" : ""}">
-      <path d="M201 40H288V55H260V69H245V84H278V102H212V88H227V66H243V55H201Z" />
-    </g>
-    <g class="forest-node ${trees ? "in-view" : ""}">
-      <path d="M357 85H384V111H397V85H427V71H413V50H402V29H381V50H370V71H357Z" />
-      <path d="M424 91H439V110H452V91H471V79H462V62H450V47H440V62H428V79H420Z" />
-    </g>
-  </svg>`;
-}
-
 window.LORE_ACTIVITIES = {
   201: {
     type: "classify",
@@ -255,7 +236,7 @@ window.LORE_ACTIVITIES = {
     type: "compare",
     title: "Three ways to look at one forest",
     prompt: "A proposed drainage channel would change this forest. Select a lens to see what it treats as morally significant in its own right.",
-    map: forestDiagram,
+    map: ["village", "creek", "trees"],
     options: [
       { label: "Anthropocentrism", title: "Start with the people who depend on the forest",
         feedback: "Flood protection, drinking water and livelihoods can give a human-centered view strong reasons to protect the forest.",

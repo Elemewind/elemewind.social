@@ -49,8 +49,12 @@
       buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
       const option = options[index];
       const layout = activity.flow ? "activity-flow" : activity.map ? "activity-map" : "";
+      const diagram = activity.map && option ? `<div class="activity-landscape" aria-hidden="true">
+        ${activity.map.map((sprite, i) => `<div class="landscape-tile ${option.cells[i][2] ? "in-view" : ""}">
+          <span class="art art-${escape(sprite)}"></span></div>`).join("")}
+      </div>` : "";
       output.innerHTML = option ? `${result(option.title, option.feedback)}
-      ${activity.map ? activity.map(option.cells.map(cell => Boolean(cell[2]))) : ""}
+      ${diagram}
       <dl class="activity-diagram ${layout}">
         ${option.cells.map(([label, text, emphasis]) => `
           <div class="${emphasis ? "emphasis" : ""}"><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join("")}

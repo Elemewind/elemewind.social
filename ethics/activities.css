@@ -110,22 +110,41 @@ body.light { color-scheme: dark; }
 }
 .activity-flow div + div::before { content: "→" / ""; }
 .activity-map div + div::before { content: "↔" / ""; }
-.forest-diagram {
-  display: block;
-  width: 100%;
-  max-height: 147px;
-  margin-top: 12px;
-  border-bottom: 2px solid var(--activity-edge);
+.activity-landscape {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 12px;
 }
-.forest-land { fill: var(--activity-fill); }
-.forest-node {
-  fill: var(--panel);
-  stroke: var(--muted);
-  stroke-width: 3;
+.landscape-tile {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-bottom-color: var(--edge);
 }
-.forest-node.in-view { fill: var(--activity-fill); stroke: var(--activity-accent); stroke-width: 5; }
-.forest-link { stroke: var(--muted); stroke-width: 3; stroke-dasharray: 4 6; }
-.forest-link.in-view { stroke: var(--activity-accent); stroke-width: 5; stroke-dasharray: none; }
+.landscape-tile .art {
+  width: min(100%, 108px);
+  aspect-ratio: 48 / 46;
+  opacity: .55;
+}
+.landscape-tile.in-view {
+  background: var(--activity-fill);
+  border-color: var(--activity-edge);
+  border-bottom-width: 4px;
+  padding-bottom: 1px;
+}
+.landscape-tile.in-view .art { opacity: 1; }
+.landscape-tile + .landscape-tile::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 51%;
+  width: 10px;
+  border-top: 2px dotted var(--activity-edge);
+}
+.landscape-tile.in-view + .landscape-tile.in-view::before { border-top-style: solid; }
 .activity-controls [type="range"] {
   display: block;
   min-height: 44px;

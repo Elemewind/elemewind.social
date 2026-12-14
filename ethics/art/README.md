@@ -1,16 +1,17 @@
 # Replaceable artwork
-Temporary original pixel-style SVGs based on the selected reference's mood and composition, not extracted from the mockup. Replace SVGs in place or upload PNG/WebP and edit only ../art.css. All UI text and controls remain separate.
 
-| Asset | Suggested size |
-|---|---|
-| library.svg | 320 × 96 or 3.33:1 banner |
-| book.svg | 40 × 40 transparent |
-| swords.svg | 40 × 40 transparent |
-| scholar.svg | 32 × 32 transparent |
-| temple.svg | 64 × 40 thumbnail |
-| guardian.svg | 32 × 32 transparent |
+Change the paths in [art.css](../art.css) to use your own PNG, WebP, or SVG art. Pixelated scaling is enabled. Keep the library banner focal point near the center for mobile cropping.
 
-Pixelated scaling is enabled. Keep the banner focal point near the center for mobile cropping.
+| Active asset | Suggested size |
+| --- | --- |
+| library.webp | 3.33:1 banner |
+| temple.webp | 64 × 40 thumbnail |
+| book-pixel.png | 40 × 40 transparent |
+| swords-pixel.png | 40 × 40 transparent |
+| scholar-pixel.png | 36 × 36 transparent |
+| guardian-pixel.png | 44 × 44 transparent |
+| village-pixel.png | 48 × 46 transparent |
+| creek-pixel.png | 48 × 46 transparent |
+| trees-pixel.png | 48 × 46 transparent |
 
-## v2.2 temporary raster art
-`library.webp` and `temple.webp` are cropped from the approved generated pixel-art reference and resized to separate replaceable raster assets. The other icons remain temporary SVGs. The source mockup is not embedded as a UI screenshot. Replace the paths in `../art.css` to use your own artwork.
+The small PNG sprites were made with built-in ImageGen from two transparent sprite sheets, then cropped and packaged at their native display sizes. The forest lesson uses separate sprites so each ethical perspective can highlight different parts of the landscape. The original SVG illustrations are available as alternatives.
