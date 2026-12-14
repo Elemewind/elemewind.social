@@ -10,7 +10,7 @@ let S=window.LoreSave.load(base);
 const requestedView=new URLSearchParams(location.search).get("view");
 const shareEdition=document.body.dataset.edition==="share";
 let displayView=shareEdition?"minimal":(["minimal","forest"].includes(requestedView)?requestedView
-  : S.displayView||"forest");
+  : S.displayView||"minimal");
 const showsSources=()=>displayView==="forest";
 const simpleWording=()=>shareEdition||(S.simpleWording??(displayView==="minimal"));
 const copy=(simple,full)=>simpleWording()?simple:full;
