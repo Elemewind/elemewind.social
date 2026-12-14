@@ -29,3 +29,6 @@ Use assigned textbooks and original paraphrases, cite chapters/sections, disting
 
 ## Forest interface and artwork
 The selected brown/forest pixel reference guides the three-column desktop layout, Home / Study / Challenge / Progress / Settings navigation and two primary games. Temporary original pixel SVGs are separate in `ethics/art/`. Change `ethics/art.css` to use your own PNG/WebP/SVG artwork; see `ethics/art/README.md` for dimensions. Curriculum and local save namespace are unchanged.
+
+## v2.3 — Learn from zero
+Five fundamentals-first introductions and concrete interactive choices, explanatory feedback and memory hooks across all 64 existing topics. No flashcard menu; Study focuses on understanding, Challenge retains the two games, and written practice uses self-assessment. Large, high-contrast reading layout hides the redundant progress sidebar on lesson screens. Existing local save namespace and topic IDs retained. Earlier pre-report coverage remains unconfirmed.
