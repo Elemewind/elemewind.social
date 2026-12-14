@@ -4,7 +4,7 @@
 const D=window.LORE_DATA||[], $=s=>document.querySelector(s), V=$("#view"), KEY="lorehaven.ethics.v2";
 const CH=[null,["I","Temple of Reason","Natural law & foundations"],["II","Hall of Judgment","Utilitarianism & Kant"],["III","Valley of Existence","Nietzsche & existentialism"],["IV","Verdant Archive","Environmental ethics"],["V","City of Many Voices","Feminist & queer ethics"]];
 const base={xp:0,seen:{},correct:{},wrong:{},drafts:{},stars:{},earned:{},last:D[0]?.id,light:false,optional:false,lang:"both",exam:null};
-let S={...base};try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)S={...base,...saved}}catch{}
+let S=JSON.parse(JSON.stringify(base));try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)S={...base,...saved}}catch{}
 let mode="home",group=1,lesson=S.last,step=0,query="",duel=null,match=null,flash=null,practice=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ $("#storage").hidden=false }};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
