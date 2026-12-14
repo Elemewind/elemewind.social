@@ -10,6 +10,8 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 - Memory Quest and Boss Battle provide recall practice. The writing workshop and mock exam use English model answers and self-assessment.
 - Reading sources appear in each lesson and in Study → Sources. Des Jardins chapter 4 is the selected Part II chapter.
 - Lesson progress, activity choices, written drafts, and preferences are saved locally in the original v2 namespace.
+- Open `ethics/?view=minimal` for the image-free layout. Settings controls the Forest/Minimal layout and plain reviewer labels independently. Minimal keeps the lessons and activities and omits the public source list and citations.
+- [Ethics Study Guide](ethics/study-guide.html) is the standalone sharing copy. Download the HTML and open it in a browser to study offline.
 
 ## Files
 - index.html — realm selector
@@ -18,6 +20,7 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 - ethics/rpg.css — responsive pixel-inspired design (currently also used by homepage)
 - ethics/activity-data.js — activity prompts and feedback by lesson ID
 - ethics/study-map.js and ethics/study-map.css — theory trails, navigation and comparison case
+- ethics/minimal.css — compact sharing layout for the same reviewer
 - ethics/pre-report.js — pre-report lessons and activities
 - ethics/COVERAGE.md — assigned-reading coverage checklist
 - ethics/activities.js and ethics/activities.css — reusable interaction controls and styles
