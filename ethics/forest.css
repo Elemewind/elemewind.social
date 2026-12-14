@@ -11,7 +11,7 @@ body{background:var(--bg);color:var(--ink);font-size:16px}body.light{color-schem
 .app-shell{gap:10px;padding:10px;grid-template-columns:220px minmax(0,1fr) 260px}
 .leftnav{min-height:calc(100vh - 20px);border:2px solid #92684b;background:linear-gradient(90deg,#50372a 0 6px,#463026 6px calc(100% - 6px),#50372a calc(100% - 6px));box-shadow:inset 0 0 0 2px #302117}
 .leftnav .brand{padding-top:8px;font-size:28px}.leftnav .nav button{border-radius:2px}.leftnav .nav button.active{background:#566039!important;color:#fff2d7;border-color:#9c9a5d}
-.library-art{height:auto;aspect-ratio:3.325;max-height:275px;min-height:110px;border:5px ridge #a67a52;margin-bottom:10px;background-position:center}
+.library-art{width:100%;height:auto;aspect-ratio:3;max-height:310px;min-height:110px;border:5px ridge #a67a52;margin-bottom:10px;background-position:center 63%}
 .home-paper{border:5px ridge #bc976d;background:var(--panel);padding:clamp(18px,2.8vw,36px);box-shadow:3px 4px #271b15}
 .home-paper h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.5px}.home-paper .sub{margin-bottom:24px;color:var(--muted)}
 .main-actions button{border:4px ridge #9a9e65;min-height:168px;box-shadow:3px 4px #b18b61}.main-actions button.challenge{border-color:#ba9168;background:#694631!important}.main-actions strong{font-size:28px}.main-actions small{max-width:220px;margin:6px auto 0}

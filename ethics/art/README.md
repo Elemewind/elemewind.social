@@ -4,7 +4,8 @@ Change the paths in [art.css](../art.css) to use your own PNG, WebP, or SVG art.
 
 | Active asset | Suggested size |
 | --- | --- |
-| library.webp | 3.33:1 banner |
+| library-day.webp | 3:1 light-mode banner |
+| library-night.webp | 3:1 dark-mode banner |
 | temple.webp | 64 × 40 thumbnail |
 | book-pixel.png | 40 × 40 transparent |
 | swords-pixel.png | 40 × 40 transparent |
@@ -15,3 +16,5 @@ Change the paths in [art.css](../art.css) to use your own PNG, WebP, or SVG art.
 | trees-pixel.png | 48 × 46 transparent |
 
 The small PNG sprites were made with built-in ImageGen from two transparent sprite sheets, then cropped and packaged at their native display sizes. The forest lesson uses separate sprites so each ethical perspective can highlight different parts of the landscape. The original SVG illustrations are available as alternatives.
+
+The day and night banners use the original `library.webp` as their ImageGen reference. They depict the same library, with sunbeams in light mode and moonlight and lantern light in dark mode.

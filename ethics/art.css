@@ -1,6 +1,7 @@
 /* Artwork URLs are relative to this file. Each image can be replaced independently. */
 :root {
-  --art-library: url("./art/library.webp");
+  --art-library-day: url("./art/library-day.webp");
+  --art-library-night: url("./art/library-night.webp");
   --art-temple: url("./art/temple.webp");
   --art-book: url("./art/book-pixel.png");
   --art-swords: url("./art/swords-pixel.png");
@@ -27,9 +28,10 @@
 .art-creek { background-image: var(--art-creek); }
 .art-trees { background-image: var(--art-trees); }
 .library-art {
-  background-image: var(--art-library);
+  background-image: var(--art-library-day);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
   image-rendering: pixelated;
 }
+.light .library-art { background-image: var(--art-library-night); }
