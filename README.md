@@ -2,11 +2,11 @@
 
 A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Hosted on GitHub Pages at elemewind.social. Lorehaven is the provisional platform name; Elemewind is the creator.
 
-## Current version: 2.0 — Ethics Quest
+## Current version: 2.1 — Forest Study
 - Five realms corresponding to the assigned reporting groups.
 - 64 study topics (60 assigned-reading topics, four supplementary Des Jardins Part II topics).
 - Guided discovery, scenario analysis, recall, written practice and chapter-specific source references.
-- Recall Arena (multiple-choice concept recognition), Memory Forge (matching), Scroll Library (flashcard recall), mock examination and weak-topic practice.
+- Boss Battle (multiple-choice concept recognition), Memory Quest (matching), flashcards (under Study), mock examination and weak-topic practice.
 - Optional XP, local progress, written drafts, self-assessment, light/dark mode. No automated essay grading or online account.
 - Old class reviewer excluded; pre-report coverage unconfirmed.
 - No controllable character or world exploration in v2.0.
@@ -26,3 +26,6 @@ Future optional 2D exploration (not implemented): clickable realm map may become
 
 ## Content and quality
 Use assigned textbooks and original paraphrases, cite chapters/sections, distinguish supplementary from confirmed coverage, never publish original PDFs. Model responses are examples, not official marking schemes. Test browser navigation, mobile layout, accessible controls, each game loop, draft persistence, and deployment before claiming full verification.
+
+## Forest interface and artwork
+The selected brown/forest pixel reference guides the three-column desktop layout, Home / Study / Challenge / Progress / Settings navigation and two primary games. Temporary original pixel SVGs are separate in `ethics/art/`. Change `ethics/art.css` to use your own PNG/WebP/SVG artwork; see `ethics/art/README.md` for dimensions. Curriculum and local save namespace are unchanged.
