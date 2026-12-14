@@ -647,6 +647,9 @@ window.LORE_DATA = [
       "respect"
     ],
     "ref": "Thompson, ch. 10 §§4–6",
+    "reading": [
+      "Autonomy (§6) is acting on a principle you can rationally justify, including when a local custom expects otherwise. Thompson distinguishes a demand that is unconditional for the moral agent from variation in how people understand and apply it in practice."
+    ],
     "optional": false,
     "guide": {
       "q": "You promise to repay money while knowing you won't. What happens if everyone follows this policy?",
@@ -767,6 +770,9 @@ window.LORE_DATA = [
       "self-overcoming"
     ],
     "ref": "Thompson, ch. 11 §§3, 6–7",
+    "reading": [
+      "Self-overcoming raises a further question (§7). If the aim is to become more than you are now, what abilities or values are worth developing, and how should your development affect others?"
+    ],
     "optional": false,
     "guide": {
       "q": "Imagine living the exact same life again. What is the ethical challenge?",
@@ -934,7 +940,10 @@ window.LORE_DATA = [
       "values",
       "justice"
     ],
-    "ref": "Des Jardins, ch. 1 §§1.1–1.3",
+    "ref": "Des Jardins, ch. 1 §§1.1–1.4",
+    "reading": [
+      "A technical solution can change the options available. Ethics asks whether the goal, the distribution of risks, and the trade-offs are worth accepting. Des Jardins starts here because knowing what can be done does not determine what should be done."
+    ],
     "optional": false,
     "guide": {
       "q": "Science predicts how much pollution a project creates. What further question is ethical?",
@@ -958,7 +967,10 @@ window.LORE_DATA = [
       "rights",
       "justice"
     ],
-    "ref": "Des Jardins, ch. 2 §§2.2–2.7",
+    "ref": "Des Jardins, ch. 2 §§2.1–2.8",
+    "reading": [
+      "One environmental decision may put individual rights and shared goods in tension. Ethical theory makes the reason for giving either priority explicit, so people can compare what each approach protects and what problems it leaves open."
+    ],
     "optional": false,
     "guide": {
       "q": "A factory benefits many but violates nearby residents' basic interests. Which lens asks whether their rights constrain the project?",
@@ -1202,7 +1214,7 @@ window.LORE_DATA = [
     "optional": false,
     "reading": [
       "Population and consumption (§§4.1–4.2, 4.7). Environmental pressure depends on how people consume and distribute resources as well as how many people there are. Ask whose consumption drives the pressure and who bears the burden of reducing it.",
-      "Objections (§4.3). We cannot know exactly who will live in the future, and today's choices may affect which people will exist. Des Jardins asks what we can still do for the basic interests of people who will live with the results.",
+      "Three objections (§4.3). Ignorance asks how we can know what future people will need. Disappearing beneficiaries asks why a choice harms particular people if changing it could mean different people exist. Temporal location asks whether a present duty can be owed to people who do not exist yet. Think about why future people can share basic needs and inherit risks even if we cannot identify them today.",
       "Utility, rights and care (§§4.4–4.6). Utility compares effects on future welfare. A rights approach asks what basic interests deserve protection. Care asks what it means to sustain relationships and conditions for people who depend on us.",
       "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit."
     ],
@@ -1277,6 +1289,9 @@ window.LORE_DATA = [
       "oppression"
     ],
     "ref": "Lindemann, ch. 1 §§1.1–1.6",
+    "reading": [
+      "For Lindemann, feminist ethics studies and responds to the ways gendered power shapes moral life. Gender organizes social expectations and opportunities, and apparently private arrangements can distribute benefits and burdens politically."
+    ],
     "optional": false,
     "guide": {
       "q": "A neutral-looking rule burdens one gender more than another. What would feminist ethics investigate?",
@@ -1603,6 +1618,10 @@ window.LORE_DATA = [
     "g": 5,
     "t": "Virtue, character and sexual variation",
     "ref": "Jennings, part one §2",
+    "reading": [
+      "In the discussion of sexual variation, practices, and identity, Jennings questions using familiar Western identity labels to interpret everyone's conduct across cultures. Attend to what people do, how they understand it, and how they treat one another.",
+      "The questions are also relevant to heterosexual relationships. Jennings starts from queer experiences to examine conventions that a majority may take for granted. Character and care help evaluate conduct without treating a familiar label as evidence of virtue."
+    ],
     "d": "Jennings treats diversity as compatible with ethical life and asks how character and relational virtues shape conduct across orientations.",
     "l": "Hindi label o orientation ang sole basis ng moral judgment.",
     "e": "Two consenting adult couples have different relationship styles but both value honesty and respect.",

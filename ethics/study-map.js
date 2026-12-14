@@ -1,6 +1,12 @@
 /* Each theory trail lists existing lesson IDs in suggested study order. */
 window.LORE_MAP = [
-  [{name:"Ethics basics", icon:0, ids:[200,201,202,203,204]}],
+  [
+    {name:"Ethics basics", icon:0, ids:[200,201,202]},
+    {name:"Choice, constraints and dilemmas", icon:24, ids:[210,211,212,213,214]},
+    {name:"Ethos, mores and ethical language", icon:25, ids:[215,216]},
+    {name:"Seven threats to ethics", icon:26, ids:[217,218]},
+    {name:"Compare theories and prepare for the exam", icon:22, ids:[203,204]}
+  ],
   [
     {name:"Natural law and Aquinas", icon:1, ids:[11,12,100]},
     {name:"Social contract theory", icon:2, ids:[13,101,102,103]},
