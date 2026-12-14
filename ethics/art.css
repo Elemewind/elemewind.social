@@ -1,2 +1,37 @@
-/* Replace art paths here, not the page or game code. URLs relative to this file. */
-:root{--art-library:url("./art/library.webp");--art-book:url("./art/book.svg");--art-swords:url("./art/swords.svg");--art-scholar:url("./art/scholar.svg");--art-temple:url("./art/temple.webp");--art-guardian:url("./art/guardian.svg")}.art{display:inline-block;background-repeat:no-repeat;background-position:center;background-size:contain;image-rendering:pixelated;flex-shrink:0}.art-book{background-image:var(--art-book)}.art-swords{background-image:var(--art-swords)}.art-scholar{background-image:var(--art-scholar)}.art-temple{background-image:var(--art-temple);background-size:cover}.art-guardian{background-image:var(--art-guardian)}.library-art{background-image:var(--art-library);background-repeat:no-repeat;background-size:cover;background-position:center;image-rendering:pixelated}
+/* Artwork URLs are relative to this file. Each image can be replaced independently. */
+:root {
+  --art-library-day: url("./art/library-day.webp");
+  --art-library-night: url("./art/library-night.webp");
+  --art-temple: url("./art/temple.webp");
+  --art-book: url("./art/book-pixel.png");
+  --art-swords: url("./art/swords-pixel.png");
+  --art-scholar: url("./art/scholar-pixel.png");
+  --art-guardian: url("./art/guardian-pixel.png");
+  --art-village: url("./art/village-pixel.png");
+  --art-creek: url("./art/creek-pixel.png");
+  --art-trees: url("./art/trees-pixel.png");
+}
+.art {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.art-book { background-image: var(--art-book); }
+.art-swords { background-image: var(--art-swords); }
+.art-scholar { background-image: var(--art-scholar); }
+.art-temple { background-image: var(--art-temple); background-size: cover; }
+.art-guardian { background-image: var(--art-guardian); }
+.art-village { background-image: var(--art-village); }
+.art-creek { background-image: var(--art-creek); }
+.art-trees { background-image: var(--art-trees); }
+.library-art {
+  background-image: var(--art-library-day);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+.light .library-art { background-image: var(--art-library-night); }
