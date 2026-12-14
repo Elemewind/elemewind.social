@@ -1,0 +1,118 @@
+body[data-view="minimal"] {
+  --bg: #f4f3ee;
+  --panel: #fffefb;
+  --panel2: #f4f2eb;
+  --ink: #242c25;
+  --muted: #515b51;
+  --edge: #cbcfc3;
+  --gold: #5c4b32;
+  --green: #365c40;
+  --shadow: transparent;
+}
+body[data-view="minimal"].light {
+  --bg: #1d231e;
+  --panel: #272f28;
+  --panel2: #303b32;
+  --ink: #f0f2e9;
+  --muted: #c5cfc0;
+  --edge: #677567;
+  --gold: #e2c595;
+  --green: #b6d5ac;
+}
+body[data-view="minimal"] .app-shell {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1160px;
+  gap: 16px;
+  align-content: start;
+  padding: clamp(8px, 2vw, 22px);
+}
+body[data-view="minimal"] .leftnav {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  min-height: 0;
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  box-shadow: none;
+}
+body[data-view="minimal"] .leftnav .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  color: var(--ink);
+  font: 700 22px/1.2 Georgia, serif;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-view="minimal"] .leftnav .brand br { display: none; }
+body[data-view="minimal"] :is(.art, .study-icon, .library-art, .activity-landscape) { display: none; }
+body[data-view="minimal"] .leftnav :is(.ribbon, .nav-caption, .nav-symbol) { display: none; }
+body[data-view="minimal"] .leftnav .nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+body[data-view="minimal"] .leftnav .nav button {
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 11px;
+  color: var(--ink);
+  border-radius: 5px;
+  box-shadow: none;
+}
+body[data-view="minimal"] .leftnav .nav button.active {
+  color: var(--green);
+  border-color: var(--edge);
+  background: var(--panel2) !important;
+}
+body[data-view="minimal"] .leftnav .nav button:hover { background: var(--panel2); }
+body[data-view="minimal"] .rightnav { display: none; }
+body[data-view="minimal"][data-screen="progress"] .rightnav { display: block; position: static; grid-column: 1; }
+body[data-view="minimal"] :is(.home-paper,.card,.panel,.continue-card) {
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  box-shadow: none;
+}
+body[data-view="minimal"] .home-paper { text-align: left; }
+body[data-view="minimal"] .home-paper .divider { display: none; }
+body[data-view="minimal"] :is(button,.map-route,.activity-item,.meter) { box-shadow: none; }
+body[data-view="minimal"] button:focus-visible,
+body[data-view="minimal"] select:focus-visible { outline-color: var(--green); }
+body[data-view="minimal"] .main-actions button {
+  min-height: 100px;
+  padding: 10px;
+  background: var(--panel2) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+}
+body[data-view="minimal"] .main-actions :is(strong,small) { color: var(--ink); }
+body[data-view="minimal"] .main-actions strong { font-size: 22px; }
+body[data-view="minimal"] .continue-card button { background: #405a45; border-color: #708973; }
+body[data-view="minimal"] .footer { color: var(--muted); border-color: var(--edge); }
+body[data-view="minimal"] .map-route::before { background: var(--panel2); filter: none; }
+body[data-view="minimal"] .map-route::after { background: var(--edge); box-shadow: none; }
+body[data-view="minimal"] .study-map .map-pin { grid-template-columns: minmax(0,1fr); }
+body[data-view="minimal"] .lesson-route li .stage-visual {
+  height: auto;
+  padding-top: 6px;
+  background: none;
+}
+body[data-view="minimal"] .stage-number { position: static; }
+body[data-view="minimal"] .lesson-route li + li::before { top: 17px; }
+body[data-view="minimal"] .arena { background: var(--panel2); color: var(--ink); }
+body[data-wording="simple"] :is(#xp, #xpbar) { display: none; }
+
+@media (max-width: 640px) {
+  body[data-view="minimal"] .leftnav { display: grid; grid-template-columns: minmax(0,1fr); padding: 8px; }
+  body[data-view="minimal"] .leftnav .nav button { padding: 5px 2px; font-size: 11px; }
+}

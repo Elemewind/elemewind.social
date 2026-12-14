@@ -6,7 +6,7 @@
     const [prompt, correct, distractor, explain, hook] = check;
     return {
       id, g:0, t, d, l, e, q, a, k, reading, optional:false,
-      ref:`Reviewer in Ethics ni dannn (Ethics ni Virgi), ${pages} · assigned pre-report reading`,
+      ref:`Assigned pre-report notes, ${pages}`,
       guide:{q:prompt,a:correct,b:distractor,explain,hook}
     };
   }
