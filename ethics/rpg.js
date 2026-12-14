@@ -222,18 +222,37 @@ function showRecall(check,chosen=checkedAnswer(check),action="recall") {
   output.innerHTML = check.feedback[chosen] ? `<strong>${chosen === check.answer ? "Correct" : "Take another look"}</strong><p>${esc(check.feedback[chosen])}</p>` : "";
 }
 
+function teachingPortraits(id){
+ const people=window.LORE_VISUAL?.portraits[id]||[];
+ if(!people.length)return "";
+ return '<section class="thinker-intro" aria-label="Meet the thinkers"><h2>Meet '+(people.length===1?"the thinker":"the thinkers")+'</h2><div class="thinker-grid '+(people.length===1?"single":"")+'">'+people.map(p=>{
+ const file=encodeURIComponent(p.file),src="https://upload.wikimedia.org/wikipedia/commons/"+p.hash[0]+"/"+p.hash+"/"+file,credit="https://commons.wikimedia.org/wiki/File:"+file;
+ return '<figure class="thinker-card"><div class="thinker-image"><img src="'+esc(src)+'" alt="Historical portrait of '+esc(p.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="portrait-fallback" aria-hidden="true">'+esc(p.name.split(" ").map(n=>n[0]).slice(0,3).join(""))+'</span></div><figcaption><strong>'+esc(p.name)+'</strong><span class="thinker-years">'+esc(p.years)+'</span><p>'+esc(p.caption)+'</p><a class="portrait-credit" href="'+esc(credit)+'" target="_blank" rel="noopener noreferrer">Portrait · Wikimedia Commons · public domain</a></figcaption></figure>';
+ }).join("")+'</div></section>';
+}
+function teachingVisual(v){
+ if(!v)return "";
+ return '<figure class="teaching-visual" aria-label="'+esc(v.title)+'"><figcaption><span class="eyebrow">VISUAL GUIDE</span><h3>'+esc(v.title)+'</h3><p class="visual-instruction">Open each step or comparison to see what it means.</p></figcaption><div class="visual-nodes '+esc(v.kind)+'">'+v.items.map((item,i)=>'<details class="visual-node"><summary><span class="visual-index" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+esc(item[0])+'</strong><span class="visual-label">'+esc(item[1])+'</span></span></summary><p>'+esc(item[2])+'</p></details>').join("")+'</div><p class="visual-caption"><strong>Takeaway:</strong> '+esc(v.caption)+'</p></figure>';
+}
+function visualImages(){
+ V.querySelectorAll(".thinker-image img").forEach(img=>{
+ const fail=()=>{img.hidden=true;img.parentElement.classList.add("unavailable")};
+ img.addEventListener("error",fail,{once:true});if(img.complete&&!img.naturalWidth)fail();
+ });
+}
+
 function lessonView(){
   const active=get(lesson)||pool()[0],route=trailFor(active),topics=trailLessons(route),{previous,next}=adjacentLessons(active);
   V.innerHTML=`<section class="card lesson-page module-page">
     <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
-    <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>
+    <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>${teachingPortraits(route.ids[0])}
     <nav id="module-outline" class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
-    <div class="lesson-reading module-reading"><section class="module-overview"><h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
+    <div class="lesson-reading module-reading"><section class="module-overview">${teachingVisual(window.LORE_VISUAL?.moduleVisuals[route.ids[0]])}<h2>How the ideas connect</h2>${route.synthesis.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</section>${topics.map((t,i)=>{
       const g=t.guide,activity=activities[t.id],check=checkFor(t);
       return `<section class="module-section lesson-section" id="concept-${t.id}">
         <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
         ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box"><strong>Consider this</strong><p>${esc(t.e)}</p></div>`}
-        <h3>Understand the idea</h3><p>${esc(g.explain)}</p>
+        ${teachingVisual(window.LORE_VISUAL?.sectionVisuals[t.id])}<h3>Understand the idea</h3><p>${esc(g.explain)}</p>
         ${S.lang!=="english"?`<div class="plain-language"><strong>In Taglish</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
         <p class="formal-definition">${esc(t.d)}</p>
         ${t.reading?.length?`<h3>Study in depth</h3>${t.reading.map(note=>`<p>${esc(note)}</p>`).join("")}`:""}
@@ -247,7 +266,7 @@ function lessonView(){
     }).join("")}
     <section class="module-end"><h2>Apply the whole lesson</h2><p class="written-prompt">${esc(route.synthesis.question)}</p><label for="module-answer">Your explanation</label><textarea id="module-answer" data-draft="module-${route.ids[0]}" placeholder="Explain the concepts, apply them to the case and justify your conclusion.">${esc(S.drafts["module-"+route.ids[0]]||"")}</textarea><details class="lesson-writing"><summary>Compare with a worked answer</summary><div class="answer"><p>${esc(route.synthesis.model)}</p></div></details><p class="small muted">Mark the lesson complete after studying its sections. You can revisit them anytime.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${btn(moduleDone(route)?(next?"Next lesson →":"Return to study"):(next?"Complete lesson & continue →":"Complete lesson"),"moduleFinish",`data-id="${active.id}"`,"primary")}${!moduleDone(route)&&next?btn("Next without marking complete","open",`data-id="${next.id}"`):""}</div></section>
     </div></section>`;
-  for(const t of topics){if(activities[t.id])mountActivity("#activity-"+t.id,t);showModuleRecall(t);}
+  visualImages();for(const t of topics){if(activities[t.id])mountActivity("#activity-"+t.id,t);showModuleRecall(t);}
 }
 function moduleRecallBody(check,id){
  const order=check.options.map((_,i)=>i);if(id%2===0)order.reverse();

@@ -41,3 +41,6 @@ The brown and forest-green pixel art frames Home, Study, Challenge, Progress, an
 
 ## Deeper study and focused navigation
 Choose one of six chapters directly, then open a complete theory lesson. All 17 lessons include synthesis and a whole-lesson constructed-response exercise with a worked answer. Existing section activities, notes, IDs and saved progress remain. The standalone study guide has the same updates. This expands existing source-based notes, not an exhaustive new page-by-page textbook audit.
+
+## Visual teaching layer
+Every consolidated lesson has an interactive concept diagram, with additional diagrams for important distinctions. Historical public-domain portraits introduce selected philosophers; image credits link to Wikimedia Commons. Portraits are externally hosted (network required), while the diagrams and all learning content work offline. Replace portrait URLs in `ethics/visual-learning.js` if desired. The diagrams are original instructional examples, not textbook figures.
