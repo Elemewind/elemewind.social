@@ -371,7 +371,7 @@ window.LORE_DATA = [
     "t": "Bentham and classical utilitarianism",
     "d": "The principle of utility evaluates actions by their expected effects on happiness and suffering; Bentham considers dimensions such as intensity, duration and extent.",
     "l": "Piliin ang action na may best net welfare para sa lahat ng affected, hindi lang majority headcount.",
-    "e": "Allocate limited relief funds to the plan expected to reduce the most suffering.",
+    "e": "A school can use the same fund to buy fans for many classrooms or make one dangerously hot room safe to use.",
     "q": "Apply Bentham's principle to distributing limited aid.",
     "a": "Compare likely benefits and harms for everyone affected, including their severity, duration and number of people. Choose the option expected to produce the greatest overall net welfare, while acknowledging uncertainty.",
     "k": [
@@ -379,7 +379,10 @@ window.LORE_DATA = [
       "happiness",
       "suffering"
     ],
-    "ref": "Thompson, ch. 9 §1",
+    "ref": "Thompson, ch. 9 §§1, 4",
+    "reading": [
+      "Thompson's discussion of utilitarianism in practice (§4) asks what we count as happiness and how well we can predict it. The budget above gives you sample estimates. In a real decision, new evidence about who faces the most severe heat or which intervention lasts could change the recommendation."
+    ],
     "optional": false,
     "guide": {
       "q": "One relief plan helps many people a little; another prevents intense suffering for fewer people. What should Bentham's approach compare?",
@@ -1184,9 +1187,9 @@ window.LORE_DATA = [
   {
     "id": 33,
     "g": 4,
-    "t": "Part II optional: future generations",
+    "t": "Responsibilities to future generations",
     "d": "Intergenerational ethics examines duties to future people, population and consumption through welfare, rights and care.",
-    "l": "Future people can't vote today, but our actions affect their opportunities.",
+    "l": "Wala pang boses ang mga taong mabubuhay sa future, pero ang choices natin ngayon ang huhubog sa resources at options nila.",
     "e": "A government can exhaust a resource or preserve some for later generations.",
     "q": "Why might current generations owe duties to future generations?",
     "a": "Our choices shape the conditions future people will inherit. Utility counts foreseeable future welfare, rights approaches consider basic interests, and care supports responsible stewardship. Uncertainty does not eliminate the need to avoid serious preventable harm.",
@@ -1195,8 +1198,14 @@ window.LORE_DATA = [
       "welfare",
       "stewardship"
     ],
-    "ref": "Des Jardins, ch. 4 (optional)",
-    "optional": true,
+    "ref": "Des Jardins, Part II, ch. 4 §§4.1–4.8 (selected chapter)",
+    "optional": false,
+    "reading": [
+      "Population and consumption (§§4.1–4.2, 4.7). Environmental pressure depends on how people consume and distribute resources as well as how many people there are. Ask whose consumption drives the pressure and who bears the burden of reducing it.",
+      "Objections (§4.3). We cannot know exactly who will live in the future, and today's choices may affect which people will exist. Des Jardins asks what we can still do for the basic interests of people who will live with the results.",
+      "Utility, rights and care (§§4.4–4.6). Utility compares effects on future welfare. A rights approach asks what basic interests deserve protection. Care asks what it means to sustain relationships and conditions for people who depend on us.",
+      "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit."
+    ],
     "guide": {
       "q": "A decision benefits people today but leaves preventable environmental damage for future generations. What is morally relevant?",
       "a": "Foreseeable burdens on future people",
@@ -1618,7 +1627,7 @@ window.LORE_DATA = [
     "g": 5,
     "t": "Jennings: ethical method and improvisation",
     "d": "The concluding excursus emphasizes justice and mercy as concrete neighbor-love, attention to vulnerability, and contextual improvisation rather than mechanical rule application. Ethical reflection must protect dignity and well-being.",
-    "l": "Improvisation is not anything goes; principles guide responses to real circumstances and power differences.",
+    "l": "Sa ethical improvisation, iniisip mo kung anong konkretong tulong ang kailangan ng tao sa sitwasyon. Justice at mercy ang gabay, lalo na kapag hindi pantay ang power.",
     "e": "Two adults disagree about a relationship boundary and one has more social power.",
     "q": "How do justice, mercy and improvisation guide ethical judgment?",
     "a": "Justice and mercy require concern for the other's dignity and welfare, especially vulnerability. Improvisation applies these commitments thoughtfully to specific circumstances instead of mechanically repeating rules. Ethical conduct must respect consent, protect against exploitation and respond to harm.",
@@ -1628,6 +1637,9 @@ window.LORE_DATA = [
       "vulnerability"
     ],
     "ref": "Jennings, concluding excursus, pp. 193–204",
+    "reading": [
+      "Jennings develops this method within Christian ethics. He understands neighbor-love as a practical commitment to the dignity and welfare of other people. Justice and mercy give it direction, especially when someone is vulnerable."
+    ],
     "optional": false,
     "guide": {
       "q": "A relationship situation is not covered by an old rule. What does Jennings's ethical improvisation require?",

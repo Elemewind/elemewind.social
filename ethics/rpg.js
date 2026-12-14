@@ -1,12 +1,13 @@
 /* Lorehaven Ethics — static learning engine */
 (function game(){
 "use strict";
-const D=window.LORE_DATA||[], $=s=>document.querySelector(s), V=$("#view"), KEY="lorehaven.ethics.v2";
+const activities=window.LORE_ACTIVITIES;
+const D=window.LORE_DATA||[], $=s=>document.querySelector(s), V=$("#view");
 const CH=[["0","The Basics","Start here — no prior knowledge needed"],["I","Temple of Reason","Natural law & foundations"],["II","Hall of Judgment","Utilitarianism & Kant"],["III","Valley of Existence","Nietzsche & existentialism"],["IV","Verdant Archive","Environmental ethics"],["V","City of Many Voices","Feminist & queer ethics"]];
-const base={xp:0,seen:{},correct:{},wrong:{},drafts:{},stars:{},earned:{},last:D[0]?.id,light:false,optional:false,lang:"both",font:"large",exam:null};
-let S=JSON.parse(JSON.stringify(base));try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)S={...base,...saved}}catch{}
-let mode="home",group=0,lesson=S.last,step=0,query="",duel=null,match=null,flash=null,practice=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ $("#storage").hidden=false }};
+const base={xp:0,seen:{},correct:{},wrong:{},drafts:{},activities:{},stars:{},earned:{},last:D[0]?.id,light:false,optional:false,lang:"both",font:"large",exam:null};
+let S=window.LoreSave.load(base);
+let mode="home",group=0,lesson=S.last,query="",duel=null,match=null,practice=null;
+const save=()=>{ $("#storage").hidden=window.LoreSave.write(S); };
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const get=id=>D.find(x=>x.id===Number(id));
 const pool=()=>D.filter(x=>S.optional||!x.optional);
@@ -18,18 +19,23 @@ const wrong=x=>{S.wrong[x.id]=(S.wrong[x.id]||0)+1;save()};
 const pct=(n,d)=>d?Math.round(100*n/d):0;
 const meter=p=>`<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><span style="width:${p}%"></span></div>`;
 const btn=(label,action,extra="",cls="")=>`<button type="button" class="${cls}" data-act="${action}" ${extra}>${label}</button>`;
-const tag=x=>x.foundation?'<span class="chip">Start here · foundation</span>':x.optional?'<span class="chip opt">Supplementary · unconfirmed</span>':'<span class="chip">Assigned reading</span>';
 const source=x=>`<div class="source">Source: ${esc(x.ref)} · Original study paraphrase; scenario and questions are practice examples.</div>`;
 const card=(label,title,body)=>`<section class="card"><div class="eyebrow">${label}</div><h2>${title}</h2>${body}</section>`;
 const titles=["Ethics from zero","Foundations of Moral Theory","Utilitarianism and Kantian Ethics","Morality, Power and Existentialism","Environmental Ethics","Feminist and Queer Ethics"];
 const header=()=>{const p=pool(),done=p.filter(x=>S.seen[x.id]).length,level=Math.floor(S.xp/50)+1;
 $("#level").textContent="Lv. "+level+" Scholar";$("#xp").textContent=S.xp+" XP · "+(50-S.xp%50)+" to next level";$("#xpbar").innerHTML=meter((S.xp%50)*2);$("#progress").textContent=done+" / "+p.length+" lessons studied";$("#progressbar").innerHTML=meter(pct(done,p.length));$("#weakcount").textContent=weak().length+" topics to revisit";document.body.classList.toggle("light",S.light);document.body.dataset.font=S.font||"large";
 $("#journey").innerHTML=CH.map((c,i)=>{const a=p.filter(x=>x.g===i),n=a.filter(x=>S.seen[x.id]).length;return '<button type="button" data-act="journey" data-g="'+i+'"><span class="journey-dot '+(n===a.length?"complete":n?"started":"")+'"></span><span><b>'+(i===0?"Start here":c[0]+". "+titles[i])+'</b><small>'+n+' / '+a.length+' studied</small></span></button>'}).join("");
-document.querySelectorAll("[data-mode]").forEach(b=>{const active=b.dataset.mode===mode||(b.dataset.mode==="chapters"&&["lesson","quick","flash","sources"].includes(mode))||(b.dataset.mode==="challenge"&&["duel","match","practice","exam"].includes(mode));b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")})};
-function go(m){mode=m;render();V.focus({preventScroll:true});if(innerWidth<730)V.scrollIntoView({block:"start",behavior:"instant"})}
-function openLesson(id){const x=get(id);if(!x)return;lesson=x.id;group=x.g;S.last=lesson;step=0;save();go("lesson")}
+document.querySelectorAll("[data-mode]").forEach(b=>{const active=b.dataset.mode===mode||(b.dataset.mode==="chapters"&&["lesson","quick","sources"].includes(mode))||(b.dataset.mode==="challenge"&&["duel","match","practice","exam"].includes(mode));b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")})};
+function go(m) {
+  mode=m;
+  render();
+  V.focus({preventScroll:true});
+  if(m==="home") window.scrollTo({top:0,behavior:"instant"});
+  else V.scrollIntoView({block:"start",behavior:"instant"});
+}
+function openLesson(id){const x=get(id);if(!x)return;lesson=x.id;group=x.g;S.last=lesson;save();go("lesson")}
 function home(){
-const x=(!Object.keys(S.seen).length&&!D.slice(0,5).some(y=>y.id===S.last))?D[0]:(get(S.last)||pool()[0]),a=pool().filter(y=>y.g===x.g),n=a.filter(y=>S.seen[y.id]).length;
+const x=(get(S.last)||pool()[0]),a=pool().filter(y=>y.g===x.g),n=a.filter(y=>S.seen[y.id]).length;
 V.innerHTML='<section class="home-paper"><h1>Welcome, Scholar!</h1><div class="divider">✦</div><p class="sub">Continue your Ethics journey.</p><div class="main-actions"><button type="button" data-act="nav" data-to="chapters"><span class="art art-book" aria-hidden="true"></span><strong>Study</strong><small>Learn from everyday examples, starting with the basics.</small></button><button type="button" data-act="nav" data-to="challenge" class="challenge"><span class="art art-swords" aria-hidden="true"></span><strong>Challenge</strong><small>Test your understanding through quests.</small></button></div><div class="continue-title"><h2>Continue Learning</h2>'+btn("All Lessons →","nav",'data-to="chapters"')+'</div><div class="continue-card"><span class="art art-temple" aria-hidden="true"></span><div class="continue-info"><div class="small muted">'+CH[x.g][0]+'. '+titles[x.g]+'</div><h3>'+esc(x.t)+'</h3>'+meter(pct(n,a.length))+'<small class="muted">Chapter progress · '+pct(n,a.length)+'%</small></div>'+btn("▶","open",'data-id="'+x.id+'" aria-label="Continue learning"')+'</div></section>';
 }
 function challenge(){
@@ -40,28 +46,102 @@ function chapters(){
 let p=pool();V.innerHTML=card("Study","Choose a chapter",`<div class="small-tabs">${btn("All lessons","nav",'data-to="chapters"',"selected")}${btn("Quick review","nav",'data-to="quick"')}${btn("Sources","nav",'data-to="sources"')}</div><p>New to Ethics? Start with <b>Ethics from zero</b>. Learn why moral theories exist before memorizing their names. You can jump to any chapter.</p>${CH.map((c,i)=>{const g=i,a=p.filter(x=>x.g===g),n=a.filter(x=>S.seen[x.id]).length;return `<button type="button" class="chapter ${group===g?"selected":""}" data-act="group" data-g="${g}"><span class="icon" aria-hidden="true">${c[0]}</span><span><strong>${titles[g]}</strong><small>${c[2]} · ${n}/${a.length}</small>${meter(pct(n,a.length))}</span></button>`}).join("")}`)+card("Chapter "+CH[group][0],titles[group],`<label for="query">Find a lesson in this chapter</label><input id="query" class="search" type="search" placeholder="e.g. Kant, freedom, welfare" value="${esc(query)}"><div id="lessonList">${listLessons()}</div>`);
 }
 function listLessons(){const q=query.trim().toLowerCase();return pool().filter(x=>x.g===group&&(!q||[x.t,x.d,x.ref].join(" ").toLowerCase().includes(q))).map(x=>`<div class="row space" style="border-bottom:1px solid var(--edge);padding:10px 0"><div style="flex:1"><b>${esc(x.t)}</b><div class="small muted">${esc(x.ref)}${x.optional?" · supplementary":""}</div></div>${btn(S.seen[x.id]?"Revisit":"Start","open",`data-id="${x.id}"`)}</div>`).join("")||'<p>No matching lessons.</p>'}
-function lessonView(){
-const x=get(lesson)||pool()[0],a=pool().filter(t=>t.g===x.g),i=a.findIndex(t=>t.id===x.id),g=x.guide;
-const key="choice-"+x.id,chosen=S.drafts[key],answered=chosen==="a"||chosen==="b";
-let body="";
-if(step===0){
- const opts=x.id%2?[["a",g.a],["b",g.b]]:[["b",g.b],["a",g.a]];
- body='<div class="learn-kicker">01 · THINK FIRST</div><h3 class="lesson-question">'+esc(g.q)+'</h3><p class="learn-instruction">Take a guess. It is okay to get it wrong — this is how we learn.</p><div class="lesson-choices">'+opts.map(([k,v],j)=>btn('<span class="choice-letter">'+(j===0?"A":"B")+'</span><span>'+esc(v)+'</span>',"lessonChoose",'data-choice="'+k+'" '+(answered?"disabled":""),answered?(k==="a"?"good":k===chosen?"bad":""):"")).join("")+'</div>'+(answered?'<div class="lesson-feedback '+(chosen==="a"?"positive":"gentle")+'" role="status"><strong>'+(chosen==="a"?"Exactly!":"Good try — here is the difference.")+'</strong><p>'+esc(g.explain)+'</p>'+btn("Try again","lessonRetry")+'</div>':'<p class="learn-instruction">Tap an answer to see the reasoning.</p>');
+function checkFor(topic) {
+  const custom = activities[topic.id]?.check;
+  if (custom) {
+    const [prompt, options, feedback, answer = 0] = custom;
+    return {prompt,options,feedback,answer,key:"check-"+topic.id};
+  }
+  const guide = topic.guide;
+  return {
+    prompt:guide.q, options:[guide.a,guide.b], answer:0, key:"choice-"+topic.id, legacy:true,
+    feedback:[guide.explain, "Consider this reason as you revisit your choice. "+guide.explain]
+  };
 }
-if(step===1){
- body='<div class="learn-kicker">02 · MAKE IT MAKE SENSE</div><h3>Here is the idea</h3><p class="explain-big">'+esc(g.explain)+'</p>'+(S.lang!=="english"?'<div class="plain-language"><span class="learn-kicker">In everyday Taglish</span><p>'+esc(x.l)+'</p></div>':'')+'<div class="remember-box"><span class="learn-kicker">REMEMBER THIS</span><p>'+esc(g.hook)+'</p></div><details class="definition-box"><summary>Formal textbook terminology</summary><p>'+esc(x.d)+'</p><p class="key-terms">'+x.k.map(k=>'<span>'+esc(k)+'</span>').join(" ")+'</p></details>';
+
+function checkedAnswer(check) {
+  const saved = S.drafts[check.key];
+  return check.legacy ? ["a","b"].indexOf(saved) : saved;
 }
-if(step===2){
- body='<div class="learn-kicker">03 · USE WHAT YOU LEARNED</div><h3>Try explaining it yourself</h3><div class="scenario-box"><span class="learn-kicker">Another situation</span><p>'+esc(x.e)+'</p></div>'+written(x,"lesson-"+x.id)+'<div class="remember-box"><span class="learn-kicker">TAKEAWAY</span><p>'+esc(g.hook)+'</p></div>';
+
+function showRecall(check) {
+  const chosen = checkedAnswer(check);
+  V.querySelectorAll("[data-act='recall']").forEach(button => {
+    const option = Number(button.dataset.choice);
+    const selected = option === chosen;
+    button.setAttribute("aria-pressed", String(selected));
+    button.classList.toggle("good", selected && option === check.answer);
+    button.classList.toggle("bad", selected && option !== check.answer);
+  });
+  const output = $("#recall-feedback");
+  output.innerHTML = check.feedback[chosen] ? `<strong>${chosen === check.answer ? "Correct" : "Take another look"}</strong><p>${esc(check.feedback[chosen])}</p>` : "";
 }
-V.innerHTML='<section class="card lesson-page"><div class="row space lesson-meta"><span class="eyebrow">'+(x.g===0?"Start here":("Chapter "+CH[x.g][0]))+' · '+(i+1)+' / '+a.length+'</span>'+btn("← All lessons","nav",'data-to="chapters"')+'</div><h2 class="lesson-title">'+esc(x.t)+'</h2><div class="lesson-tabs">'+["Think","Understand","Apply"].map((label,n)=>btn((n+1)+". "+label,"lessonStep",'data-step="'+n+'" aria-current="'+(n===step?"step":"false")+'"',n===step?"active":"")).join("")+'</div><div class="lesson-reading">'+body+'</div><div class="row space lesson-footer">'+(step>0?btn("← Back","step",'data-d="-1"'):btn("Skip to explanation","step",'data-d="1"'))+(step<2?btn(step===0?"Understand →":"Try an example →","step",'data-d="1"',"primary"):btn(S.seen[x.id]?"Next lesson →":"Complete & continue →","finish",'data-id="'+x.id+'"',"primary"))+'</div><details class="lesson-source"><summary>Reading source</summary>'+source(x)+'</details></section>';
+
+function lessonView() {
+  const topic = get(lesson) || pool()[0];
+  const chapter = pool().filter(item => item.g === topic.g);
+  const index = chapter.findIndex(item => item.id === topic.id);
+  const guide = topic.guide;
+  const activity = activities[topic.id];
+  const check = checkFor(topic);
+  const sections = [["experience","Explore"],["understand","Understand"],["recall","Recall"]];
+  const order = topic.id % 2 ? check.options.map((_, i) => i) : check.options.map((_, i) => i).reverse();
+  V.innerHTML = `<section class="card lesson-page">
+    <div class="row space lesson-meta">
+      <span class="eyebrow">${esc(titles[topic.g])} · ${index+1} / ${chapter.length}</span>
+      ${btn("← All lessons","nav",'data-to="chapters"')}
+    </div>
+    <h1 class="lesson-title">${esc(topic.t)}</h1>
+    <nav class="lesson-jumps" aria-label="In this lesson">
+      ${sections.map(([id,label]) => btn(label,"lessonJump",`data-section="${id}"`)).join("")}
+    </nav>
+    <div class="lesson-reading">
+      <section class="lesson-section" id="experience">
+        <h2 tabindex="-1">Explore the situation</h2>
+        ${activity ? '<div id="lesson-activity" class="lesson-activity"></div>' : `<p>${esc(topic.e)}</p>`}
+      </section>
+      <section class="lesson-section" id="understand">
+        <h2 tabindex="-1">Understand the idea</h2>
+        ${S.lang!=="taglish" ? `<p>${esc(guide.explain)}</p>` : ""}
+        ${S.lang!=="english" ? `<p lang="fil">${esc(topic.l)}</p>` : ""}
+        <p class="formal-definition">${esc(topic.d)}</p>
+        ${topic.reading ? `<ul class="reading-notes">${topic.reading.map(note => `<li>${esc(note)}</li>`).join("")}</ul>` : ""}
+        <aside class="remember-box"><strong>Takeaway</strong><p>${esc(guide.hook)}</p></aside>
+      </section>
+      ${activity ? `<section class="lesson-section">
+        <h2>Apply the idea</h2><p>${esc(topic.e)}</p>
+        <p>${esc(topic.q)} Try saying your answer in your own words.</p>
+      </section>` : ""}
+      <section class="lesson-section" id="recall">
+        <h2 tabindex="-1">Check your understanding</h2>
+        <p>${esc(check.prompt)}</p>
+        <div class="lesson-choices" role="group" aria-label="Comprehension check">
+          ${order.map(i => btn(esc(check.options[i]),"recall",`data-choice="${i}" aria-pressed="false"`)).join("")}
+        </div>
+        <div class="recall-feedback" id="recall-feedback" role="status"></div>
+      </section>
+      <details class="lesson-writing"><summary>Optional written practice</summary>${written(topic,"lesson-"+topic.id)}</details>
+      <details class="lesson-source"><summary>Reading source</summary>${source(topic)}</details>
+      <div class="row space lesson-footer">
+        ${index>0 ? btn("← Previous lesson","open",`data-id="${chapter[index-1].id}"`) : ""}
+        ${btn(S.seen[topic.id] ? (index<chapter.length-1 ? "Next lesson →" : "Back to lessons") : "Complete & continue →","finish",`data-id="${topic.id}"`,"primary")}
+      </div>
+    </div>
+  </section>`;
+  if (activity) {
+    window.LoreActivities.mount($("#lesson-activity"), activity, S.activities[topic.id], value => {
+      S.activities[topic.id] = value;
+      save();
+    });
+  }
+  showRecall(check);
 }
-function written(x,key){return `<h3>Practice question</h3><p class="written-prompt">${esc(x.q)}</p><label for="draft">Your English response</label><textarea id="draft" data-draft="${key}" placeholder="Try 2–4 sentences. Start with your answer, then explain why.">${esc(S.drafts[key]||"")}</textarea><details><summary>Hint · build your argument</summary><p>Start with the meaning of ${esc(x.t)}. Explain why the principle matters, then connect it to the specific question.</p><p>Recall: ${esc(x.k.join(", "))}</p></details><details><summary>Compare with a model answer</summary><div class="answer"><p>${esc(x.a)}</p></div><p class="small muted">This is one defensible response, not the only acceptable wording.</p>${rubric(key)}<div class="row">${btn("Needs practice","rate",`data-id="${x.id}" data-rating="1"`)}${btn("Confident","rate",`data-id="${x.id}" data-rating="2"`,"good")}</div><p class="small" id="rated">${S.stars[x.id]===2?"Marked confident.":S.stars[x.id]===1?"Added to review queue.":""}</p></details>`}
-function rubric(key){return `<div class="checklist" aria-label="Self-assessment rubric">${["I accurately defined the relevant principle.","I explained the reasoning, not just a conclusion.","I applied the theory to the actual question.","I gave a justified conclusion and noted a limitation where relevant."].map((t,i)=>`<label><input type="checkbox" data-rubric="${key}-${i}" ${S.drafts["rubric-"+key+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`}
+function written(x,key){return `<h3>Practice question</h3><p class="written-prompt">${esc(x.q)}</p><label for="draft">Your English response</label><textarea id="draft" data-draft="${key}" placeholder="Try 2–4 sentences. Start with your answer, then explain why.">${esc(S.drafts[key]||"")}</textarea><details><summary>Hint · build your argument</summary><p>Start with the meaning of ${esc(x.t)}. Explain why the principle matters, then connect it to the specific question.</p><p>Recall: ${esc(x.k.join(", "))}</p></details><details><summary>Compare with a model answer</summary><div class="answer"><p>${esc(x.a)}</p></div><p class="small muted">This is one way to build a defensible response.</p>${rubric(key)}<div class="row">${btn("Needs practice","rate",`data-id="${x.id}" data-rating="1"`)}${btn("Confident","rate",`data-id="${x.id}" data-rating="2"`,"good")}</div><p class="small" id="rated">${S.stars[x.id]===2?"Marked confident.":S.stars[x.id]===1?"Added to review queue.":""}</p></details>`}
+function rubric(key){return `<div class="checklist" aria-label="Self-assessment rubric">${["I accurately defined the relevant principle.","I explained how the reasoning supports my conclusion.","I applied the theory to the actual question.","I gave a justified conclusion and noted a limitation where relevant."].map((t,i)=>`<label><input type="checkbox" data-rubric="${key}-${i}" ${S.drafts["rubric-"+key+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`}
 function quick(){V.innerHTML=card("Field guide","Quick review",`<label for="quicksearch">Search all available lessons</label><input type="search" id="quicksearch" class="search" placeholder="Find a concept..." value="${esc(query)}"><div id="quicklist">${quickList()}</div>`)}
 function quickList(){let q=query.trim().toLowerCase();return pool().filter(x=>!q||[x.t,x.d,x.ref].join(" ").toLowerCase().includes(q)).map(x=>`<details><summary>${esc(x.t)} <span class="small muted">· ${CH[x.g][0]}</span></summary><p>${esc(x.d)}</p><p>${esc(x.l)}</p><p class="small muted">${esc(x.ref)}</p>${btn("Full lesson","open",`data-id="${x.id}"`)}</details>`).join("")||"<p>No results.</p>"}
 function gamePool(g){return g==="weak"?(weak().length?weak():pool()):g==="all"?pool():pool().filter(x=>x.g===Number(g))}
-function selectGroup(){return `<label for="gameGroup">Choose realm</label><select id="gameGroup"><option value="all">All assigned realms</option><option value="weak">Weak topics</option>${CH.slice(1).map((c,i)=>`<option value="${i+1}">${c[1]}</option>`).join("")}</select>`}
+function selectGroup(){return `<label for="gameGroup">Choose realm</label><select id="gameGroup"><option value="all">All study topics</option><option value="weak">Weak topics</option>${CH.slice(1).map((c,i)=>`<option value="${i+1}">${c[1]}</option>`).join("")}</select>`}
 const chosen=()=>$("#gameGroup")?.value||"all";
 function startDuel(g){const a=shuffle(gamePool(g));duel={a:a.slice(0,Math.min(8,a.length)),i:0,hits:0,pick:null,opts:null};duelQuestion();render()}
 function duelQuestion(){if(!duel||duel.i>=duel.a.length)return;const x=duel.a[duel.i],same=pool().filter(y=>y.id!==x.id&&y.g===x.g),rest=pool().filter(y=>y.id!==x.id&&y.g!==x.g);duel.opts=shuffle([x,...shuffle(same).concat(shuffle(rest)).slice(0,3)]);duel.pick=null}
@@ -73,25 +153,37 @@ V.innerHTML=card("Boss Battle · Round "+(duel.i+1)+"/"+duel.a.length,"Guardian 
 function startMatch(g){const a=shuffle(gamePool(g)).slice(0,Math.min(4,gamePool(g).length));match={a,left:shuffle(a),right:shuffle(a),sel:null,done:[],tries:0,msg:"Choose a concept, then its definition."};render()}
 function matchView(){if(!match){V.innerHTML=card("Minigame · association","Memory Quest",`<p>Match four concepts with their meanings. Every pair strengthens recall; no timer or lives.</p>${selectGroup()}<div style="margin-top:14px">${btn("Start matching","matchStart","","primary")}</div>`);return}const done=match.done.length===match.a.length;const tile=(x,right)=>`<button type="button" data-act="${right?"matchRight":"matchLeft"}" data-id="${x.id}" ${match.done.includes(x.id)?"disabled":""} class="${match.done.includes(x.id)?"matched":!right&&match.sel===x.id?"selected":""}">${esc(right?x.d:x.t)}</button>`;
 V.innerHTML=card("Memory Quest",done?"All scrolls restored!":"Restore the scattered scrolls",`<div class="row space"><span class="stat">${match.done.length}/${match.a.length} pairs</span><span class="small muted">${match.tries} attempts</span></div><p role="status">${esc(match.msg)}</p><div class="match"><div><b>Concepts</b>${match.left.map(x=>`<div style="margin:8px 0">${tile(x,false)}</div>`).join("")}</div><div><b>Meanings</b>${match.right.map(x=>`<div style="margin:8px 0">${tile(x,true)}</div>`).join("")}</div></div><div style="margin-top:14px">${btn(done?"Play another round":"Restart / change realm","matchReset","","primary")}</div>`)}
-function startFlash(g){flash={a:shuffle(gamePool(g)),i:0,shown:false,known:0};render()}
-function flashView(){if(!flash){V.innerHTML=card("Minigame · active recall","Flashcards",`<p>Say the definition from memory before revealing the scroll. Mark how well you remembered it; difficult concepts go into the review queue.</p>${selectGroup()}<div style="margin-top:14px">${btn("Open scrolls","flashStart","","primary")}</div>`);return}if(flash.i>=flash.a.length){V.innerHTML=card("Scrolls completed","Library cleared",`<p>${flash.known} / ${flash.a.length} marked remembered.</p>${btn("New session","flashReset","","primary")}`);return}const x=flash.a[flash.i];V.innerHTML=card("Scroll "+(flash.i+1)+"/"+flash.a.length,esc(x.t),`<p>Try to recall the meaning and explain one example.</p>${flash.shown?`<div class="answer"><p>${esc(x.d)}</p><p>${esc(x.l)}</p><p>${esc(x.e)}</p>${source(x)}</div><div class="row">${btn("Forgot / not sure","flashRate",'data-rating="1"')}${btn("Remembered","flashRate",'data-rating="2"',"good")}</div>`:btn("Reveal scroll","flashShow","","primary")}`)}
 function practiceView(){if(!practice){V.innerHTML=card("Writing workshop","Constructive practice",`<p>Practice an English answer. Use hints, compare to the model, and check your own reasoning. No automatic essay grades.</p>${selectGroup()}<div style="margin-top:14px">${btn("Begin writing","practiceStart","","primary")}</div>`);return}const x=practice.a[practice.i];V.innerHTML=card("Writing workshop · "+(practice.i+1)+"/"+practice.a.length,esc(x.t),`${written(x,"practice-"+x.id)}${source(x)}<div class="row space" style="margin-top:15px">${btn("Previous","practiceMove",'data-d="-1" '+(practice.i===0?"disabled":""))}${btn(practice.i===practice.a.length-1?"Finish session":"Next question →","practiceMove",'data-d="1"',"primary")}${btn("Change realm","practiceReset")}</div>`)}
-function examView(){const ex=S.exam;if(!ex){V.innerHTML=card("Final trial","Mock examination",`<p>Practice five original constructed-response questions, one from each assigned group. Answers stay hidden until submission. This is not an official exam format or grade.</p>${btn("Begin final trial","examStart","","primary")}`);return}if(!ex.done){const x=get(ex.ids[ex.at]);V.innerHTML=card("Final trial · "+(ex.at+1)+"/"+ex.ids.length,"Constructed response",`<p>${esc(x.q)}</p><label for="examDraft">Your response</label><textarea id="examDraft" data-exam="${x.id}">${esc(ex.answers[x.id]||"")}</textarea><p class="small muted">Your draft is saved on this device.</p><div class="row">${btn("Previous","examMove",'data-d="-1" '+(ex.at===0?"disabled":""))}${btn("Next","examMove",'data-d="1" '+(ex.at===ex.ids.length-1?"disabled":""))}${btn("Submit trial","examSubmit","","primary")}</div>`);return}
+function examView(){const ex=S.exam;if(!ex){V.innerHTML=card("Final trial","Mock examination",`<p>Practice five original constructed-response questions, across the five reading areas. Answers stay hidden until submission. This is not an official exam format or grade.</p>${btn("Begin final trial","examStart","","primary")}`);return}if(!ex.done){const x=get(ex.ids[ex.at]);V.innerHTML=card("Final trial · "+(ex.at+1)+"/"+ex.ids.length,"Constructed response",`<p>${esc(x.q)}</p><label for="examDraft">Your response</label><textarea id="examDraft" data-exam="${x.id}">${esc(ex.answers[x.id]||"")}</textarea><p class="small muted">Your draft is saved on this device.</p><div class="row">${btn("Previous","examMove",'data-d="-1" '+(ex.at===0?"disabled":""))}${btn("Next","examMove",'data-d="1" '+(ex.at===ex.ids.length-1?"disabled":""))}${btn("Submit trial","examSubmit","","primary")}</div>`);return}
 V.innerHTML=card("Final trial · reflection","Review your answers",`<p>Compare each response to the model and self-assess. A blank response is not counted as mastered.</p>${ex.ids.map(id=>{const x=get(id);return `<details><summary>${esc(x.t)}</summary><p><b>${esc(x.q)}</b></p><div class="answer"><b>Your answer</b><p>${esc(ex.answers[id]||"Not answered").replace(/\n/g,"<br>")}</p></div><div class="answer"><b>Model answer</b><p>${esc(x.a)}</p></div>${rubric("exam-"+id)}<div class="row">${btn("Needs practice","rate",`data-id="${id}" data-rating="1"`)}${btn("Confident","rate",`data-id="${id}" data-rating="2"`,"good")}</div>${source(x)}</details>`}).join("")}${btn("New trial","examReset","","primary")}`)
 }
-function settings(){V.innerHTML=card("Options","Settings & save data",`<label for="font">Reading text size</label><select id="font"><option value="large" ${S.font==="large"?"selected":""}>Large (recommended)</option><option value="xl" ${S.font==="xl"?"selected":""}>Extra large</option><option value="normal" ${S.font==="normal"?"selected":""}>Normal</option></select><label for="lang">Lesson explanation language</label><select id="lang"><option value="both" ${S.lang==="both"?"selected":""}>English + Taglish</option><option value="english" ${S.lang==="english"?"selected":""}>English</option><option value="taglish" ${S.lang==="taglish"?"selected":""}>Taglish</option></select><div class="checklist"><label><input id="optional" type="checkbox" ${S.optional?"checked":""}><span>Include supplementary Des Jardins Part II chapters (selected chapter not yet confirmed).</span></label></div><p>Progress is stored locally in this browser. No account or server. Existing v1 study progress is not migrated into the new curriculum.</p><div class="row">${btn("Toggle light / dark","theme")}${btn("Reset all v2 progress","reset","","bad")}</div>`)}
-function sources(){V.innerHTML=card("Archive","Assigned reading sources",`<p>Original study summaries and practice prompts based on the assigned textbooks. The excluded class reviewer is not used in this edition. Chapter sections are cited per lesson; these summaries are not a page-by-page replacement.</p>${["Mel Thompson — Ethical Theory, chapters 7–12.","James Rachels & Stuart Rachels — The Elements of Moral Philosophy, chapter 7.","Joseph R. Des Jardins — Environmental Ethics, chapters 1–2; Part II chapters 3–6 are supplementary until the selected chapter is confirmed.","W.-T. Fang et al. — The Living Environmental Education, section 6.1 (CC BY 4.0; <a href='https://doi.org/10.1007/978-981-19-4234-1_6'>chapter and license</a>; paraphrased).","Hilde Lindemann — An Invitation to Feminist Ethics, chapters 1–6.","Theodore W. Jennings Jr. — An Ethic of Queer Sex: Principles and Improvisations, Part One §§1–2 and concluding excursus."].map(x=>`<p>${x}</p>`).join("")}<div class="note">The five introductory lessons teach foundations from the assigned books and Thompson’s introductory chapter as study support; exact earlier pre-report exam coverage is not confirmed. No textbook PDFs are hosted. NPC-style framing is fictional; no dialogue is represented as a philosopher's actual words.</div>`)}
-function render(){document.body.dataset.screen=mode;header();({home,challenge,progress:progressView,chapters,lesson:lessonView,quick,duel:duelView,match:matchView,flash:flashView,practice:practiceView,exam:examView,settings,sources}[mode]||home)()}
+function settings(){V.innerHTML=card("Options","Settings & save data",`<label for="font">Reading text size</label><select id="font"><option value="large" ${S.font==="large"?"selected":""}>Large (recommended)</option><option value="xl" ${S.font==="xl"?"selected":""}>Extra large</option><option value="normal" ${S.font==="normal"?"selected":""}>Normal</option></select><label for="lang">Lesson explanation language</label><select id="lang"><option value="both" ${S.lang==="both"?"selected":""}>English + Taglish</option><option value="english" ${S.lang==="english"?"selected":""}>English</option><option value="taglish" ${S.lang==="taglish"?"selected":""}>Taglish</option></select><div class="checklist"><label><input id="optional" type="checkbox" ${S.optional?"checked":""}><span>Show three additional Des Jardins Part II topics.</span></label></div><p>Progress is stored locally in this browser. No account or server. Existing v1 study progress is not migrated into the new curriculum.</p><div class="row">${btn("Toggle light / dark","theme")}${btn("Reset all v2 progress","reset","","bad")}</div>`)}
+function sources(){V.innerHTML=card("Archive","Assigned reading sources",`<p>Original study summaries and practice prompts based on the assigned textbooks. The excluded class reviewer is not used in this edition. Chapter sections are cited per lesson; these summaries are not a page-by-page replacement.</p>${["Mel Thompson — Ethical Theory, chapters 7–12.","James Rachels & Stuart Rachels — The Elements of Moral Philosophy, chapter 7.","Joseph R. Des Jardins — Environmental Ethics, chapters 1–2 and chapter 4 (Part II selection). Chapters 3, 5, and 6 are available as supplementary study.","W.-T. Fang et al. — The Living Environmental Education, section 6.1 (CC BY 4.0; <a href='https://doi.org/10.1007/978-981-19-4234-1_6'>chapter and license</a>; paraphrased).","Hilde Lindemann — An Invitation to Feminist Ethics, chapters 1–6.","Theodore W. Jennings Jr. — An Ethic of Queer Sex: Principles and Improvisations, Part One §§1–2 and concluding excursus."].map(x=>`<p>${x}</p>`).join("")}<div class="note">The five introductory lessons are study support. Coverage of any earlier exam material is unconfirmed.</div>`)}
+function render(){document.body.dataset.screen=mode;header();({home,challenge,progress:progressView,chapters,lesson:lessonView,quick,duel:duelView,match:matchView,practice:practiceView,exam:examView,settings,sources}[mode]||home)()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.mode){query="";go(b.dataset.mode);return}const a=b.dataset.act,id=Number(b.dataset.id),d=Number(b.dataset.d),rate=Number(b.dataset.rating);
 switch(a){
 case "nav":query="";go(b.dataset.to);break;
 case "open":openLesson(id);break;
-case "group":group=Number(b.dataset.g);query="";render();break;
+case "group":group=Number(b.dataset.g);query="";render();V.querySelector(`[data-act="group"][data-g="${group}"]`).focus();break;
 case "journey":group=Number(b.dataset.g);query="";go("chapters");break;
-case "step":step=Math.max(0,Math.min(2,step+d));render();V.focus();break;
-case "lessonStep":step=Math.max(0,Math.min(2,Number(b.dataset.step)));render();V.focus();break;
-case "lessonChoose":{const x=get(lesson),k="choice-"+x.id;if(!S.drafts[k]&&["a","b"].includes(b.dataset.choice)){S.drafts[k]=b.dataset.choice;if(b.dataset.choice==="a")correct(x);else wrong(x);save();render()}break}
-case "lessonRetry":delete S.drafts["choice-"+lesson];save();render();break;
+case "lessonJump": {
+  const section = document.getElementById(b.dataset.section);
+  section.querySelector("h2").focus({preventScroll:true});
+  section.scrollIntoView({block:"start"});
+  break;
+}
+case "recall": {
+  const topic = get(lesson);
+  const check = checkFor(topic);
+  const choice = Number(b.dataset.choice);
+  if (choice === checkedAnswer(check)) break;
+  S.drafts[check.key] = check.legacy ? ["a","b"][choice] : choice;
+  if (choice === check.answer) correct(topic);
+  else wrong(topic);
+  showRecall(check);
+  header();
+  break;
+}
 case "finish":{const x=get(id);S.seen[id]=true;award("lesson-"+id,10);save();const a=pool().filter(y=>y.g===x.g),n=a[a.findIndex(y=>y.id===id)+1];if(n)openLesson(n.id);else if(x.g===0){group=1;query="";go("chapters")}else go("chapters");break}
 case "weak":practice={a:shuffle(weak().length?weak():pool()),i:0};go("practice");break;
 case "rate":S.stars[id]=rate;if(rate===2)award("writing-"+id,5);save();header();b.parentElement.querySelectorAll("button").forEach(k=>k.classList.toggle("selected",k===b));if($("#rated"))$("#rated").textContent=rate===2?"Marked confident.":"Added to review queue.";break;
@@ -103,10 +195,6 @@ case "matchStart":startMatch(chosen());break;
 case "matchLeft":match.sel=id;match.msg="Choose the matching meaning.";render();break;
 case "matchRight":if(match.sel===null){match.msg="Choose a concept first.";render();break}match.tries++;if(match.sel===id){match.done.push(id);match.msg="Matched! Scroll restored.";correct(get(id));match.sel=null}else{wrong(get(match.sel));match.msg="Not a match. Try another meaning."}render();break;
 case "matchReset":match=null;render();break;
-case "flashStart":startFlash(chosen());break;
-case "flashShow":flash.shown=true;render();break;
-case "flashRate":{const x=flash.a[flash.i];if(rate===2){flash.known++;correct(x)}else wrong(x);flash.i++;flash.shown=false;render();break}
-case "flashReset":flash=null;render();break;
 case "practiceStart":practice={a:shuffle(gamePool(chosen())),i:0};render();break;
 case "practiceMove":if(practice.i+d>=practice.a.length){practice=null}else practice.i=Math.max(0,practice.i+d);render();break;
 case "practiceReset":practice=null;render();break;
@@ -115,10 +203,10 @@ case "examMove":S.exam.at=Math.min(S.exam.ids.length-1,Math.max(0,S.exam.at+d));
 case "examSubmit":if(confirm("Submit the trial and reveal model answers?")){S.exam.done=true;save();render()}break;
 case "examReset":if(confirm("Replace the current exam?")){S.exam=null;save();render()}break;
 case "theme":S.light=!S.light;save();header();break;
-case "reset":if(confirm("Clear all Lorehaven Ethics v2 progress and drafts on this device?")){S=JSON.parse(JSON.stringify(base));duel=match=flash=practice=null;save();go("home")}break;
+case "reset":if(confirm("Clear all Lorehaven Ethics v2 progress and drafts on this device?")){S=JSON.parse(JSON.stringify(base));duel=match=practice=null;save();go("home")}break;
 }
 });
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="query"){query=t.value;$("#lessonList").innerHTML=listLessons()}if(t.id==="quicksearch"){query=t.value;$("#quicklist").innerHTML=quickList()}if(t.dataset.draft){S.drafts[t.dataset.draft]=t.value;save()}if(t.dataset.exam&&S.exam){S.exam.answers[t.dataset.exam]=t.value;save()}});
-document.addEventListener("change",e=>{const t=e.target;if(t.dataset.rubric){S.drafts["rubric-"+t.dataset.rubric]=t.checked;save()}if(t.id==="font"){S.font=t.value;save();header()}if(t.id==="lang"){S.lang=t.value;save()}if(t.id==="optional"){S.optional=t.checked;duel=match=flash=practice=null;if(!S.optional&&get(S.last)?.optional)S.last=pool()[0].id;save();header()}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.rubric){S.drafts["rubric-"+t.dataset.rubric]=t.checked;save()}if(t.id==="font"){S.font=t.value;save();header()}if(t.id==="lang"){S.lang=t.value;save()}if(t.id==="optional"){S.optional=t.checked;duel=match=practice=null;if(!S.optional&&get(S.last)?.optional)S.last=pool()[0].id;save();header()}});
 if(!D.length){V.textContent="Lesson data could not load. Reload the page.";return}render();
 })();
