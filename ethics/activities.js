@@ -7,12 +7,14 @@
   })[character]);
   const result = (title, text) => `<strong>${escape(title)}</strong><p>${escape(text)}</p>`;
 
+  let activitySerial=0;
   function classify(root, activity, initial, update) {
+    const uid=++activitySerial;
     const choices = [...(initial ?? [])];
     root.innerHTML = `<div class="activity-stack">${activity.items.map((item, index) => `
       <div class="activity-item">
-        <label for="classify-${index}">${escape(item.prompt)}</label>
-        <select id="classify-${index}">
+        <label for="classify-${uid}-${index}">${escape(item.prompt)}</label>
+        <select id="classify-${uid}-${index}">
           <option value="">Choose a category</option>
           ${activity.categories.map((name, value) => `<option value="${value}">${escape(name)}</option>`).join("")}
         </select>
@@ -68,9 +70,10 @@
   }
 
   function allocate(root, activity, initial, update) {
+    const uid=++activitySerial;
     const { total, plans } = activity;
-    root.innerHTML = `<label for="activity-range">${escape(activity.sliderLabel)}</label>
-      <input type="range" id="activity-range" min="0" max="${total}" step="1">
+    root.innerHTML = `<label for="activity-range-${uid}">${escape(activity.sliderLabel)}</label>
+      <input type="range" id="activity-range-${uid}" min="0" max="${total}" step="1">
       <div class="activity-output" role="status"></div>`;
     const slider = root.querySelector("input");
     const output = root.querySelector(".activity-output");

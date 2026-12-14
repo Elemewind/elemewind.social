@@ -23,7 +23,10 @@ window.LORE_DATA = [
     },
     "g": 0,
     "optional": false,
-    "foundation": true
+    "foundation": true,
+    "reading": [
+      "Morality concerns the norms, practices and judgments through which people live together. Ethics asks whether these norms deserve acceptance. Returning lost property can be defended by respect for ownership, honesty, or the value of trust. The task is to examine the reasons rather than to assume that a familiar practice is justified."
+    ]
   },
   {
     "id": 201,
@@ -48,7 +51,10 @@ window.LORE_DATA = [
     },
     "g": 0,
     "optional": false,
-    "foundation": true
+    "foundation": true,
+    "reading": [
+      "An argument needs a bridge between a fact and an ethical conclusion. Fact: cheating gives one student an advantage over others. Moral premise: unfair advantages should be avoided. Conclusion: cheating ought to be avoided. The fact alone does not establish the moral premise. This is why describing an existing practice is different from justifying it."
+    ]
   },
   {
     "id": 202,
@@ -73,7 +79,10 @@ window.LORE_DATA = [
     },
     "g": 0,
     "optional": false,
-    "foundation": true
+    "foundation": true,
+    "reading": [
+      "Metaethics asks about the meaning, truth and grounds of moral judgments. Normative ethics investigates principles and standards of right conduct. Practical ethics investigates concrete moral problems, such as whether a school policy is fair. These questions interact, but they operate at different levels. Thompson also distinguishes descriptive ethics, which studies how people actually behave."
+    ]
   },
   {
     "id": 203,
@@ -98,7 +107,10 @@ window.LORE_DATA = [
     },
     "g": 0,
     "optional": false,
-    "foundation": true
+    "foundation": true,
+    "reading": [
+      "Apply several theories to one broken promise. A utilitarian compares the resulting benefits and harms; Kant examines the maxim and respect for persons; care ethics examines responsibilities within the relationship. Their disagreements concern what counts as a morally decisive reason, not merely different names for the same test."
+    ]
   },
   {
     "id": 204,
@@ -123,7 +135,10 @@ window.LORE_DATA = [
     },
     "g": 0,
     "optional": false,
-    "foundation": true
+    "foundation": true,
+    "reading": [
+      "For a distinction question, define both concepts and identify their precise difference. For an application question, explain the principle and connect it to the facts. For an evaluation question, give a justified conclusion, explain a serious objection and consider whether it changes your judgment. A model answer is a starting point, not a script to memorize."
+    ]
   },
   {
     "id": 100,
@@ -147,7 +162,10 @@ window.LORE_DATA = [
       "b": "Only the command can explain the duty.",
       "explain": "Aquinas does not reject revelation. His approach also sees human reason as a starting point for understanding the goods and purposes of creation.",
       "hook": "Same duty, different justification."
-    }
+    },
+    "reading": [
+      "Thompson presents two approaches within Christian morality. A revelation-centered approach gives priority to God's will as disclosed through religious authority; human reason may be viewed as unreliable on its own. Aquinas brings Aristotle's purposive understanding of nature into Christian theology. Natural law therefore does not reject revelation; it gives reason a meaningful role in discerning moral goods, especially when a specific situation is not addressed directly by a religious rule."
+    ]
   },
   {
     "id": 11,
@@ -171,7 +189,11 @@ window.LORE_DATA = [
       "b": "To move a pen across paper",
       "explain": "Aquinas builds on Aristotle's distinction between how something happens and what it is for. Moving a pen is part of the process; learning is the goal. Applied to human life, reason helps us recognize genuine goods.",
       "hook": "How = efficient cause. Purpose = final cause."
-    }
+    },
+    "reading": [
+      "Efficient cause concerns what brings a thing or change about; final cause concerns the end for which it exists or is done. In learning, instruction and practice help produce knowledge, while understanding is the goal. Aquinas applies a purposive account of nature to moral life: reason can recognize goods appropriate to human flourishing. This is a normative argument, not simply a description of biological processes.",
+      "The ancient Stoics also treated reason as part of the order of the universe. Aquinas develops a Christian form of this tradition, drawing on Aristotle. A key question is whether nature really has the purposes the argument assumes."
+    ]
   },
   {
     "id": 12,
@@ -195,7 +217,11 @@ window.LORE_DATA = [
       "b": "Yes, anything natural must be preserved.",
       "explain": "Natural law does not mean copying nature. It concerns goods that reason identifies, such as preserving life. Casuistry means applying general principles to particular cases.",
       "hook": "Basic good → principle → application."
-    }
+    },
+    "reading": [
+      "Casuistry is reasoning from general principles to individual cases. Preserving life, for instance, gives a reason to treat illness, but facts about the actual situation and competing goods still matter. Thompson discusses probabilism and equiprobabilism as approaches to uncertainty in applying moral principles: moral judgments may require reasoned assessment of credible competing opinions rather than pretending every case is mechanically obvious.",
+      "The attraction of natural law is a rational, relatively stable standard independent of changing personal feelings. Its vulnerability is that it depends on an account of natural purposes. If those purposes are disputed, the ethical conclusions need further defense."
+    ]
   },
   {
     "id": 101,
@@ -219,7 +245,10 @@ window.LORE_DATA = [
       "b": "Leaving everyone entirely to private judgment",
       "explain": "Even peaceful people may fear insecurity without common authority. A sovereign makes agreements enforceable, explaining why people would accept political authority.",
       "hook": "Hobbes: insecurity → agreement → security."
-    }
+    },
+    "reading": [
+      "Hobbes's thought experiment concerns insecurity without an effective common authority. Even people who would prefer peace may distrust one another if agreements cannot be enforced. A sovereign supplies the power needed to make cooperation safer. The justification emphasizes escaping conflict, but raises the question of how much authority can be accepted without creating new dangers."
+    ]
   },
   {
     "id": 102,
@@ -243,7 +272,10 @@ window.LORE_DATA = [
       "b": "The ruler's authority alone justifies taking it.",
       "explain": "Locke thinks people have rights before government. Government exists through consent to protect those rights, and rulers are not above the law.",
       "hook": "Locke: rights → consent → limited government."
-    }
+    },
+    "reading": [
+      "Locke gives law a status above the individual ruler. Government exists to protect individuals' natural rights and depends on consent. If a ruler violates the rights entrusted to government, the ruler undermines the justification of political power. This contrasts with Hobbes's emphasis on a sovereign capable of preventing anarchy."
+    ]
   },
   {
     "id": 103,
@@ -267,7 +299,10 @@ window.LORE_DATA = [
       "b": "Yes, a majority vote is enough.",
       "explain": "The general will is not merely the sum of personal preferences. It concerns what serves citizens as a political community.",
       "hook": "General will ≠ private preferences."
-    }
+    },
+    "reading": [
+      "Rousseau begins with a more positive account of human nature than Hobbes, including concern at others' suffering. He sees inequality and corruption as social problems. Citizens surrender unrestricted liberty in exchange for civil liberty under laws that express the general will. The general will concerns common interests, not simply the sum of private demands. A challenge is recognizing the common good without allowing a majority to disguise its own advantage as universal."
+    ]
   },
   {
     "id": 13,
@@ -291,7 +326,10 @@ window.LORE_DATA = [
       "b": "Give rulers broad authority to prevent conflict.",
       "explain": "Hobbes focuses on security; Locke on rights and limited government; Rousseau on the common good. All use agreement to understand political authority.",
       "hook": "Hobbes: security. Locke: rights. Rousseau: common good."
-    }
+    },
+    "reading": [
+      "Compare the question each thinker addresses. Hobbes: how can people escape insecurity? Locke: what makes authority legitimate and limited? Rousseau: how can citizens remain free under shared law? Rawls extends contract reasoning to fair principles chosen without knowledge of one's social position. A contract theory can explain authority without requiring every historical citizen to have signed an agreement."
+    ]
   },
   {
     "id": 104,
@@ -315,7 +353,11 @@ window.LORE_DATA = [
       "b": "To prevent consideration of poverty entirely",
       "explain": "Rawls's veil of ignorance models impartiality. You can consider social needs, but you do not know which position you personally occupy.",
       "hook": "Choose fair rules before knowing your place."
-    }
+    },
+    "reading": [
+      "In Rawls's original position, parties choose principles without knowing their particular social rank or advantages. They retain general knowledge needed to reason about society. This prevents designing a rule merely to benefit their own position. Thompson highlights equal liberty compatible with others' liberty and concern for the least advantaged. A rights-based approach protects individuals against simply being sacrificed whenever a majority might gain.",
+      "The contract is hypothetical rather than an actual document signed by everyone. A philosophical question remains: why should actual individuals be bound by principles that idealized contractors would select?"
+    ]
   },
   {
     "id": 105,
@@ -339,7 +381,10 @@ window.LORE_DATA = [
       "b": "The factual calculation of how much food they need",
       "explain": "Reason helps identify facts and means, while sentiments such as sympathy help explain moral approval and motivation.",
       "hook": "Facts inform; sympathy motivates."
-    }
+    },
+    "reading": [
+      "Reason helps us determine facts and the means to achieve our goals, but Hume treats sentiments as central to moral evaluation. Sympathy makes others' circumstances matter to us. A person may discover that a neighbor needs food by reasoning from evidence; concern for the neighbor helps explain why the discovery motivates action. This challenges the claim that moral motivation is purely rational or purely selfish."
+    ]
   },
   {
     "id": 14,
@@ -363,7 +408,10 @@ window.LORE_DATA = [
       "b": "An expectation of personal profit",
       "explain": "Cooperation can arise from mutual advantage, but concern for others can also motivate moral action. Hume emphasizes moral sentiments such as sympathy.",
       "hook": "Self-interest benefits me; sympathy concerns others."
-    }
+    },
+    "reading": [
+      "Enlightened self-interest recognizes that cooperation, mutual restraint and reliable promises can produce benefits for everyone, including oneself. Psychological egoism makes the stronger claim that all action ultimately serves the agent's interests. Receiving satisfaction from helping another person does not prove that satisfaction was the sole motive. Distinguish a theory of motivation from a theory about what makes conduct right."
+    ]
   },
   {
     "id": 15,
@@ -381,7 +429,9 @@ window.LORE_DATA = [
     ],
     "ref": "Thompson, ch. 9 §§1, 4",
     "reading": [
-      "Thompson's discussion of utilitarianism in practice (§4) asks what we count as happiness and how well we can predict it. The budget above gives you sample estimates. In a real decision, new evidence about who faces the most severe heat or which intervention lasts could change the recommendation."
+      "Thompson's discussion of utilitarianism in practice (§4) asks what we count as happiness and how well we can predict it. The budget above gives you sample estimates. In a real decision, new evidence about who faces the most severe heat or which intervention lasts could change the recommendation.",
+      "Utilitarianism is a consequentialist theory: moral evaluation depends on anticipated results. Bentham's principle of utility evaluates benefit, pleasure and suffering for all affected individuals. A fair comparison does not give wealthy or powerful people extra moral weight merely because of status.",
+      "When comparing policies, identify alternatives, affected parties, the magnitude and duration of effects, uncertainty, and distribution. A small gain for many can be outweighed by a large harm to fewer people. The phrase greatest happiness is not equivalent to majority voting."
     ],
     "optional": false,
     "guide": {
@@ -414,7 +464,12 @@ window.LORE_DATA = [
       "b": "Extent alone",
       "explain": "Bentham considers intensity, duration, certainty, proximity, fecundity, purity and extent. Consequences differ in strength, length, likelihood, timing and reach.",
       "hook": "Strength, time, likelihood, further effects, reach."
-    }
+    },
+    "reading": [
+      "Intensity is how strong the pleasure or pain is; duration is how long it lasts; certainty is its likelihood; proximity (propinquity) is how soon it occurs.",
+      "Fecundity concerns the likelihood of further experiences of the same kind following the first experience. Purity concerns the likelihood that it is not followed by an opposite experience, such as pleasure followed by pain. Extent is the number of people affected.",
+      "Compare an enjoyable school event with a long-term tutoring program. The event may give immediate pleasure to many; tutoring may yield delayed benefits that continue and generate further benefits. The dimensions help structure comparison, not guarantee that every form of welfare can be measured with exact units."
+    ]
   },
   {
     "id": 16,
@@ -438,7 +493,11 @@ window.LORE_DATA = [
       "b": "Equal amounts of pleasure must always have equal value.",
       "explain": "Mill distinguishes higher intellectual and moral pleasures from lower pleasures. His account of happiness considers quality, not just the amount.",
       "hook": "Mill: quality matters."
-    }
+    },
+    "reading": [
+      "Mill argues that the kinds of pleasure matter, not merely their quantity. Intellectual, imaginative and moral activities can have higher quality than immediate bodily pleasures. People acquainted with both kinds are relevant judges of the distinction. This does not make ordinary bodily enjoyment worthless.",
+      "Mill's approach also recognizes that general moral rules and protections of liberty can support happiness over time. Distinguish the standard of utility from the everyday decision procedure: people need not perform a complete calculation before every ordinary choice."
+    ]
   },
   {
     "id": 17,
@@ -462,7 +521,11 @@ window.LORE_DATA = [
       "b": "Act utilitarianism",
       "explain": "Act utilitarianism assesses the particular act; rule utilitarianism evaluates rules by their consequences. Preference accounts consider interests; motive accounts consider useful dispositions.",
       "hook": "Act = this case. Rule = general practice."
-    }
+    },
+    "reading": [
+      "Act utilitarianism evaluates the consequences of this particular act. Rule utilitarianism assesses rules according to the consequences of their general acceptance. Preference utilitarianism considers satisfaction of interests or preferences rather than only pleasurable experience. Motive utilitarianism examines which dispositions or motives generally produce beneficial results.",
+      "Suppose a dishonest promise appears helpful once. An act-based judgment compares the effects in this situation; a rule-based judgment also considers the practice of making promises and the benefits of reliable trust. Both remain consequentialist."
+    ]
   },
   {
     "id": 18,
@@ -486,7 +549,10 @@ window.LORE_DATA = [
       "b": "How old is the prohibition?",
       "explain": "Rachels illustrates how evaluating welfare and suffering can challenge inherited prohibitions. The answer depends on evidence, not merely tradition.",
       "hook": "Look at consequences, not tradition alone."
-    }
+    },
+    "reading": [
+      "Rachels illustrates the practical significance of utilitarianism by examining traditional moral prohibitions and extending impartial concern. The theory changes the question from whether an act violates convention to whether it causes unjustified suffering or promotes welfare. That does not make every departure from convention permissible; evidence, risks, competing interests and alternatives still need examination."
+    ]
   },
   {
     "id": 107,
@@ -510,7 +576,10 @@ window.LORE_DATA = [
       "b": "Only whether a rule is ancient",
       "explain": "Rachels uses this case to illustrate consequences-based reasoning. It raises questions about suffering, wishes and safeguards; it is not an individual medical recommendation.",
       "hook": "Evaluate welfare and risks, not only prohibitions."
-    }
+    },
+    "reading": [
+      "In an ethical analysis of end-of-life policy, distinguish the patient's suffering and wishes from the wider consequences of permitting or prohibiting a practice. Consider risks of coercion, error, unequal care and safeguards. A welfare-based judgment depends on those circumstances; this is a philosophical policy case, not individualized medical advice."
+    ]
   },
   {
     "id": 108,
@@ -534,7 +603,10 @@ window.LORE_DATA = [
       "b": "Assume stricter enforcement always produces better outcomes.",
       "explain": "Rachels examines policy through consequences. Public health, liberty, enforcement burdens and harms may affect the judgment.",
       "hook": "Policy: compare outcomes, not labels."
-    }
+    },
+    "reading": [
+      "Compare alternatives rather than assuming either stricter enforcement or legal permission always maximizes welfare. A utilitarian considers health effects, liberty, enforcement costs, harms to other people and whether support is available. The issue concerns the justification of policy by evidence of consequences, not endorsing substance use."
+    ]
   },
   {
     "id": 109,
@@ -558,7 +630,10 @@ window.LORE_DATA = [
       "b": "The more harmful method merely because animals are nonhuman",
       "explain": "Animals capable of suffering have interests relevant to overall welfare. Equal consideration of interests does not require identical treatment.",
       "hook": "Sentience → suffering counts."
-    }
+    },
+    "reading": [
+      "If the capacity to suffer makes a being's interests morally relevant, species membership alone is not a sufficient reason to ignore those interests. Equal consideration does not require identical treatment: different beings have different needs. Compare actual benefits, harms and less harmful alternatives when evaluating practices involving animals."
+    ]
   },
   {
     "id": 19,
@@ -582,7 +657,11 @@ window.LORE_DATA = [
       "b": "It is objectionable only if the crowd is small.",
       "explain": "Maximizing overall welfare can appear to conflict with individual rights. This is a serious challenge for utilitarianism, even when many benefit.",
       "hook": "Overall benefit does not erase justice."
-    }
+    },
+    "reading": [
+      "Justice and rights objections ask whether the welfare of many can justify harming an innocent individual. The prediction problem concerns uncertain future effects. Demandingness concerns how much sacrifice constant maximization can require. Comparability concerns whether diverse kinds of good and harm can be reduced to one measure.",
+      "A rule utilitarian can defend protections for innocent individuals through the long-term value of reliable institutions and trust. This is a response from within consequentialism, not a claim that rights automatically override welfare. In an essay, explain whether the response addresses the original objection."
+    ]
   },
   {
     "id": 20,
@@ -606,7 +685,11 @@ window.LORE_DATA = [
       "b": "The one who acts only for a reward",
       "explain": "Kant distinguishes merely doing what duty requires from acting out of duty. A good will is not measured by the size of its reward.",
       "hook": "Right action + duty as motive."
-    }
+    },
+    "reading": [
+      "Kant treats the good will as valuable independently of what it manages to achieve. Doing an action in accordance with duty is not necessarily the same as doing it from duty. A shopkeeper who is honest only to keep customers may do the right thing without the determining moral motive being duty. Enjoyment can accompany duty; Kant does not require that a person dislike doing the right thing.",
+      "Autonomy is rational self-legislation: the moral agent acts on a principle reason can endorse rather than merely following reward, fear or another person's command."
+    ]
   },
   {
     "id": 110,
@@ -630,7 +713,10 @@ window.LORE_DATA = [
       "b": "No; it is an unconditional moral requirement.",
       "explain": "A hypothetical imperative depends on a desired end. A categorical imperative binds independently of personal desires or rewards.",
       "hook": "If you want X → hypothetical. Unconditional duty → categorical."
-    }
+    },
+    "reading": [
+      "Hypothetical imperatives depend on an end: if you want to pass an exam, study. If you abandon the goal, the instruction can lose its force. Categorical imperatives express an unconditional moral requirement. Kant's account aims to explain why a moral duty binds a rational agent even if compliance is inconvenient or produces no desired reward."
+    ]
   },
   {
     "id": 21,
@@ -648,7 +734,10 @@ window.LORE_DATA = [
     ],
     "ref": "Thompson, ch. 10 §§4–6",
     "reading": [
-      "Autonomy (§6) is acting on a principle you can rationally justify, including when a local custom expects otherwise. Thompson distinguishes a demand that is unconditional for the moral agent from variation in how people understand and apply it in practice."
+      "Autonomy (§6) is acting on a principle you can rationally justify, including when a local custom expects otherwise. Thompson distinguishes a demand that is unconditional for the moral agent from variation in how people understand and apply it in practice.",
+      "A maxim is the principle guiding an action, including the circumstance, act and purpose. Universal-law formulation: test whether the maxim can coherently be willed as a universal law. A false promise depends on trust in a practice that widespread false promises would undermine.",
+      "Humanity formulation: respect rational persons as ends, never merely as tools. This does not forbid ordinary cooperation or employing another person's services; it forbids treating their agency as irrelevant, as in manipulation or deception. The kingdom-of-ends formulation asks us to think of ourselves as rational legislators in a community of persons governed by shared moral laws.",
+      "Advantages include consistency and respect for persons. Objections include rigidity in difficult cases and the possibility that maxims can be described in different ways. Compare Kant's test with a utilitarian's concern about consequences."
     ],
     "optional": false,
     "guide": {
@@ -681,7 +770,11 @@ window.LORE_DATA = [
       "b": "Responsibility requires no agency at all.",
       "explain": "Kant links practical reason and freedom. His postulates of God and immortality relate to the highest good; they are not empirical proofs.",
       "hook": "Freedom and practical reason, not scientific proof."
-    }
+    },
+    "reading": [
+      "Thompson connects the postulates to the experience of moral obligation. Freedom is presupposed by responsible choice; God and immortality concern the possibility of the highest good, in which virtue and happiness are reconciled. These are practical postulates rather than theoretical proofs or experimental discoveries.",
+      "Kant distinguishes phenomena, things as experienced through our senses and organized by our understanding, from noumena, things considered independently of that experience. His account allows us to consider human action causally as an appearance and morally from the standpoint of rational freedom. A priori knowledge is independent of particular experience; synthetic a priori judgments are informative yet not derived from observation alone. This is part of the philosophical background, not another formulation of the moral law."
+    ]
   },
   {
     "id": 22,
@@ -705,7 +798,10 @@ window.LORE_DATA = [
       "b": "How to prove a literal biological death",
       "explain": "The death of God diagnoses a crisis of traditional authority. Nietzsche urges critical revaluation and life affirmation rather than passive nihilism.",
       "hook": "Loss of authority → revalue inherited ideals."
-    }
+    },
+    "reading": [
+      "The death of God is a diagnosis of a cultural loss of confidence in inherited religious and metaphysical authority, not a literal report of a death. The resulting crisis raises the danger of nihilism: if familiar values no longer seem grounded, what gives life direction? Revaluation examines inherited values and asks whether they encourage life affirmation or life denial."
+    ]
   },
   {
     "id": 23,
@@ -729,7 +825,10 @@ window.LORE_DATA = [
       "b": "Affirmative or master morality",
       "explain": "Nietzsche contrasts reactive valuation shaped by ressentiment with affirmative self-valuation. These are philosophical types, not permission to harm others.",
       "hook": "Affirmation versus reaction."
-    }
+    },
+    "reading": [
+      "Nietzsche's genealogy contrasts affirmative self-valuation with reactive valuation associated with ressentiment, a lasting resentful response to perceived powerlessness. In the latter, the powerful are first judged evil and goodness is defined in opposition. These are philosophical descriptions of value formation, not moral permission to dominate others. A central criticism concerns what protections remain for vulnerable people."
+    ]
   },
   {
     "id": 112,
@@ -753,7 +852,10 @@ window.LORE_DATA = [
       "b": "Whether it is a form of pleasure maximization",
       "explain": "Nietzsche critiques ascetic ideals that treat bodily desires and earthly life as morally suspect.",
       "hook": "Question life-denying ideals."
-    }
+    },
+    "reading": [
+      "An ascetic ideal can interpret bodily desires, pleasure or earthly existence as morally suspect. Nietzsche asks what kind of valuation gives self-denial such authority and whether it arises from hostility to life. The point is not that every act of discipline is bad; self-discipline can also support creative self-overcoming."
+    ]
   },
   {
     "id": 24,
@@ -771,7 +873,8 @@ window.LORE_DATA = [
     ],
     "ref": "Thompson, ch. 11 §§3, 6–7",
     "reading": [
-      "Self-overcoming raises a further question (§7). If the aim is to become more than you are now, what abilities or values are worth developing, and how should your development affect others?"
+      "Self-overcoming raises a further question (§7). If the aim is to become more than you are now, what abilities or values are worth developing, and how should your development affect others?",
+      "The Übermensch represents a possibility of self-overcoming and value creation beyond inherited ideals, not a biological classification of people. The eternal recurrence asks whether one could affirm one's life as if its events were to repeat. This shifts attention from future compensation toward the way one lives now. A difficulty is deciding which new values are worth creating."
     ],
     "optional": false,
     "guide": {
@@ -804,7 +907,10 @@ window.LORE_DATA = [
       "b": "More detached theoretical information alone",
       "explain": "Existential thought asks how a person actually lives and chooses. Kierkegaard distinguishes aesthetic, ethical and religious modes of life.",
       "hook": "Existence is lived through commitment."
-    }
+    },
+    "reading": [
+      "Kierkegaard emphasizes the individual who must choose and commit rather than remain a detached observer. The aesthetic mode is oriented toward enjoyment and immediate experience; the ethical mode emphasizes responsibility and commitments; the religious mode centers the individual's relation to faith. Anxiety reveals that choices matter and cannot always be settled by abstract certainty."
+    ]
   },
   {
     "id": 114,
@@ -828,7 +934,10 @@ window.LORE_DATA = [
       "b": "Follow social expectations without reflection.",
       "explain": "Heidegger sees people as situated in a world with finite possibilities. Awareness of mortality can challenge passive conformity.",
       "hook": "Finitude: limited time. Authenticity: own your possibilities."
-    }
+    },
+    "reading": [
+      "Being-in-the-world means human existence is already involved in a meaningful social and practical world, not an isolated mind observing objects from outside. Authenticity concerns owning one's finite possibilities rather than simply accepting anonymous social expectations. Awareness of mortality makes the limited character of those possibilities visible."
+    ]
   },
   {
     "id": 25,
@@ -852,7 +961,10 @@ window.LORE_DATA = [
       "b": "Heidegger",
       "explain": "Kierkegaard emphasizes lived commitment; Heidegger examines situated existence, authenticity and finitude. Both challenge unreflective conformity.",
       "hook": "Kierkegaard: commitment. Heidegger: authentic existence."
-    }
+    },
+    "reading": [
+      "Kierkegaard's emphasis is personal commitment and faith, while Heidegger analyzes structures of human existence such as situatedness, authenticity and finitude. Their common challenge to unreflective conformity does not mean their philosophical projects are identical."
+    ]
   },
   {
     "id": 115,
@@ -876,7 +988,10 @@ window.LORE_DATA = [
       "b": "Moral sentiment",
       "explain": "Sartre argues that people shape themselves through choices. Bad faith evades agency and responsibility; actual constraints still matter.",
       "hook": "Existence precedes essence: choices shape identity."
-    }
+    },
+    "reading": [
+      "Existence precedes essence means a person is not wholly defined by a predetermined human role; choices help shape who one becomes. Bad faith involves evading that freedom, for example by pretending a social role removes all responsibility. Actual constraints remain relevant: freedom is not a claim that every person has every possible option."
+    ]
   },
   {
     "id": 116,
@@ -900,7 +1015,10 @@ window.LORE_DATA = [
       "b": "Only the group's own freedom matters.",
       "explain": "Freedom is exercised in real social conditions. Ethical action should recognize the possibilities of others instead of reducing them to objects.",
       "hook": "Freedom is situated and relational."
-    }
+    },
+    "reading": [
+      "Beauvoir develops an ethics of ambiguity: we are both agents pursuing projects and embodied, socially situated beings vulnerable to others. Freedom is exercised under unequal conditions, and one's own projects can expand or restrict other people's possibilities. Ethical freedom therefore requires attention to the freedom of others, not merely unrestricted personal choice."
+    ]
   },
   {
     "id": 26,
@@ -924,7 +1042,10 @@ window.LORE_DATA = [
       "b": "Rawls's veil of ignorance",
       "explain": "Sartre emphasizes responsibility for choices. Beauvoir adds that freedom is situated in social conditions and must attend to others' freedom.",
       "hook": "Own choices; recognize constraints; respect others."
-    }
+    },
+    "reading": [
+      "Sartre emphasizes the responsibility of choosing rather than hiding behind a fixed identity. Beauvoir develops the social and relational implications of freedom, including how oppression limits people's opportunities. Together they show why personal agency and actual constraints must be considered rather than treating either as the whole explanation."
+    ]
   },
   {
     "id": 27,
@@ -942,7 +1063,8 @@ window.LORE_DATA = [
     ],
     "ref": "Des Jardins, ch. 1 §§1.1–1.4",
     "reading": [
-      "A technical solution can change the options available. Ethics asks whether the goal, the distribution of risks, and the trade-offs are worth accepting. Des Jardins starts here because knowing what can be done does not determine what should be done."
+      "A technical solution can change the options available. Ethics asks whether the goal, the distribution of risks, and the trade-offs are worth accepting. Des Jardins starts here because knowing what can be done does not determine what should be done.",
+      "Environmental science can estimate emissions, ecosystem changes and health risks. Technology may provide ways to reduce harm. Ethical analysis asks which risks are acceptable, whose interests count, and how benefits and burdens should be distributed. A technical solution can still raise ethical concerns if it transfers harm to people with little power to object."
     ],
     "optional": false,
     "guide": {
@@ -969,7 +1091,8 @@ window.LORE_DATA = [
     ],
     "ref": "Des Jardins, ch. 2 §§2.1–2.8",
     "reading": [
-      "One environmental decision may put individual rights and shared goods in tension. Ethical theory makes the reason for giving either priority explicit, so people can compare what each approach protects and what problems it leaves open."
+      "One environmental decision may put individual rights and shared goods in tension. Ethical theory makes the reason for giving either priority explicit, so people can compare what each approach protects and what problems it leaves open.",
+      "A consequentialist compares environmental benefits and harms. Natural law considers goods and purposes; rights-based reasoning identifies protections that constrain aggregate benefit; justice examines the distribution of advantages and burdens. Private ownership does not automatically settle duties toward neighbors or common ecological resources. Use a single environmental dispute to compare these approaches."
     ],
     "optional": false,
     "guide": {
@@ -1002,7 +1125,10 @@ window.LORE_DATA = [
       "b": "Yes, disagreement is logically sufficient proof.",
       "explain": "Relativism raises questions about standards across communities. Different beliefs do not settle whether shared criticism and duties are possible.",
       "hook": "Respect difference; examine shared harms."
-    }
+    },
+    "reading": [
+      "Distinguish the factual claim that communities disagree from the stronger claim that moral standards are relative to cultures. The first does not logically establish the second. Shared rivers, air and ecological systems create cases where one community's decisions can affect others, so the ability to criticize harms across social boundaries is practically important."
+    ]
   },
   {
     "id": 118,
@@ -1026,7 +1152,10 @@ window.LORE_DATA = [
       "b": "Yes, property ownership settles the ethical question.",
       "explain": "Environmental justice examines who benefits, who bears burdens, and whose rights and voices matter. Private advantage must be weighed against duties to others.",
       "hook": "Follow the distribution of harms and benefits."
-    }
+    },
+    "reading": [
+      "Environmental justice asks who receives benefits, who bears environmental risks, and whose perspectives influence decisions. A factory owner may have a property claim, but nearby residents have interests in health and safety. An assessment of justice must examine the distribution of risks as well as the total economic gain."
+    ]
   },
   {
     "id": 29,
@@ -1050,7 +1179,10 @@ window.LORE_DATA = [
       "b": "The wetland can be sold for a high price.",
       "explain": "Leopold expands the moral community to soils, water, plants and animals. Instrumental value means usefulness; intrinsic value means worth in itself.",
       "hook": "Instrumental = useful. Intrinsic = worth in itself."
-    }
+    },
+    "reading": [
+      "Leopold's land ethic broadens the moral community to include soil, water, plants and animals, treating humans as members rather than simply owners. Instrumental value refers to usefulness for another end; intrinsic value concerns worth in its own right. A wetland can have both sorts of value. The difference changes the reasons for protecting it."
+    ]
   },
   {
     "id": 119,
@@ -1074,7 +1206,10 @@ window.LORE_DATA = [
       "b": "Ecocentrism independent of human benefit",
       "explain": "Human-centered ethics can support strong environmental protection because nature matters to present and future human welfare.",
       "hook": "Anthro = human."
-    }
+    },
+    "reading": [
+      "Anthropocentric arguments protect nature because of its importance to humans, including future generations. Clean water, flood protection, cultural significance and livelihoods are possible reasons. Human-centered reasoning can support strong conservation; its defining feature is the center of moral concern, not an automatic preference for exploitation."
+    ]
   },
   {
     "id": 120,
@@ -1098,7 +1233,10 @@ window.LORE_DATA = [
       "b": "Only because it might become profitable.",
       "explain": "Biocentrism extends moral concern to living organisms independently of their usefulness to people.",
       "hook": "Bio = life."
-    }
+    },
+    "reading": [
+      "Biocentric reasoning attributes moral significance to living organisms independently of their usefulness to humans. A rare plant can therefore matter even if it has no known market use. This raises questions about conflicts between living beings and how to prioritize competing claims."
+    ]
   },
   {
     "id": 121,
@@ -1122,7 +1260,10 @@ window.LORE_DATA = [
       "b": "A view centered solely on individual organisms",
       "explain": "Ecocentrism values ecological wholes and relationships, including nonliving elements, not just individual beings.",
       "hook": "Eco = ecosystem."
-    }
+    },
+    "reading": [
+      "Ecocentrism recognizes the value of ecological wholes, relationships and nonliving elements such as soil and water. Protecting the integrity of a river system may require considering how its organisms interact rather than evaluating each in isolation. This distinguishes the ecological focus from a focus only on individual living beings."
+    ]
   },
   {
     "id": 30,
@@ -1146,7 +1287,10 @@ window.LORE_DATA = [
       "b": "Biocentrism focused on living organisms",
       "explain": "Anthropocentrism centers humans; biocentrism centers living beings; ecocentrism extends concern to ecological systems and nonliving components.",
       "hook": "Human → life → ecosystem."
-    }
+    },
+    "reading": [
+      "Compare one forest using three questions: how does it affect human welfare, what living beings have value in themselves, and what sustains the ecological system as a whole? The same conservation decision can be supported by all three perspectives for different reasons. A conflict can arise when protecting ecosystem integrity has costs for particular organisms."
+    ]
   },
   {
     "id": 31,
@@ -1170,7 +1314,10 @@ window.LORE_DATA = [
       "b": "The market price of resources alone",
       "explain": "Deep ecology challenges human-centered domination. Animal ethics addresses individual animals' treatment through welfare and rights perspectives.",
       "hook": "Ecological wholes and animal individuals are distinct moral focuses."
-    }
+    },
+    "reading": [
+      "Deep ecology challenges a worldview in which nature matters mainly as a human resource. Its concern includes ecological relationships and diversity. Animal welfare and animal rights approaches instead focus on the moral treatment of individuals. Singer emphasizes sentience and impartial interests; Regan emphasizes the inherent value and rights of subjects-of-a-life. These frameworks can overlap without being identical."
+    ]
   },
   {
     "id": 32,
@@ -1216,7 +1363,9 @@ window.LORE_DATA = [
       "Population and consumption (§§4.1–4.2, 4.7). Environmental pressure depends on how people consume and distribute resources as well as how many people there are. Ask whose consumption drives the pressure and who bears the burden of reducing it.",
       "Three objections (§4.3). Ignorance asks how we can know what future people will need. Disappearing beneficiaries asks why a choice harms particular people if changing it could mean different people exist. Temporal location asks whether a present duty can be owed to people who do not exist yet. Think about why future people can share basic needs and inherit risks even if we cannot identify them today.",
       "Utility, rights and care (§§4.4–4.6). Utility compares effects on future welfare. A rights approach asks what basic interests deserve protection. Care asks what it means to sustain relationships and conditions for people who depend on us.",
-      "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit."
+      "Sustainable living (§4.8). Put these concerns to work by weighing what current people need against the conditions later generations will inherit.",
+      "Des Jardins distinguishes three objections to responsibility for future people. Ignorance: we cannot know exactly who will exist or what they will need; nevertheless, basic conditions such as clean air and water are reasonably foreseeable. Disappearing beneficiaries: choosing another policy may change which people are born, complicating a claim that a particular future individual was harmed. Temporal location: future people do not yet exist, raising the question of whether present obligations can be owed to them.",
+      "Compare utility, which weighs future welfare; rights, which ask what basic protections future people should have; and care, which considers responsibilities across dependent relationships. Sustainable living also requires attention to consumption and distribution rather than population alone."
     ],
     "guide": {
       "q": "A decision benefits people today but leaves preventable environmental damage for future generations. What is morally relevant?",
@@ -1290,7 +1439,8 @@ window.LORE_DATA = [
     ],
     "ref": "Lindemann, ch. 1 §§1.1–1.6",
     "reading": [
-      "For Lindemann, feminist ethics studies and responds to the ways gendered power shapes moral life. Gender organizes social expectations and opportunities, and apparently private arrangements can distribute benefits and burdens politically."
+      "For Lindemann, feminist ethics studies and responds to the ways gendered power shapes moral life. Gender organizes social expectations and opportunities, and apparently private arrangements can distribute benefits and burdens politically.",
+      "Lindemann treats feminist ethics as a way of doing ethics with gender as a central analytical category, not a separate fourth branch. Description investigates how power actually operates; prescription evaluates what should change. Moral practices and political institutions interact, so a supposedly private relationship can be shaped by broader institutional power."
     ],
     "optional": false,
     "guide": {
@@ -1323,7 +1473,10 @@ window.LORE_DATA = [
       "b": "Proof of equal opportunities for everyone",
       "explain": "Androcentrism treats men's experience as the norm. Structural discrimination can persist even without explicit exclusion.",
       "hook": "Neutral wording can hide a dominant norm."
-    }
+    },
+    "reading": [
+      "Discrimination concerns unjust disadvantage; oppression concerns interconnected and persistent constraints that systematically restrict a group's opportunities. Gender-neutral wording does not guarantee equal effects. Androcentrism occurs when male experience is treated as the default standard. For example, a workplace that assumes all employees have unpaid care support elsewhere may reflect a privileged model of working life."
+    ]
   },
   {
     "id": 123,
@@ -1347,7 +1500,10 @@ window.LORE_DATA = [
       "b": "Whether identical wording automatically guarantees fairness",
       "explain": "Androcentrism makes men's socially privileged experience the norm. Neutral requirements can preserve unequal conditions.",
       "hook": "Same wording is not necessarily fair."
-    }
+    },
+    "reading": [
+      "Ask who the supposed neutral standard was designed around. A requirement for unrestricted availability may look identical for all workers yet fit those with fewer assigned caregiving responsibilities. Feminist analysis examines the underlying circumstances, not merely the wording of the requirement."
+    ]
   },
   {
     "id": 124,
@@ -1371,7 +1527,10 @@ window.LORE_DATA = [
       "b": "Whether any differentiated support is necessarily wrong",
       "explain": "Ignoring difference can perpetuate disadvantage; emphasizing it can reinforce stigma. The dilemma calls for careful attention to actual circumstances.",
       "hook": "Equity requires context, not automatic sameness."
-    }
+    },
+    "reading": [
+      "The dilemma of difference arises because ignoring differences can preserve unequal starting conditions, while emphasizing them can reinforce stigma or stereotypes. Affirmative action seeks to address exclusion rather than merely to reward group membership. Evaluate whether a policy removes actual barriers, how it affects recognition, and whether its methods can be justified."
+    ]
   },
   {
     "id": 37,
@@ -1395,7 +1554,10 @@ window.LORE_DATA = [
       "b": "Treating all members of a gender as identical",
       "explain": "Systems of disadvantage can interact, producing experiences that single-category analysis misses. Microaggressions can express everyday degrading assumptions.",
       "hook": "Systems of power intersect."
-    }
+    },
+    "reading": [
+      "Intersectionality examines how systems such as gender and class interact; it is not merely adding independent disadvantages together. A policy that helps relatively privileged members of a group may miss people facing several overlapping constraints. Microaggressions are everyday expressions of degrading assumptions that can contribute to a wider pattern of unequal recognition."
+    ]
   },
   {
     "id": 38,
@@ -1419,7 +1581,10 @@ window.LORE_DATA = [
       "b": "Repeating the stereotype as a permanent identity",
       "explain": "Identity is socially sustained through narratives and practices. Counterstories challenge damaging narratives, with repair also requiring social recognition.",
       "hook": "Stories shape recognition; counterstories repair."
-    }
+    },
+    "reading": [
+      "Personal identities are maintained through narratives and socially recognized practices. They shape expectations about how people may behave and how others may treat them. A damaged identity can result when a dominant story presents a group as incapable or inferior. Repair requires resisting the story and changing the practices of recognition that sustain it."
+    ]
   },
   {
     "id": 125,
@@ -1443,7 +1608,10 @@ window.LORE_DATA = [
       "b": "Treat the assumption as an unchangeable fact",
       "explain": "Counterstories resist dominant narratives that damage identity. Social recognition and changed practices are also important to repair.",
       "hook": "Challenge the story and change recognition."
-    }
+    },
+    "reading": [
+      "Counterstories challenge degrading dominant narratives and make alternative understandings of a person's identity and agency available. Telling a counterstory is not enough if others refuse to recognize it or institutions continue to impose the old expectations. Identity repair therefore has social as well as personal dimensions."
+    ]
   },
   {
     "id": 39,
@@ -1467,7 +1635,10 @@ window.LORE_DATA = [
       "b": "Whether saying yes proves everyone had equal power",
       "explain": "Abstract theories may assume independence or equality that actual people lack. Feminist ethics asks whose circumstances are overlooked.",
       "hook": "Ask whose circumstances the theory assumes."
-    }
+    },
+    "reading": [
+      "Lindemann examines the idealized agents underlying contract theory, utilitarianism and Kantian ethics: independent contractors, planners of welfare, and autonomous rational agents. These pictures can illuminate some moral problems while leaving dependency, unequal bargaining power and caregiving at the margins. Her question is not simply whether a theory can logically accommodate an example, but whether its dominant practice has actually attended to such experiences."
+    ]
   },
   {
     "id": 126,
@@ -1491,7 +1662,10 @@ window.LORE_DATA = [
       "b": "A more elegant abstract diagram alone",
       "explain": "Lindemann's PowerPoint Problem challenges oversimplification of theories when it removes morally relevant relationships and actual power conditions.",
       "hook": "A neat framework is not the whole reality."
-    }
+    },
+    "reading": [
+      "The PowerPoint Problem uses an analogy: a dominant presentation format repeatedly privileges some ways of organizing thought and makes others harder to express. Similarly, dominant ethical theories repeatedly foreground certain moral concerns and forms of agency while neglecting others. Over time that selective picture can be mistaken for the whole of morality. Lindemann argues that the omitted concerns are politically significant, not merely missing examples. Studying the standard theories remains useful, but their implicit pictures require criticism."
+    ]
   },
   {
     "id": 127,
@@ -1515,7 +1689,10 @@ window.LORE_DATA = [
       "b": "An abstract rule without examining actual needs",
       "explain": "Care ethics centers responsiveness, dependency and the particular people involved. Caregivers also have needs and moral claims.",
       "hook": "Care = responsive attention to actual needs."
-    }
+    },
+    "reading": [
+      "Care ethics focuses on the moral significance of relationships, dependency, particular needs and responsiveness. It asks what this person needs in this situation rather than assuming that an abstract rule alone determines the response. Caregiving involves judgment, competence and attention, not merely emotion. The needs of caregivers are also morally significant."
+    ]
   },
   {
     "id": 128,
@@ -1539,7 +1716,10 @@ window.LORE_DATA = [
       "b": "Only whether each person's stated intention sounds good",
       "explain": "Feminist responsibility ethics examines who is expected to answer for what, whose burdens are overlooked and who has power to change the arrangement.",
       "hook": "Who has power? Who bears responsibility?"
-    }
+    },
+    "reading": [
+      "Feminist responsibility ethics investigates how obligations arise and are distributed within actual social relationships. Power matters because those able to affect another person's vulnerability may bear responsibilities that others do not. Consider who has authority, who carries unpaid labor, and who is held accountable or exempted. Responsibility extends beyond isolated intentions to social practices."
+    ]
   },
   {
     "id": 40,
@@ -1563,7 +1743,10 @@ window.LORE_DATA = [
       "b": "Only the dependent person's needs",
       "explain": "Care ethics focuses on relationships and responsiveness. Responsibility ethics also examines how obligations and power are distributed.",
       "hook": "Care for needs; share responsibility."
-    }
+    },
+    "reading": [
+      "Care ethics asks how to respond well to particular needs and relationships. Responsibility ethics also examines the structures through which people are assigned duties and through which power is exercised. A caregiving arrangement may need both immediate compassionate action and a fairer distribution of ongoing support."
+    ]
   },
   {
     "id": 41,
@@ -1587,7 +1770,10 @@ window.LORE_DATA = [
       "b": "Whether difference automatically establishes harm",
       "explain": "Jennings begins from legitimacy of same-sex relationships and challenges demands for assimilation. Moral reflection examines conduct, dignity and actual harms.",
       "hook": "Difference is not itself wrongdoing."
-    }
+    },
+    "reading": [
+      "Jennings begins from the legitimacy of same-sex relationships rather than making their defense conditional on assimilation to dominant models. His concern is how ethical reflection evaluates ways of living, actual conduct, justice and human flourishing. Difference in itself does not establish wrongdoing; dignity, respect, vulnerability and protection against coercion remain important."
+    ]
   },
   {
     "id": 129,
@@ -1611,7 +1797,10 @@ window.LORE_DATA = [
       "b": "Yes, difference alone establishes wrongdoing.",
       "explain": "Jennings resists requiring marginalized people to conform to dominant norms to gain recognition. Respect, justice and actual harm matter.",
       "hook": "Respect does not require erasing difference."
-    }
+    },
+    "reading": [
+      "Assimilation by removing differences can make recognition conditional on fitting a dominant cultural model. Queering sexual ethics asks what conventional assumptions obscure and how ethical reflection can take diverse adult relationships seriously. This is not a claim that all conduct is beyond criticism."
+    ]
   },
   {
     "id": 130,
@@ -1620,7 +1809,8 @@ window.LORE_DATA = [
     "ref": "Jennings, part one §2",
     "reading": [
       "In the discussion of sexual variation, practices, and identity, Jennings questions using familiar Western identity labels to interpret everyone's conduct across cultures. Attend to what people do, how they understand it, and how they treat one another.",
-      "The questions are also relevant to heterosexual relationships. Jennings starts from queer experiences to examine conventions that a majority may take for granted. Character and care help evaluate conduct without treating a familiar label as evidence of virtue."
+      "The questions are also relevant to heterosexual relationships. Jennings starts from queer experiences to examine conventions that a majority may take for granted. Character and care help evaluate conduct without treating a familiar label as evidence of virtue.",
+      "Virtue and character concern how people live and treat others, including honesty, care and responsibility. Jennings's discussion of variation challenges the assumption that identity labels or conventional forms alone settle ethical quality. Diverse adult relationships can be examined using questions about dignity, welfare and actual conduct rather than conformity."
     ],
     "d": "Jennings treats diversity as compatible with ethical life and asks how character and relational virtues shape conduct across orientations.",
     "l": "Hindi label o orientation ang sole basis ng moral judgment.",
@@ -1657,7 +1847,9 @@ window.LORE_DATA = [
     ],
     "ref": "Jennings, concluding excursus, pp. 193–204",
     "reading": [
-      "Jennings develops this method within Christian ethics. He understands neighbor-love as a practical commitment to the dignity and welfare of other people. Justice and mercy give it direction, especially when someone is vulnerable."
+      "Jennings develops this method within Christian ethics. He understands neighbor-love as a practical commitment to the dignity and welfare of other people. Justice and mercy give it direction, especially when someone is vulnerable.",
+      "In Jennings's concluding ethical-method discussion, neighbor-love is not simply a sympathetic feeling: it concerns actions that support another person's dignity and welfare. Justice and mercy give this commitment practical content. Improvisation is contextual judgment in circumstances that general rules do not fully anticipate, guided by ethical commitments rather than arbitrary preference.",
+      "When power is unequal, pay particular attention to vulnerability, the freedom to refuse, and protection against exploitation. Discuss relationships between consenting adults respectfully and distinguish interpretation of the author's framework from endorsement of every position in a text."
     ],
     "optional": false,
     "guide": {
@@ -1690,6 +1882,9 @@ window.LORE_DATA = [
       "b": "The desires of the most powerful person alone",
       "explain": "Justice and mercy make neighbor-love concrete. Dialogue and attention to vulnerability help us examine our judgments and responsibilities.",
       "hook": "Justice, mercy, dialogue, dignity."
-    }
+    },
+    "reading": [
+      "Justice and mercy make neighbor-love concrete through concern for another person's welfare and dignity. Ethical dialogue helps expose assumptions and notice the perspectives of people affected. Contextual judgment remains accountable to these commitments, including safeguards against coercion and harm; it is not an exemption from responsibility."
+    ]
   }
 ];

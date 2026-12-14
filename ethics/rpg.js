@@ -34,7 +34,7 @@ const header=()=>{const p=pool(),done=p.filter(x=>S.seen[x.id]).length,level=Mat
 const minimal=displayView==="minimal";
 $("#reviewer-brand").innerHTML=minimal?"Ethics Study Guide":"Lorehaven<br> Academy";
 document.title=minimal?"Ethics Study Guide":"Lorehaven Academy · Ethics Reviewer";
-$("#level").textContent=copy("Study progress","Lv. "+level+" Scholar");$("#practice-nav-label").textContent=copy("Practice","Challenge");$("#journey-title").textContent=copy("Topics","Learning Journey");document.body.dataset.wording=simpleWording()?"simple":"forest";$("#xp").textContent=S.xp+" XP · "+(50-S.xp%50)+" to next level";$("#xpbar").innerHTML=meter((S.xp%50)*2,"XP toward next level");$("#progress").textContent=done+" / "+p.length+" lessons studied";$("#progressbar").innerHTML=meter(pct(done,p.length),"Lessons studied");$("#weakcount").textContent=weak().length+" topics to revisit";document.body.classList.toggle("light",S.light);document.body.dataset.font=S.font||"large";document.body.dataset.view=displayView;
+$("#level").textContent=copy("Study progress","Lv. "+level+" Scholar");$("#practice-nav-label").textContent=copy("Practice","Challenge");$("#journey-title").textContent=copy("Topics","Learning Journey");document.body.dataset.wording=simpleWording()?"simple":"forest";$("#xp").textContent=S.xp+" XP · "+(50-S.xp%50)+" to next level";$("#xpbar").innerHTML=meter((S.xp%50)*2,"XP toward next level");$("#progress").textContent=moduleDoneCount()+" / "+moduleCount()+" lessons completed";$("#progressbar").innerHTML=meter(pct(moduleDoneCount(),moduleCount()),"Lessons completed");$("#weakcount").textContent=weak().length+" topics to revisit";document.body.classList.toggle("light",S.light);document.body.dataset.font=S.font||"large";document.body.dataset.view=displayView;
 $("#journey").innerHTML=titles.map((title,i)=>{const a=p.filter(x=>x.g===i),n=a.filter(x=>S.seen[x.id]).length;return '<button type="button" data-act="journey" data-g="'+i+'"><span class="journey-dot '+(n===a.length?"complete":n?"started":"")+'"></span><span><b>'+title+'</b><small>'+n+' / '+a.length+' studied</small></span></button>'}).join("");
 document.querySelectorAll("[data-mode]").forEach(b=>{const active=b.dataset.mode===mode||(b.dataset.mode==="chapters"&&["lesson","quick","sources","review","comparison"].includes(mode))||(b.dataset.mode==="challenge"&&["duel","match","practice","exam"].includes(mode));b.classList.toggle("active",active);b.setAttribute("aria-current",active?"page":"false")})};
 function go(m) {
@@ -44,10 +44,10 @@ function go(m) {
   if(m==="home") window.scrollTo({top:0,behavior:"instant"});
   else V.scrollIntoView({block:"start",behavior:"instant"});
 }
-function openLesson(id){const x=get(id);if(!x)return;lesson=x.id;group=x.g;trailIndex=routes[group].indexOf(trailFor(x));S.last=lesson;S.visited=true;save();go("lesson")}
+function openLesson(id){const x=get(id);if(!x||(!S.optional&&x.optional))return;lesson=x.id;group=x.g;trailIndex=routes[group].indexOf(trailFor(x));S.last=lesson;S.visited=true;save();go("lesson");if(trailLessons(trailFor(x))[0].id!==id)document.getElementById("concept-"+id)?.scrollIntoView({block:"start",behavior:"instant"});}
 function home(){
-const x=(get(S.last)||pool()[0]),a=pool().filter(y=>y.g===x.g),n=a.filter(y=>S.seen[y.id]).length;
-V.innerHTML='<section class="home-paper"><h1>'+ (displayView==="minimal"?"Ethics Study Guide":copy("Ethics Reviewer","Welcome, Scholar!"))+'</h1><div class="divider">✦</div><p class="sub">'+copy("Pick up where you left off.","Continue your Ethics journey.")+'</p><div class="main-actions"><button type="button" data-act="nav" data-to="chapters"><span class="art art-book" aria-hidden="true"></span><strong>Study Map</strong><small>'+copy("Pick a lesson.","Pick a theory and follow its trail.")+'</small></button><button type="button" data-act="nav" data-to="challenge" class="challenge"><span class="art art-swords" aria-hidden="true"></span><strong>'+copy("Practice","Challenge")+'</strong><small>'+copy("Take a quiz or a mock exam.","Test your understanding through quests.")+'</small></button></div><div class="home-review">'+reviewButton()+ '</div><div class="continue-title"><h2>Continue Learning</h2>'+btn("Study Map →","nav",'data-to="chapters"')+'</div><div class="continue-card"><span class="art art-temple" aria-hidden="true"></span><div class="continue-info"><div class="small muted">'+lessonLabel(x)+" · "+titles[x.g]+'</div><h3>'+esc(x.t)+'</h3>'+meter(pct(n,a.length))+'<small class="muted">Chapter progress · '+pct(n,a.length)+'%</small></div>'+btn("▶","open",'data-id="'+x.id+'" aria-label="Continue learning"')+'</div></section>';
+const x=(get(S.last)||pool()[0]),a=trailLessons(trailFor(x)),n=a.filter(y=>S.seen[y.id]).length;
+V.innerHTML='<section class="home-paper"><h1>'+ (displayView==="minimal"?"Ethics Study Guide":copy("Ethics Reviewer","Welcome, Scholar!"))+'</h1><div class="divider">✦</div><p class="sub">'+copy("Pick up where you left off.","Continue your Ethics journey.")+'</p><div class="main-actions"><button type="button" data-act="nav" data-to="chapters"><span class="art art-book" aria-hidden="true"></span><strong>Study Map</strong><small>'+copy("Pick a lesson.","Pick a theory and follow its trail.")+'</small></button><button type="button" data-act="nav" data-to="challenge" class="challenge"><span class="art art-swords" aria-hidden="true"></span><strong>'+copy("Practice","Challenge")+'</strong><small>'+copy("Take a quiz or a mock exam.","Test your understanding through quests.")+'</small></button></div><div class="home-review">'+reviewButton()+ '</div><div class="continue-title"><h2>Continue Learning</h2>'+btn("Study Map →","nav",'data-to="chapters"')+'</div><div class="continue-card"><span class="art art-temple" aria-hidden="true"></span><div class="continue-info"><div class="small muted">'+lessonLabel(x)+" · "+titles[x.g]+'</div><h3>'+esc(trailFor(x).name)+'</h3>'+meter(pct(n,a.length))+'<small class="muted">Lesson progress · '+pct(n,a.length)+'%</small></div>'+btn("▶","open",'data-id="'+x.id+'" aria-label="Continue learning"')+'</div></section>';
 }
 function challenge(){
   V.innerHTML=card("",copy("Practice","Challenge"),"<p>Choose a practice activity.</p>")+`<div class="grid game-pair">
@@ -64,7 +64,7 @@ function challenge(){
 }
 function progressView(){
   const p=pool(),w=weak(),studied=p.filter(x=>S.seen[x.id]).length;
-  const total=`${studied} of ${p.length} lessons studied`+(simpleWording()?"":` · ${S.xp} XP`);
+  const total=`${moduleDoneCount()} of ${moduleCount()} lessons completed · ${studied} of ${p.length} concepts studied`+(simpleWording()?"":` · ${S.xp} XP`);
   V.innerHTML=card(copy("","Scholar profile"),"Your progress",`<p>${total}</p>${meter(pct(studied,p.length))}
     <h3>Topics to revisit</h3>${w.length?w.map(x=>`<p>${esc(x.t)} ${btn("Review","open",`data-id="${x.id}"`)}</p>`).join(""):"<p>No difficult topics marked yet.</p>"}
     ${btn("Review difficult topics","weak")}`);
@@ -77,94 +77,42 @@ const sectionsInOrder=routes.map(region=>region.flatMap(route=>route.ids.map(get
 const coreOrder=sectionsInOrder.flat().filter(topic=>!topic.optional);
 const supplementOrder=sectionsInOrder.flat().filter(topic=>topic.optional);
 const numberLabel=index=>String(index+1).padStart(2,"0");
-const lessonLabel=topic=>topic.optional
-  ? "Supplement "+numberLabel(supplementOrder.indexOf(topic))
-  : "Lesson "+numberLabel(coreOrder.indexOf(topic));
-const lessonRange=topics=>{
-  const first=numberLabel(coreOrder.indexOf(topics[0]));
-  const last=numberLabel(coreOrder.indexOf(topics[topics.length-1]));
-  return first===last?"Lesson "+first:"Lessons "+first+"–"+last;
-};
+const moduleOrder=routes.flat();
+const moduleNumber=route=>numberLabel(moduleOrder.indexOf(route));
+const lessonLabel=topic=>"Lesson "+moduleNumber(trailFor(topic));
+const lessonRange=topics=>lessonLabel(topics[0])+(trailFor(topics[0])===trailFor(topics.at(-1))?"":"–"+moduleNumber(trailFor(topics.at(-1))));
+const availableModules=()=>moduleOrder.filter(route=>trailLessons(route).length);
 const adjacentLessons=topic=>{
-  const path=topic.optional?supplementOrder:coreOrder;
-  const index=path.indexOf(topic);
-  return {previous:index>0?path[index-1]:null,next:path[index+1]};
+  const path=availableModules(),index=path.indexOf(trailFor(topic));
+  return {previous:index>0?trailLessons(path[index-1])[0]:null,next:path[index+1]?trailLessons(path[index+1])[0]:null};
 };
+const moduleCount=()=>availableModules().length;
+const moduleDone=route=>trailLessons(route).every(topic=>S.seen[topic.id]);
+const moduleDoneCount=()=>availableModules().filter(moduleDone).length;
 const studyIcon=index=>index>=25
   ? `<span class="study-icon art art-${index===25?"book":"guardian"}" aria-hidden="true"></span>`
   : `<span class="study-icon" aria-hidden="true" style="--sx:${index%5*25}%;--sy:${Math.floor(index/5)*25}%"></span>`;
 const reviewButton=()=>btn(S.review && S.review.phase<3?"Continue 10-minute review":"Review for 10 min","reviewStart","","primary");
 const visited=()=>S.visited||Boolean(S.seen[S.last])||S.last!==D[0].id;
 
-function chapters() {
+function chapters(){
   const last=get(S.last)||D[0];
-  V.innerHTML=`<section class="card map-page">
-    <div class="row space map-heading"><h1>Study Map</h1>${reviewButton()}</div>
-    <p class="map-intro">${copy("Lessons are in order. Open any lesson you want.","Follow the lesson numbers or jump straight to a topic.")}</p>
-    <div class="row map-tools">
-      ${visited()?btn("Continue "+lessonLabel(last),"open",`data-id="${last.id}"`):btn("Start at Lesson 01","open",`data-id="${coreOrder[0].id}"`)}
-      ${btn("Find a lesson","nav",'data-to="quick"')}
-      ${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}
-    </div>
-    <div class="map-layout">
-      <nav class="study-map" aria-label="Topic areas in lesson order">
-        <ol class="map-route">
-          ${titles.map((title,index)=>{
-            const topics=sectionsInOrder[index].filter(topic=>!topic.optional);
-            const done=topics.filter(topic=>S.seen[topic.id]).length;
-            const marked=last.g===index&&visited();
-            return `<li><span class="route-marker" aria-hidden="true">${index+1}</span>${btn(
-              studyIcon(sectionIcons[index])+`<span class="map-pin-text"><small>${lessonRange(topics)}</small>
-                <strong>${title}</strong><span class="map-status">${marked?`You are here · ${lessonLabel(last)}`:`${done} / ${topics.length} studied`}</span></span>`,
-              "group",`data-g="${index}" aria-pressed="${group===index}" aria-controls="map-region"`,"map-pin")}</li>`;
-          }).join("")}
-        </ol>
-        ${btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"',"map-bridge")}
-      </nav>
-      <section id="map-region" class="map-region" aria-labelledby="region-title">${mapRegion()}</section>
-    </div>
+  V.innerHTML=`<section class="card map-page consolidated-map">
+    <div class="row space map-heading"><h1>Study</h1>${reviewButton()}</div>
+    <p class="map-intro">Follow 17 complete lessons, grouped by theory. Each lesson contains its explanations, examples and activities in one place.</p>
+    <div class="row map-tools">${btn(visited()?"Continue learning":"Start learning","open",`data-id="${visited()?last.id:coreOrder[0].id}"`,"primary")}${btn("Find a concept","nav",'data-to="quick"')}${showsSources()?btn("Coverage & sources","nav",'data-to="sources"'):""}</div>
+    <div class="module-chapters">${routes.map((region,index)=>`<section class="module-chapter" id="chapter-${index}">
+       <h2><span class="eyebrow">Chapter ${index+1}</span> ${esc(titles[index])}</h2>
+       <div class="module-list">${region.map(route=>{const topics=trailLessons(route),next=topics.find(t=>!S.seen[t.id])||topics[0],done=topics.filter(t=>S.seen[t.id]).length;return btn(studyIcon(route.icon)+`<span class="module-card-text"><small>LESSON ${moduleNumber(route)}</small><strong>${esc(route.name)}</strong><span>${esc(route.intro)}</span><small>${done}/${topics.length} concepts studied</small></span><span class="module-arrow" aria-hidden="true">→</span>`,"open",`data-id="${next.id}"`,"module-card");}).join("")}</div>
+    </section>`).join("")}</div>
+    <div class="row">${btn("Compare utilitarianism and Kant →","nav",'data-to="comparison"')}</div>
   </section>`;
 }
-
-function mapRegion() {
-  const region=routes[group];
-  const trail=region[trailIndex];
-  const scopes=trail?[trail]:region;
-  const available=scopes.flatMap(trailLessons);
-  const core=available.filter(topic=>!topic.optional);
-  const extra=available.filter(topic=>topic.optional);
-  const next=core.find(topic=>!S.seen[topic.id]);
-  const startLabel=next?(next===core[0]?"Start here":"Next unstudied"):"Revisit";
-  const list=topics=>`<ol class="theory-path">${topics.map(topic=>`<li>${btn(
-    `<span class="map-lesson-number">${lessonLabel(topic)}</span><span class="map-lesson-title">${esc(topic.t)}</span>`+
-    ((S.last===topic.id&&visited())?'<small class="trail-status">You are here</small>':S.seen[topic.id]?'<small class="trail-status">Studied</small>':""),
-    "open",`data-id="${topic.id}"`)}</li>`).join("")}</ol>`;
-  return `<div class="row space region-head"><h2 id="region-title" tabindex="-1">${titles[group]}</h2>
-      ${btn("↑ Topic order","mapToRoute","","map-back")}</div>
-    <div class="theory-picker" role="group" aria-label="Filter by theory">
-      ${btn("All lessons","trail",`data-trail="-1" aria-pressed="${!trail}" aria-controls="theory-stops"`)}
-      ${region.map((item,i)=>btn(studyIcon(item.icon)+`<span>${esc(item.name)}</span>`,"trail",
-        `data-trail="${i}" aria-pressed="${item===trail}" aria-controls="theory-stops"`)).join("")}
-    </div>
-    <div id="theory-stops">
-      <div class="row space trail-heading"><h3>${esc(trail?.name||lessonRange(core))}</h3>
-        ${btn(startLabel+" · "+lessonLabel(next||core[0]),"open",`data-id="${(next||core[0]).id}"`,"primary")}</div>
-      ${list(core)}
-      ${extra.length?`<h3 class="map-supplements">Supplementary lessons</h3>${list(extra)}`:""}
-    </div>`;
+function selectRegion(index){
+  group=index;trailIndex=-1;
+  if(mode!=="chapters")go("chapters");
+  document.getElementById("chapter-"+index)?.scrollIntoView({block:"start",behavior:"instant"});
 }
-
-function selectRegion(index) {
-  group=index;
-  trailIndex=-1;
-  if(mode!=="chapters"){go("chapters");return}
-  V.querySelectorAll("[data-act='group']").forEach(button=>{
-    button.setAttribute("aria-pressed",String(Number(button.dataset.g)===group));
-  });
-  $("#map-region").innerHTML=mapRegion();
-  $("#region-title").focus();
-}
-
 function startReview() {
   if(!S.review||S.review.phase===3){
     const firstVisit=!visited()&&!Object.keys(S.correct).length&&!Object.keys(S.wrong).length;
@@ -275,92 +223,43 @@ function showRecall(check,chosen=checkedAnswer(check),action="recall") {
   output.innerHTML = check.feedback[chosen] ? `<strong>${chosen === check.answer ? "Correct" : "Take another look"}</strong><p>${esc(check.feedback[chosen])}</p>` : "";
 }
 
-function lessonView() {
-  const topic = get(lesson) || pool()[0];
-  const trail = trailFor(topic);
-  const {previous,next}=adjacentLessons(topic);
-  const guide = topic.guide;
-  const activity = activities[topic.id];
-  const check = checkFor(topic);
-  const stages=[
-    ["experience","Explore","Try an example",21],
-    ["understand","Understand","Connect the idea",22],
-    ["recall","Recall","Check what stuck",23]
-  ];
-  V.innerHTML = `<section class="card lesson-page">
-    <div class="row space lesson-meta">
-      <span class="lesson-trail">${studyIcon(trail.icon)}<span class="eyebrow">${lessonLabel(topic)} · ${esc(trail.name)}</span></span>
-      ${btn("← Study Map","nav",'data-to="chapters"')}
-    </div>
-    <h1 class="lesson-title">${esc(topic.t)}</h1>
-    <nav class="lesson-route" aria-label="Lesson progression">
-      <ol>${stages.map(([id,label,caption,icon],index)=>`<li>${btn(
-        `<span class="stage-visual">${studyIcon(icon)}<span class="stage-number">${index+1}</span></span>
-        <span class="stage-label"><strong>${label}</strong><small>${caption}</small></span>`,
-        "lessonJump",`data-section="${id}" aria-controls="${id}" ${index===0?'aria-current="step"':""}`,"stage-button"
-      )}</li>`).join("")}</ol>
-    </nav>
-    <div class="lesson-reading">
-      <section class="lesson-section" id="experience">
-        <h2 tabindex="-1">${copy("Try an example","Explore the situation")}</h2>
-        ${activity ? '<div id="lesson-activity" class="lesson-activity"></div>' : `<p>${esc(topic.e)}</p>`}
-      </section>
-      <section class="lesson-section" id="understand">
-        <h2 tabindex="-1">${copy("What it means","Understand the idea")}</h2>
-        ${S.lang!=="taglish" ? `<p>${esc(guide.explain)}</p>` : ""}
-        ${S.lang!=="english" ? `<p lang="fil">${esc(topic.l)}</p>` : ""}
-        ${lessonDetails(topic)}
-        <aside class="remember-box"><strong>Takeaway</strong><p>${esc(guide.hook)}</p></aside>
-      </section>
-      ${activity ? `<section class="lesson-section">
-        <h2>Apply the idea</h2><p>${esc(topic.e)}</p>
-        <p>${esc(topic.q)} Try saying your answer in your own words.</p>
-      </section>` : ""}
-      <section class="lesson-section" id="recall">
-        <h2 tabindex="-1">${copy("Quick check","Check your understanding")}</h2>
-        ${recallBody(check,topic.id)}
-      </section>
-      <details class="lesson-writing"><summary>Optional written practice</summary>${written(topic,"lesson-"+topic.id)}</details>
-      ${topic.connections?`<details class="lesson-connections"><summary>Connect to later lessons</summary><ul>
-        ${topic.connections.map(get).map(related=>`<li>${btn(lessonLabel(related)+" · "+esc(related.t),"open",`data-id="${related.id}"`)}</li>`).join("")}
-      </ul></details>`:""}
-      ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(topic)}</details>`:""}
-      <div class="row space lesson-footer">
-        ${previous?btn("← "+lessonLabel(previous),"open",`data-id="${previous.id}"`):""}
-        ${btn(next?`<span class="next-lesson-label">${S.seen[topic.id]?"Next":"Complete & continue"} · ${lessonLabel(next)}</span><span class="next-lesson-title">${esc(next.t)} →</span>`:
-          (S.seen[topic.id]?"Back to Study Map":"Complete & return to map"),"finish",`data-id="${topic.id}"`,"primary")}
-      </div>
-    </div>
-  </section>`;
-  if (activity) mountActivity("#lesson-activity",topic);
-  showRecall(check);
+function lessonView(){
+  const active=get(lesson)||pool()[0],route=trailFor(active),topics=trailLessons(route),{previous,next}=adjacentLessons(active);
+  V.innerHTML=`<section class="card lesson-page module-page">
+    <div class="row space lesson-meta"><span class="eyebrow">Chapter ${active.g+1} · Lesson ${moduleNumber(route)} of ${moduleCount()}</span>${btn("← All lessons","nav",'data-to="chapters"')}</div>
+    <h1 class="lesson-title">${esc(route.name)}</h1><p class="module-intro">${esc(route.intro)}</p>
+    <nav class="module-outline" aria-label="In this lesson"><strong>In this lesson</strong><ol>${topics.map(t=>`<li>${btn(esc(t.t),"moduleJump",`data-id="${t.id}"`)}${S.seen[t.id]?' <span class="section-done">✓</span>':""}</li>`).join("")}</ol></nav>
+    <div class="lesson-reading module-reading">${topics.map((t,i)=>{
+      const g=t.guide,activity=activities[t.id],check=checkFor(t);
+      return `<section class="module-section lesson-section" id="concept-${t.id}">
+        <span class="eyebrow">Section ${i+1} of ${topics.length}${t.optional?" · Supplementary":""}</span><h2 tabindex="-1">${esc(t.t)}</h2>
+        ${activity?`<div id="activity-${t.id}" class="lesson-activity"></div>`:`<div class="scenario-box"><strong>Consider this</strong><p>${esc(t.e)}</p></div>`}
+        <h3>Understand the idea</h3><p>${esc(g.explain)}</p>
+        ${S.lang!=="english"?`<div class="plain-language"><strong>In Taglish</strong><p lang="fil">${esc(t.l)}</p></div>`:""}
+        <p class="formal-definition">${esc(t.d)}</p>
+        ${t.reading?.length?`<h3>Study in depth</h3>${t.reading.map(note=>`<p>${esc(note)}</p>`).join("")}`:""}
+        <div class="remember-box"><strong>Key distinction</strong><p>${esc(g.hook)}</p></div>
+        <p class="key-terms">${t.k.map(k=>`<span>${esc(k)}</span>`).join(" ")}</p>
+        <h3>Check your understanding</h3><div id="check-${t.id}">${moduleRecallBody(check,t.id)}</div>
+        <details class="lesson-writing"><summary>Written practice and model answer</summary>${written(t,"lesson-"+t.id)}</details>
+        ${showsSources()?`<details class="lesson-source"><summary>Reading source</summary>${source(t)}</details>`:""}
+        <div class="row">${btn(S.seen[t.id]?"Studied ✓":"Mark section studied","sectionDone",`data-id="${t.id}" ${S.seen[t.id]?"disabled":""}`,"primary")}</div>
+      </section>`;
+    }).join("")}
+    <section class="module-end"><h2>Connect the ideas</h2><p>Before moving on, explain how the concepts in this lesson relate. Use a concrete example, distinguish the major terms, and give a justified conclusion. Revisit any section you cannot explain without looking.</p><div class="row space">${previous?btn("← Previous lesson","open",`data-id="${previous.id}"`):""}${next?btn("Next lesson: "+esc(trailFor(next).name)+" →","open",`data-id="${next.id}"`,"primary"):btn("Return to study","nav",'data-to="chapters"',"primary")}</div></section>
+    </div></section>`;
+  for(const t of topics){if(activities[t.id])mountActivity("#activity-"+t.id,t);showModuleRecall(t);}
 }
-function lessonDetails(topic) {
-  return `<p class="formal-definition">${esc(topic.d)}</p>
-    ${topic.reading?`<ul class="reading-notes">${topic.reading.map(note=>`<li>${esc(note)}</li>`).join("")}</ul>`:""}`;
+function moduleRecallBody(check,id){
+ const order=check.options.map((_,i)=>i);if(id%2===0)order.reverse();
+ return `<p>${esc(check.prompt)}</p><div class="lesson-choices" role="group" aria-label="Comprehension check">${order.map(i=>btn(esc(check.options[i]),"moduleRecall",`data-id="${id}" data-choice="${i}" aria-pressed="false"`)).join("")}</div><div class="recall-feedback" role="status"></div>`;
 }
-function markLessonStage(id) {
-  V.querySelectorAll(".stage-button").forEach(button=>{
-    if(button.dataset.section===id) button.setAttribute("aria-current","step");
-    else button.removeAttribute("aria-current");
-  });
+function showModuleRecall(topic){
+ const root=$("#check-"+topic.id),check=checkFor(topic),chosen=checkedAnswer(check);
+ root.querySelectorAll("button").forEach(b=>{const n=Number(b.dataset.choice),selected=n===chosen;b.setAttribute("aria-pressed",String(selected));b.classList.toggle("good",selected&&n===check.answer);b.classList.toggle("bad",selected&&n!==check.answer);});
+ root.querySelector(".recall-feedback").innerHTML=check.feedback[chosen]?`<strong>${chosen===check.answer?"Correct":"Take another look"}</strong><p>${esc(check.feedback[chosen])}</p>`:"";
 }
-
-let stageFrame=0;
-window.addEventListener("scroll",()=>{
-  if(mode!=="lesson"||stageFrame) return;
-  stageFrame=requestAnimationFrame(()=>{
-    stageFrame=0;
-    if(mode!=="lesson") return;
-    const stages=[...V.querySelectorAll(".stage-button")];
-    const current=stages.filter(button =>
-      document.getElementById(button.dataset.section).getBoundingClientRect().top<=innerHeight*.32
-    ).at(-1);
-    markLessonStage((current||stages[0]).dataset.section);
-  });
-},{passive:true});
-
-function written(x,key){return `<h3>Practice question</h3><p class="written-prompt">${esc(x.q)}</p><label for="draft">Your English response</label><textarea id="draft" data-draft="${key}" placeholder="Try 2–4 sentences. Start with your answer, then explain why.">${esc(S.drafts[key]||"")}</textarea><details><summary>Hint · build your argument</summary><p>Start with the meaning of ${esc(x.t)}. Explain why the principle matters, then connect it to the specific question.</p><p>Recall: ${esc(x.k.join(", "))}</p></details><details><summary>Compare with a model answer</summary><div class="answer"><p>${esc(x.a)}</p></div><p class="small muted">This is one way to build a defensible response.</p>${rubric(key)}<div class="row">${btn("Needs practice","rate",`data-id="${x.id}" data-rating="1"`)}${btn("Confident","rate",`data-id="${x.id}" data-rating="2"`,"good")}</div><p class="small" id="rated">${S.stars[x.id]===2?"Marked confident.":S.stars[x.id]===1?"Added to review queue.":""}</p></details>`}
+function written(x,key){return `<h3>Practice question</h3><p class="written-prompt">${esc(x.q)}</p><label for="draft-${esc(key)}">Your English response</label><textarea id="draft-${esc(key)}" data-draft="${key}" placeholder="Try 2–4 sentences. Start with your answer, then explain why.">${esc(S.drafts[key]||"")}</textarea><details><summary>Hint · build your argument</summary><p>Start with the meaning of ${esc(x.t)}. Explain why the principle matters, then connect it to the specific question.</p><p>Recall: ${esc(x.k.join(", "))}</p></details><details><summary>Compare with a model answer</summary><div class="answer"><p>${esc(x.a)}</p></div><p class="small muted">This is one way to build a defensible response.</p>${rubric(key)}<div class="row">${btn("Needs practice","rate",`data-id="${x.id}" data-rating="1"`)}${btn("Confident","rate",`data-id="${x.id}" data-rating="2"`,"good")}</div><p class="small" id="rated-${x.id}">${S.stars[x.id]===2?"Marked confident.":S.stars[x.id]===1?"Added to review queue.":""}</p></details>`}
 function rubric(key){return `<div class="checklist" aria-label="Self-assessment rubric">${["I accurately defined the relevant principle.","I explained how the reasoning supports my conclusion.","I applied the theory to the actual question.","I gave a justified conclusion and noted a limitation where relevant."].map((t,i)=>`<label><input type="checkbox" data-rubric="${key}-${i}" ${S.drafts["rubric-"+key+"-"+i]?"checked":""}><span>${t}</span></label>`).join("")}</div>`}
 function quick(){V.innerHTML=card("Field guide","Quick review",`<label for="quicksearch">Search all available lessons</label><input type="search" id="quicksearch" class="search" placeholder="Find a concept..." value="${esc(query)}"><div id="quicklist">${quickList()}</div>`)}
 function quickList(){let q=query.trim().toLowerCase();return [...coreOrder,...(S.optional?supplementOrder:[])].filter(x=>!q||[x.t,x.d,showsSources()?x.ref:"",lessonLabel(x)].join(" ").toLowerCase().includes(q)).map(x=>`<details><summary>${esc(x.t)} <span class="small muted">· ${lessonLabel(x)}</span></summary><p>${esc(x.d)}</p><p>${esc(x.l)}</p>${showsSources()?`<p class="small muted">${esc(x.ref)}</p>`:""}${btn("Full lesson","open",`data-id="${x.id}"`)}</details>`).join("")||"<p>No results.</p>"}
@@ -427,14 +326,7 @@ case "nav":query="";go(b.dataset.to);break;
 case "open":openLesson(id);break;
 case "group":
 case "journey":selectRegion(Number(b.dataset.g));break;
-case "mapToRoute":
-  V.querySelector(`[data-act="group"][data-g="${group}"]`).focus();
-  break;
-case "trail":
-  trailIndex=Number(b.dataset.trail);
-  $("#map-region").innerHTML=mapRegion();
-  V.querySelector(`[data-trail="${trailIndex}"]`).focus();
-  break;
+
 case "reviewStart":startReview();break;
 case "reviewStep":S.review.phase+=d;save();go("review");break;
 case "reviewRecall": {
@@ -449,12 +341,19 @@ case "bridgeRecall":
   S.comparison.answer=Number(b.dataset.choice);
   save();showRecall(bridgeCheck(),S.comparison.answer,"bridgeRecall");
   break;
-case "lessonJump": {
-  const section = document.getElementById(b.dataset.section);
-  section.querySelector("h2").focus({preventScroll:true});
-  section.scrollIntoView({block:"start",behavior:"instant"});
-  markLessonStage(section.id);
-  break;
+case "moduleJump": {
+  const section=document.getElementById("concept-"+id);if(!section)break;
+  lesson=id;S.last=id;save();section.querySelector("h2").focus({preventScroll:true});section.scrollIntoView({block:"start",behavior:"instant"});break;
+}
+case "moduleRecall": {
+ const t=get(id),check=checkFor(t),choice=Number(b.dataset.choice);if(choice===checkedAnswer(check))break;
+ S.drafts[check.key]=check.legacy?["a","b"][choice]:choice;
+ if(choice===check.answer)correct(t);else wrong(t);save();showModuleRecall(t);header();break;
+}
+case "sectionDone": {
+ S.seen[id]=true;award("lesson-"+id,10);S.last=id;lesson=id;save();header();b.textContent="Studied ✓";b.disabled=true;
+ const item=V.querySelector('[data-act="moduleJump"][data-id="'+id+'"]');if(item&&!item.parentElement.querySelector(".section-done"))item.insertAdjacentHTML("afterend",' <span class="section-done">✓</span>');
+ break;
 }
 case "recall": {
   const topic = get(lesson);
@@ -476,7 +375,7 @@ case "finish": {
   break;
 }
 case "weak":practice={a:shuffle(weak().length?weak():pool()),i:0};go("practice");break;
-case "rate":S.stars[id]=rate;if(rate===2)award("writing-"+id,5);save();header();b.parentElement.querySelectorAll("button").forEach(k=>k.classList.toggle("selected",k===b));if($("#rated"))$("#rated").textContent=rate===2?"Marked confident.":"Added to review queue.";break;
+case "rate":S.stars[id]=rate;if(rate===2)award("writing-"+id,5);save();header();b.parentElement.querySelectorAll("button").forEach(k=>k.classList.toggle("selected",k===b));if($("#rated-"+id))$("#rated-"+id).textContent=rate===2?"Marked confident.":"Added to review queue.";break;
 case "duelStart":startDuel(chosen());break;
 case "duelPick":if(duel.pick===null){duel.pick=id;const x=duel.a[duel.i];if(id===x.id){duel.hits++;correct(x)}else wrong(x);render()}break;
 case "duelNext":duel.i++;duelQuestion();render();break;

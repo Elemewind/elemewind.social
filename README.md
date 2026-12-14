@@ -5,7 +5,7 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 ## Ethics reviewer
 
 - Six numbered topic areas include nine assigned pre-report lessons, five introductory exercises, 61 core textbook lessons, and three supplementary Des Jardins topics.
-- The Study Map shows the order of the 75 core lessons. All topics can be opened directly. Lessons use the Explore → Understand → Recall sequence.
+- The Study Map groups 75 core concepts into 17 complete lessons across six chapters. Each lesson contains all related sections, interactive activities, deeper explanations, checks and written practice in one page. Existing concept IDs and local progress are retained.
 - The 10-minute review adapts to past answers and saves the current stop between visits.
 - Memory Quest and Boss Battle provide recall practice. The writing workshop and mock exam use English model answers and self-assessment.
 - Reading sources appear in each lesson and in Study → Sources. Des Jardins chapter 4 is the selected Part II chapter.
@@ -19,7 +19,7 @@ A menu-driven, pixel-inspired academic RPG and study platform by Elemewind. Host
 - ethics/lessons.js — educational content and source references
 - ethics/rpg.css — responsive pixel-inspired design (currently also used by homepage)
 - ethics/activity-data.js — activity prompts and feedback by lesson ID
-- ethics/study-map.js and ethics/study-map.css — theory trails, navigation and comparison case
+- ethics/study-map.js and ethics/study-map.css — consolidated lessons, navigation and comparison case
 - ethics/minimal.css — compact sharing layout for the same reviewer
 - ethics/pre-report.js — pre-report lessons and activities
 - ethics/COVERAGE.md — assigned-reading coverage checklist
